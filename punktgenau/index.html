@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Punktgenau">
+<meta name="theme-color" content="#F6F1EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Punktgenau</title>
+<style>
+:root{--bg:#F6F1EC;--panel:#FFFDFB;--ink:#2A2321;--muted:#8B7F7A;--line:#E8DFD8;--accent:#9C5B63;--accent-d:#7E4450;--soft:#F3E6E4;--ok:#3E8E6E;--warn:#B8742A;--r:14px;
+--serif:"New York",ui-serif,Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;overscroll-behavior:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen.on{display:flex}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+.top{display:flex;align-items:center;gap:12px;padding:14px 22px;min-height:68px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font-size:24px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--soft);color:var(--accent-d);font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#F6E2E0;color:#A33A3A}
+.btn.icon{width:44px;padding:0}
+.btn:disabled{opacity:.35}
+.btn.on{background:var(--accent);color:#fff}
+.btn svg{width:20px;height:20px}
+.scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:900px;margin:0 auto;padding:24px 22px 60px}
+.search{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 18px;font-size:17px;outline:none}
+.search:focus{border-color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.card{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);text-align:left;width:100%}
+.card:active{background:var(--soft)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:18px;flex:none}
+.card .t{font-weight:600;font-size:17px}
+.card .m{color:var(--muted);font-size:14px;margin-top:2px}
+.card .grow{flex:1;min-width:0}
+.chev{color:var(--muted);font-size:22px}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;line-height:1.5}
+.empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
+.banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r);background:#FBF1E3;border:1px solid #F0DDBF;color:#7A5320;margin-bottom:16px;font-size:15px}
+.banner .grow{flex:1}
+.sec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.info div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.info b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--line);margin:4px 4px 0 0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+
+/* Chart */
+#chart .top{gap:10px;padding:10px 16px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{height:38px;padding:0 14px;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted);position:relative}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(60,30,30,.12)}
+.seg .cnt{font-size:11px;background:var(--accent);color:#fff;border-radius:9px;padding:1px 6px;margin-left:5px;vertical-align:2px}
+.body{flex:1;display:grid;grid-template-columns:200px 1fr 330px;min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 12px}
+.side.r{border-right:0;border-left:1px solid var(--line);padding:14px 16px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px 8px}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:18px}
+.tool{height:58px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.tool svg{width:22px;height:22px}
+.tool.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mirror{display:flex;align-items:center;gap:8px;width:100%;height:50px;padding:0 10px;border-radius:12px;border:1px solid var(--line);margin:-8px 0 18px;font-weight:600;font-size:14px;color:var(--muted)}
+.mirror svg{width:22px;height:22px;flex:none}.mirror span{flex:1;text-align:left}.mirror .tg{width:40px;height:24px;border-radius:12px}.mirror .tg::after{width:18px;height:18px}.mirror .tg.on::after{left:19px}
+.mirror.on{color:var(--ink);border-color:var(--ink)}
+.hrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;text-align:left;margin-bottom:5px;background:var(--bg);border:1.5px solid transparent}
+.hrow .sw{width:22px;height:22px;border-radius:7px;flex:none}
+.hrow.cur{border-color:var(--ink);background:var(--panel)}
+.hrow.off{opacity:.45}.hrow.off .sw{background:transparent!important;border:2px dashed #B9AAA3}
+.hrow .eye{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.shp{width:18px;height:18px;flex:none}
+.prod{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;border:1.5px solid transparent;text-align:left;margin-bottom:6px;background:var(--bg)}
+.prod .dot{width:18px;height:18px}
+.prod .n{font-weight:600;font-size:14px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.prod>span:last-child{min-width:0}
+.prod .d{font-size:12px;color:var(--muted)}
+.prod.on{border-color:var(--ink);background:var(--panel);box-shadow:0 1px 4px rgba(60,30,30,.1)}
+.stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#FBF7F3 60%,#F4EDE7 100%)}
+#board{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(42,35,33,.78);color:#fff;font-size:13px;padding:7px 14px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.zoomlbl{position:absolute;right:12px;top:12px}
+.tot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:6px}
+.tot .grow{flex:1;min-width:0}
+.tot .v{font-weight:700;font-size:16px;white-space:nowrap}
+.tot input{width:100%;margin-top:6px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:14px;background:var(--panel)}
+.edit{border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;margin:4px 0 14px;background:var(--panel)}
+.edit .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.stepper button{width:52px;height:48px;border-radius:12px;background:var(--soft);color:var(--accent-d);font-size:26px;font-weight:600}
+.stepper .val{flex:1;text-align:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-weight:600;background:var(--panel);display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;background:var(--panel);outline:none;margin:4px 0 10px}
+textarea.field{height:90px;padding:10px 12px;resize:none}
+.field:focus{border-color:var(--accent)}
+.plist{display:flex;flex-direction:column;gap:4px}
+.pi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-align:left;width:100%;font-size:14px}
+.pi.on{background:var(--soft)}
+.pi .no{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.pi .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .v{font-weight:700;white-space:nowrap}
+.muted{color:var(--muted);font-size:14px}
+.meta{display:flex;gap:8px;margin-bottom:12px}
+.meta .field{margin:0;height:38px}
+
+/* Modal */
+.mask{position:fixed;inset:0;background:rgba(30,20,20,.38);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;animation:fi .15s}
+@keyframes fi{from{opacity:0}}
+.dlg{background:var(--panel);border-radius:20px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(40,20,20,.25)}
+.dlg h2{font-size:24px;margin-bottom:8px}
+.dlg p{color:var(--muted);line-height:1.5;margin:0 0 16px}
+.dlg .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
+.dlg img.prev{width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:60;font-size:15px;animation:fi .2s}
+
+/* Lock */
+#lock{align-items:center;justify-content:center;background:var(--bg)}
+.pinbox{text-align:center}
+.pinbox h1{font-size:30px;margin-bottom:6px}
+.pdots{display:flex;gap:16px;justify-content:center;margin:26px 0}
+.pdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent)}
+.pdots i.f{background:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,80px);gap:14px}
+.pad button{height:80px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:30px;font-weight:500}
+.pad button:active{background:var(--soft)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* Settings */
+.prow{display:grid;grid-template-columns:44px 1fr 90px 90px 90px 44px;gap:8px;align-items:center;margin-bottom:8px}
+.prow input,.prow select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel);width:100%;font-size:15px}
+.prow input[type=color]{padding:3px;height:42px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
+.tg{width:56px;height:34px;border-radius:17px;background:#D9CFC8;position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on{background:var(--ok)}.tg.on::after{left:25px}
+
+@media (max-width:1050px){
+ .body{grid-template-columns:150px 1fr 280px}
+ .prod .d{display:none}
+ .tools{grid-template-columns:1fr 1fr}
+ #chart .top h1{font-size:19px}
+ .hide-s{display:none}
+}
+@media (max-width:760px){.body{grid-template-columns:120px 1fr}.side.r{display:none}}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOCK -->
+<section class="screen" id="lock">
+ <div class="pinbox">
+  <h1>Punktgenau</h1><div class="muted" id="lockmsg">PIN eingeben</div>
+  <div class="pdots" id="pdots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+ </div>
+</section>
+
+<!-- HOME -->
+<section class="screen" id="home">
+ <div class="top">
+  <h1>Patientinnen</h1>
+  <button class="btn ghost icon" id="toSettings" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="btn primary" id="newPatient">+ Neue Patientin</button>
+ </div>
+ <div class="scroll"><div class="wrap">
+  <div id="backupBanner"></div>
+  <input class="search" id="search" placeholder="Name suchen …" autocomplete="off">
+  <div class="list" id="plist"></div>
+ </div></div>
+</section>
+
+<!-- PATIENT -->
+<section class="screen" id="patient">
+ <div class="top">
+  <button class="btn ghost" id="pBack">‹ Zurück</button>
+  <h1 id="pName"></h1>
+  <button class="btn ghost" id="pEdit">Bearbeiten</button>
+ </div>
+ <div class="scroll"><div class="wrap">
+  <div class="info" id="pInfo"></div>
+  <div class="row" style="margin-top:20px">
+   <button class="btn primary" id="sNew">+ Neue Behandlung</button>
+   <button class="btn" id="sCopy">Wie letzte Behandlung starten</button>
+  </div>
+  <div class="sec">Behandlungen</div>
+  <div class="list" id="slist"></div>
+ </div></div>
+</section>
+
+<!-- CHART -->
+<section class="screen" id="chart">
+ <div class="top">
+  <button class="btn ghost" id="cBack">‹ Fertig</button>
+  <h1 id="cTitle"></h1>
+  <div class="seg" id="views">
+   <button data-v="right">Rechte Seite</button><button data-v="front">Frontal</button><button data-v="left">Linke Seite</button>
+  </div>
+  <button class="btn ghost icon" id="undo" aria-label="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button class="btn ghost icon" id="redo" aria-label="Wiederholen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+  <div class="seg" id="cmode" title="Farbe der Punkte"><button data-c="product">Präparat</button><button data-c="date">Datum</button></div>
+  <button class="btn primary" id="pdf">PDF</button>
+ </div>
+ <div class="body">
+  <div class="side">
+   <div class="lbl">Werkzeug</div>
+   <div class="tools" id="tools">
+    <button class="tool" data-t="point"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>Punkt</button>
+    <button class="tool" data-t="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18c4-1 5-9 9-10s4 6 7 4"/></svg>Linie</button>
+    <button class="tool" data-t="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m7 21-4-4L14 6l6 6-9 9z"/><path d="M7 21h13"/></svg>Radierer</button>
+   </div>
+   <div class="lbl">Modell</div>
+   <div class="seg" id="model" style="margin-bottom:14px"><button data-m="f" style="flex:1">Frau</button><button data-m="m" style="flex:1">Mann</button></div>
+   <button class="mirror" id="mirror"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M8 7 3 12l5 5V7z"/><path d="m16 7 5 5-5 5V7z"/></svg><span>Spiegeln</span><i class="tg"></i></button>
+   <div class="lbl">Präparat</div>
+   <div id="prods"></div>
+  </div>
+  <div class="stage" id="stage">
+   <svg id="board" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet">
+    <g id="cam"><g id="tpl"></g><g id="ghost"></g><g id="strokes"></g><g id="live"></g><g id="pts"></g></g>
+   </svg>
+   <button class="btn ghost zoomlbl" id="zreset" style="display:none;background:var(--panel)">Zoom zurücksetzen</button>
+   <div class="hint" id="hint"></div>
+  </div>
+  <div class="side r" id="rpanel"></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="screen" id="settings">
+ <div class="top">
+  <button class="btn ghost" id="setBack">‹ Zurück</button>
+  <h1>Einstellungen</h1>
+ </div>
+ <div class="scroll"><div class="wrap" id="setWrap"></div></div>
+</section>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmtDate=iso=>iso?iso.split('-').reverse().join('.'):'';
+const num=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:3});
+const doseTxt=(v,u)=>num(v)+' '+u;
+const VIEWS={front:'Frontal',right:'Rechte Seite',left:'Linke Seite'};
+const DEPTHS=['intradermal','subkutan','intramuskulär','supraperiostal'];
+const TECHS=['Nadel','Kanüle'];
+
+/* ---------- Datenbank (nur auf diesem Gerät) ---------- */
+const DB={db:null,
+ open(){return new Promise((res,rej)=>{const r=indexedDB.open('punktgenau',1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('patients',{keyPath:'id'});const s=d.createObjectStore('sessions',{keyPath:'id'});s.createIndex('patientId','patientId');d.createObjectStore('meta')};
+  r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+ tx(store,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const st=t.objectStore(store);let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
+ all(s){return this.tx(s,'readonly',st=>st.getAll())},
+ get(s,k){return this.tx(s,'readonly',st=>st.get(k))},
+ put(s,v,k){return this.tx(s,'readwrite',st=>k!==undefined?st.put(v,k):st.put(v))},
+ del(s,k){return this.tx(s,'readwrite',st=>st.delete(k))},
+ byPatient(pid){return this.tx('sessions','readonly',st=>st.index('patientId').getAll(pid))}
+};
+
+const DEFAULT_SETTINGS={practice:'',practitioners:[],fingerDraw:false,mirror:false,colorBy:'product',strokeW:3,pinHash:null,lastBackup:null,
+ products:[
+  {id:'p1',name:'Botulinumtoxin',unit:'E',color:'#3F6FA8',dose:4,step:1},
+  {id:'p2',name:'Hyaluron-Filler',unit:'ml',color:'#C2566B',dose:0.1,step:0.05},
+  {id:'p3',name:'Skinbooster',unit:'ml',color:'#2F8F82',dose:0.05,step:0.01},
+  {id:'p4',name:'Lipolyse',unit:'ml',color:'#C98330',dose:0.2,step:0.1},
+  {id:'p5',name:'PRP / Eigenblut',unit:'ml',color:'#7D5BB0',dose:0.1,step:0.05}
+ ]};
+
+const S={settings:null,patient:null,session:null,prev:null,view:'front',tool:'point',productId:null,sel:null,compare:false,
+ cam:{s:1,x:0,y:0},undo:[],redo:[]};
+const saveSettings=()=>DB.put('meta',S.settings,'settings');
+
+/* ---------- Gesichtsvorlagen (gerenderter 3D-Kopf) ---------- */
+const HEAD={'f-front':'','f-left':'','f-right':'','m-front':'','m-left':'','m-right':''};
+const curModel=()=>(S.patient&&S.patient.model)||'f';
+const headOf=v=>HEAD[curModel()+'-'+v];
+async function loadHeads(){await Promise.all(Object.keys(HEAD).map(async v=>{try{const b=await (await fetch('head-'+v+'.webp')).blob();
+ HEAD[v]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}catch(e){HEAD[v]=''}}))}
+function labelsFor(v){const lab=(t,x)=>`<text x="${x}" y="48" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#B9AAA3">${t}</text>`;
+ return v==='front'?lab('RECHTS',30)+lab('LINKS',505):lab(v==='right'?'RECHTE SEITE':'LINKE SEITE',30)}
+function tplFor(v){const h=headOf(v);return (h?`<image href="${h}" x="0" y="0" width="600" height="800" preserveAspectRatio="none"/>`:'')+labelsFor(v)}
+
+/* ---------- Regionen (automatische Beschriftung) ---------- */
+// [Name, cx, cy, rx, ry, mittig] – frontal: bilaterale Regionen in Koordinaten der rechten Gesichtshälfte (Bildseite links)
+const REG_FRONT=[['Mundwinkel',236,549,14,14],['Glabella',300,332,30,24,1],['Oberlippe',300,533,58,10,1],['Unterlippe',300,556,55,12,1],
+ ['Krähenfüße',126,372,26,36],['Tränenrinne',205,404,46,17],['Nasenrücken',300,405,24,52,1],['Nasolabialfalte',248,500,20,40],
+ ['Marionettenfalte',236,594,20,26],['Kinn',300,642,52,40,1],['Schläfe',112,282,28,52],['Wange',172,452,50,42],
+ ['Masseter',140,565,34,48],['Kieferlinie',205,645,42,32],['Ohr',74,425,34,90],['Stirn',300,215,175,100,1]];
+// Seitenansicht in Koordinaten der linken Seite (Nase zeigt nach links)
+const REG_SIDE=[['Mundwinkel',108,452,12,12],['Lippen',82,452,18,22],['Krähenfüße',166,296,22,30],['Tränenrinne',148,322,28,14],
+ ['Nasolabialfalte',112,410,14,30],['Marionettenfalte',114,488,16,22],['Nase',62,325,28,48],['Kinn',105,522,30,30],
+ ['Ohr',318,332,42,72],['Schläfe',205,258,36,46],['Masseter',238,450,40,48],['Kieferwinkel',282,496,26,26],['Wange',190,372,48,42],
+ ['Kieferlinie',185,535,62,22],['Stirn',135,170,55,90]];
+function regionOf(v,x,y){
+ const inE=(r,px,py)=>((px-r[1])/r[3])**2+((py-r[2])/r[4])**2<=1;
+ if(v==='front'){
+  for(const r of REG_FRONT){ if(r[5]){if(inE(r,x,y))return r[0];continue}
+   if(inE(r,x,y))return r[0]+' re.'; if(inE(r,600-x,y))return r[0]+' li.'; }
+  return y>690?'Hals':'Gesicht';
+ }
+ const px=v==='right'?600-x:x, sfx=v==='left'?' li.':' re.';
+ for(const r of REG_SIDE) if(inE(r,px,y))return r[0]+sfx;
+ return (y>555?'Hals':'Kopf')+sfx;
+}
+
+/* ---------- Kleine UI-Helfer ---------- */
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2000)}
+function modal(html){const m=document.createElement('div');m.className='mask';m.innerHTML=`<div class="dlg">${html}</div>`;document.body.append(m);return {el:m,close:()=>m.remove()}}
+function ask(title,text,btns=[{l:'Abbrechen',v:false,k:'ghost'},{l:'OK',v:true,k:'primary'}]){
+ return new Promise(res=>{const m=modal(`<h2>${esc(title)}</h2><p>${text}</p><div class="acts">${btns.map((b,i)=>`<button class="btn ${b.k||''}" data-i="${i}">${esc(b.l)}</button>`).join('')}</div>`);
+  m.el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{m.close();res(btns[+b.dataset.i].v)})})}
+function form(title,fields,ok='Speichern'){
+ return new Promise(res=>{const m=modal(`<h2>${esc(title)}</h2>${fields.map(f=>`<label>${esc(f.label)}</label>${f.type==='model'?`<div class="seg" data-k="${f.key}" data-v="f" style="margin:4px 0 10px"><button type="button" class="on" data-mv="f" style="flex:1">Frau</button><button type="button" data-mv="m" style="flex:1">Mann</button></div>`:f.type==='textarea'?`<textarea class="field" data-k="${f.key}">${esc(f.value||'')}</textarea>`:`<input class="field" data-k="${f.key}" type="${f.type||'text'}" value="${esc(f.value||'')}" ${f.ph?`placeholder="${esc(f.ph)}"`:''}>`}`).join('')}
+  <div class="acts"><button class="btn ghost" data-x>Abbrechen</button><button class="btn primary" data-ok>${esc(ok)}</button></div>`);
+  const f0=m.el.querySelector('input[data-k]');setTimeout(()=>f0&&f0.focus(),50);
+  m.el.querySelectorAll('.seg[data-k]').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;sg.dataset.v=b.dataset.mv;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  m.el.querySelector('[data-x]').onclick=()=>{m.close();res(null)};
+  m.el.querySelector('[data-ok]').onclick=()=>{const o={};m.el.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=(i.dataset.v!==undefined?i.dataset.v:i.value.trim()));m.close();res(o)};
+ })}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+const DLP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function shareFile(file){
+ const dl=await DLP;
+ if(dl){try{await dl.save({filename:file.name,data:file});return true}catch(e){if(!e||e.code!=='declined')toast('Speichern hier nicht möglich');return false}}
+ try{ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:file.name});return true} }catch(e){ if(e.name==='AbortError')return false }
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
+}
+
+/* ---------- PIN-Sperre ---------- */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pg:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let pinBuf='',afterUnlock=null;
+function buildPad(){const p=$('#pad');p.innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('');
+ p.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='⌫')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;
+  $$('#pdots i').forEach((i,n)=>i.classList.toggle('f',n<pinBuf.length));
+  if(pinBuf.length===4){const ok=(await sha(pinBuf))===S.settings.pinHash;const t=pinBuf;pinBuf='';
+   if(ok){$$('#pdots i').forEach(i=>i.classList.remove('f'));const f=afterUnlock;afterUnlock=null;f&&f()}
+   else{const d=$('#pdots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('#lockmsg').textContent='Falsche PIN';setTimeout(()=>$$('#pdots i').forEach(i=>i.classList.remove('f')),300)}}
+ }}
+let lastScreen='home';
+function lockNow(){if(!S.settings.pinHash||$('#lock').classList.contains('on'))return;lastScreen=($('.screen.on')||{}).id||'home';
+ $$('.mask').forEach(m=>m.remove());pinBuf='';$('#lockmsg').textContent='PIN eingeben';show('lock');afterUnlock=()=>show(lastScreen)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lockNow()});
+
+/* ---------- Startseite ---------- */
+async function renderHome(){
+ const [pats,sess]=await Promise.all([DB.all('patients'),DB.all('sessions')]);
+ const last={},cnt={};sess.forEach(s=>{cnt[s.patientId]=(cnt[s.patientId]||0)+1;if(!last[s.patientId]||s.date>last[s.patientId])last[s.patientId]=s.date});
+ const q=$('#search').value.trim().toLowerCase();
+ const list=pats.filter(p=>!q||p.name.toLowerCase().includes(q)).sort((a,b)=>(last[b.id]||'').localeCompare(last[a.id]||'')||a.name.localeCompare(b.name));
+ const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+ $('#plist').innerHTML=list.length?list.map(p=>`<button class="card" data-id="${p.id}"><div class="av">${esc(ini(p.name))}</div><div class="grow"><div class="t">${esc(p.name)}</div><div class="m">${p.dob?'geb. '+fmtDate(p.dob)+' · ':''}${cnt[p.id]?cnt[p.id]+' Behandlung'+(cnt[p.id]>1?'en':'')+' · zuletzt '+fmtDate(last[p.id]):'noch keine Behandlung'}</div></div><span class="chev">›</span></button>`).join('')
+  :(pats.length?'<div class="empty">Keine Treffer.</div>':`<div class="empty"><h2>Willkommen bei Punktgenau</h2>Legen Sie die erste Patientin an.<br>Alle Daten bleiben ausschließlich auf diesem iPad.</div>`);
+ const lb=S.settings.lastBackup, due=pats.length&&(!lb||Date.now()-lb>7*864e5);
+ $('#backupBanner').innerHTML=due?`<div class="banner"><div class="grow"><b>Backup fällig.</b> ${lb?'Letztes Backup am '+new Date(lb).toLocaleDateString('de-DE')+'.':'Es wurde noch kein Backup erstellt.'} Die Daten liegen nur auf diesem iPad.</div><button class="btn" id="bkNow">Jetzt sichern</button></div>`:'';
+ if(due)$('#bkNow').onclick=exportBackup;
+}
+$('#search').oninput=renderHome;
+$('#plist').onclick=e=>{const c=e.target.closest('[data-id]');if(c)openPatient(c.dataset.id)};
+$('#newPatient').onclick=async()=>{const o=await form('Neue Patientin / neuer Patient',[{key:'name',label:'Name',ph:'Vorname Nachname'},{key:'dob',label:'Geburtsdatum',type:'date'},{key:'model',label:'Gesichtsvorlage',type:'model'},{key:'note',label:'Hinweise (optional)',type:'textarea'}],'Anlegen');
+ if(!o||!o.name)return;const p={id:uid(),name:o.name,dob:o.dob,note:o.note,model:o.model||'f',created:Date.now()};await DB.put('patients',p);openPatient(p.id)};
+$('#toSettings').onclick=()=>{renderSettings();show('settings')};
+
+/* ---------- Patientin ---------- */
+async function openPatient(id){S.patient=await DB.get('patients',id);await renderPatient();show('patient')}
+const sortSess=a=>a.sort((x,y)=>y.date.localeCompare(x.date)||y.created-x.created);
+function totals(s){const t={};s.points.forEach(p=>{const k=p.pname+'|'+p.unit;t[k]=t[k]||{name:p.pname,unit:p.unit,color:p.color,sum:0,n:0};t[k].sum+=+p.dose;t[k].n++});return Object.values(t)}
+async function renderPatient(){
+ const p=S.patient;$('#pName').textContent=p.name;
+ $('#pInfo').innerHTML=`<div><b>Geburtsdatum</b>${p.dob?fmtDate(p.dob):'–'}</div><div><b>Hinweise</b>${esc(p.note)||'–'}</div>`;
+ const ss=sortSess(await DB.byPatient(p.id));
+ $('#sCopy').style.display=ss.length?'':'none';
+ $('#slist').innerHTML=ss.length?ss.map(s=>`<div class="card" style="cursor:pointer" data-id="${s.id}"><div class="grow"><div class="t">${fmtDate(s.date)}${s.practitioner?' · <span style="font-weight:400;color:var(--muted)">'+esc(s.practitioner)+'</span>':''}</div>
+  <div>${totals(s).map(t=>`<span class="pill"><span class="dot" style="background:${t.color}"></span>${esc(t.name)} ${doseTxt(t.sum,t.unit)}</span>`).join('')||'<span class="muted">leer</span>'}</div></div>
+  <button class="btn danger icon" data-del="${s.id}" aria-label="Löschen">✕</button><span class="chev">›</span></div>`).join(''):'<div class="empty">Noch keine Behandlung dokumentiert.</div>';
+}
+$('#slist').onclick=async e=>{const d=e.target.closest('[data-del]');
+ if(d){e.stopPropagation();if(await ask('Behandlung löschen?','Diese Dokumentation wird dauerhaft von diesem iPad entfernt. Ein bereits exportiertes PDF bleibt davon unberührt.',[{l:'Abbrechen',v:false,k:'ghost'},{l:'Löschen',v:true,k:'danger'}])){await DB.del('sessions',d.dataset.del);renderPatient()}return}
+ const c=e.target.closest('[data-id]');if(c)openSession(await DB.get('sessions',c.dataset.id))};
+$('#pBack').onclick=()=>{renderHome();show('home')};
+$('#pEdit').onclick=async()=>{const p=S.patient;const m=modal(`<h2>Patientin bearbeiten</h2><label>Name</label><input class="field" id="eN" value="${esc(p.name)}"><label>Geburtsdatum</label><input class="field" id="eD" type="date" value="${esc(p.dob)}"><label>Hinweise</label><textarea class="field" id="eH">${esc(p.note)}</textarea>
+ <div class="acts"><button class="btn danger" id="eDel" style="margin-right:auto">Patientin löschen</button><button class="btn ghost" id="eX">Abbrechen</button><button class="btn primary" id="eOk">Speichern</button></div>`);
+ $('#eX').onclick=m.close;
+ $('#eOk').onclick=async()=>{p.name=$('#eN').value.trim()||p.name;p.dob=$('#eD').value;p.note=$('#eH').value.trim();await DB.put('patients',p);m.close();renderPatient()};
+ $('#eDel').onclick=async()=>{m.close();if(await ask('Patientin löschen?',`${esc(p.name)} und <b>alle</b> Behandlungen werden dauerhaft von diesem iPad gelöscht.`,[{l:'Abbrechen',v:false,k:'ghost'},{l:'Endgültig löschen',v:true,k:'danger'}])){
+  for(const s of await DB.byPatient(p.id))await DB.del('sessions',s.id);await DB.del('patients',p.id);renderHome();show('home')}};
+};
+async function newSession(copy){
+ const s={id:uid(),patientId:S.patient.id,date:todayISO(),practitioner:S.settings.practitioners[0]||'',notes:'',points:[],strokes:[],charges:{},created:Date.now()};
+ if(copy){const last=sortSess(await DB.byPatient(S.patient.id))[0];if(last){const idm={};last.points.forEach(p=>idm[p.id]=uid());s.points=last.points.map(p=>({...p,id:idm[p.id],twin:p.twin?idm[p.twin]||null:null}));s.strokes=last.strokes.map(k=>({...k,id:uid()}));}}
+ await DB.put('sessions',s);openSession(s);if(copy)toast('Punkte der letzten Behandlung übernommen – bitte anpassen.');
+}
+$('#sNew').onclick=()=>newSession(false);
+$('#sCopy').onclick=()=>newSession(true);
+
+/* ---------- Behandlungs-Ansicht ---------- */
+const board=$('#board'),cam=$('#cam');
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>DB.put('sessions',S.session),300)}
+async function openSession(s){
+ S.session=s;S.sel=null;S.undo=[];S.redo=[];
+ S.others=(await DB.byPatient(s.patientId)).filter(x=>x.id!==s.id);buildTimeline();
+ S.hidden=new Set(S.timeline.filter(x=>x.id!==s.id).slice(3).map(x=>x.id));
+ const used=['front','right','left'].find(v=>s.points.some(p=>p.view===v)||s.strokes.some(k=>k.view===v));
+ S.view=used||'front';
+ if(!S.productId||!S.settings.products.find(p=>p.id===S.productId))S.productId=S.settings.products[0]?.id;
+ resetCam();show('chart');renderChart();
+ hint(S.settings.fingerDraw?'Mit Pencil oder Finger tippen, um einen Punkt zu setzen':'Mit dem Apple Pencil tippen = Punkt setzen · zwei Finger = zoomen');
+}
+let hintT;function hint(t){const h=$('#hint');h.textContent=t;h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,3500)}
+const prodById=id=>S.settings.products.find(p=>p.id===id);
+const ptNo=p=>S.session.points.indexOf(p)+1;
+
+const DATE_COLS=['#E4572E','#2B7BB9','#2FA35B','#8E5CC2','#D39A0E','#10A3A0','#C2408F','#6D5B4B'];
+const SHAPES=['circle','diamond','square','triangle','hex'];
+const byDate=()=>S.settings.colorBy==='date';
+function buildTimeline(){S.timeline=sortSess([S.session,...(S.others||[])])}
+function sessColor(id){const i=S.timeline.findIndex(x=>x.id===id);return DATE_COLS[(i<0?0:i)%DATE_COLS.length]}
+function prodShape(p){const i=S.settings.products.findIndex(q=>q.id===p.productId);return SHAPES[(i<0?0:i)%SHAPES.length]}
+const ptCol=(p,sid)=>byDate()?sessColor(sid||S.session.id):p.color;
+const ptShape=p=>byDate()?prodShape(p):'circle';
+function mark(x,y,r,col,shape,a=''){const k=n=>(+n).toFixed(1),st=`fill="${col}" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" ${a}`;
+ if(shape==='diamond')return `<polygon points="${k(x)},${k(y-r*1.3)} ${k(x+r*1.3)},${k(y)} ${k(x)},${k(y+r*1.3)} ${k(x-r*1.3)},${k(y)}" ${st}/>`;
+ if(shape==='square')return `<rect x="${k(x-r*.95)}" y="${k(y-r*.95)}" width="${k(r*1.9)}" height="${k(r*1.9)}" rx="2" ${st}/>`;
+ if(shape==='triangle')return `<polygon points="${k(x)},${k(y-r*1.35)} ${k(x+r*1.2)},${k(y+r*.85)} ${k(x-r*1.2)},${k(y+r*.85)}" ${st}/>`;
+ if(shape==='hex')return `<polygon points="${[0,1,2,3,4,5].map(i=>k(x+r*1.12*Math.cos(Math.PI/3*i))+','+k(y+r*1.12*Math.sin(Math.PI/3*i))).join(' ')}" ${st}/>`;
+ return `<circle cx="${k(x)}" cy="${k(y)}" r="${r}" ${st}/>`}
+function shapeIcon(shape,col='#2A2321'){return `<svg class="shp" viewBox="0 0 24 24">${mark(12,12,7,col,shape).replace('stroke="#fff"','stroke="none"')}</svg>`}
+function pointSvg(p,n,sel){const col=ptCol(p);
+ return `<g data-id="${p.id}">${sel?`<circle cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="#2A2321" stroke-width="2"/>`:''}${mark(p.x,p.y,8.5,col,ptShape(p))}
+ <text x="${p.x+12}" y="${p.y-11}" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${n}</text></g>`;
+}
+function othersSvg(v){if(!byDate())return '';let o='';
+ for(const x of [...S.timeline].reverse()){if(x.id===S.session.id||S.hidden.has(x.id))continue;const c=sessColor(x.id);
+  o+=x.strokes.filter(k=>k.view===v).map(k=>strokeSvg({...k,color:c})).join('')+x.points.filter(p=>p.view===v).map(p=>mark(p.x,p.y,7,c,prodShape(p),'opacity=".95"')).join('')}
+ return o}
+function relDate(d){const days=Math.round((new Date(todayISO())-new Date(d))/864e5);if(days===0)return 'heute';if(days<0)return 'in '+(-days)+' Tagen';
+ if(days<14)return 'vor '+days+' Tag'+(days>1?'en':'');if(days<70)return 'vor '+Math.round(days/7)+' Wochen';const m=Math.round(days/30.4);return m<24?'vor '+m+' Monaten':'vor '+(days/365).toFixed(1).replace('.',',')+' Jahren'}
+function strokeD(pts){if(pts.length===1){const[x,y]=pts[0];return `M${x},${y} L${x+.1},${y+.1}`}
+ let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+ for(let i=1;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];d+=` Q${a[0].toFixed(1)},${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)},${((a[1]+b[1])/2).toFixed(1)}`}
+ const l=pts[pts.length-1];return d+` L${l[0].toFixed(1)},${l[1].toFixed(1)}`}
+function strokeSvg(k,ghost){const w=k.w*(0.55+0.9*(k.p??0.5));
+ return `<path d="${strokeD(k.pts)}" fill="none" stroke="${k.color}" stroke-width="${w.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" ${ghost?'stroke-opacity=".3" stroke-dasharray="4 5"':'stroke-opacity=".9"'}/>`}
+
+function renderBoard(){
+ const s=S.session,v=S.view;
+ $('#tpl').innerHTML=tplFor(v);
+ $('#strokes').innerHTML=s.strokes.filter(k=>k.view===v).map(k=>strokeSvg(byDate()?{...k,color:sessColor(s.id)}:k)).join('');
+ $('#pts').innerHTML=s.points.map((p,i)=>p.view===v?pointSvg(p,i+1,p.id===S.sel):'').join('');
+ $('#ghost').innerHTML=othersSvg(v);
+}
+function renderChart(){
+ const s=S.session;
+ $('#cTitle').innerHTML=`${esc(S.patient.name)} <span class="sub">· ${fmtDate(s.date)}</span>`;
+ $$('#views button').forEach(b=>{const v=b.dataset.v,c=s.points.filter(p=>p.view===v).length;b.classList.toggle('on',v===S.view);b.innerHTML=VIEWS[v]+(c?`<span class="cnt">${c}</span>`:'')});
+ $$('#tools .tool').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tool));
+ $$('#model button').forEach(b=>b.classList.toggle('on',b.dataset.m===curModel()));
+ $('#mirror').classList.toggle('on',!!S.settings.mirror);$('#mirror .tg').classList.toggle('on',!!S.settings.mirror);
+ $('#prods').innerHTML=S.settings.products.map(p=>`<button class="prod ${p.id===S.productId?'on':''}" data-p="${p.id}">${byDate()?shapeIcon(SHAPES[S.settings.products.indexOf(p)%SHAPES.length]):`<span class="dot" style="background:${p.color}"></span>`}<span><div class="n">${esc(p.name)}</div><div class="d">Standard ${doseTxt(p.dose,p.unit)}</div></span></button>`).join('');
+ $('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
+ $$('#cmode button').forEach(b=>b.classList.toggle('on',b.dataset.c===(S.settings.colorBy||'product')));
+ renderBoard();renderPanel();
+}
+function renderPanel(){
+ const s=S.session,sel=s.points.find(p=>p.id===S.sel);
+ let h=`<div class="meta"><input class="field" type="date" id="sDate" value="${s.date}"><select class="field" id="sPrac">${['',...S.settings.practitioners].map(n=>`<option ${n===s.practitioner?'selected':''} value="${esc(n)}">${n?esc(n):'Behandler/in …'}</option>`).join('')}${s.practitioner&&!S.settings.practitioners.includes(s.practitioner)?`<option selected>${esc(s.practitioner)}</option>`:''}</select></div>`;
+ if(byDate()){h+=`<div class="lbl">Behandlungen · Farbe = Datum</div>`+S.timeline.map(x=>{const cur=x.id===s.id,hid=!cur&&S.hidden.has(x.id),t=totals(x);
+  return `<button class="hrow ${cur?'cur':''} ${hid?'off':''}" ${cur?'':`data-hs="${x.id}"`}><span class="sw" style="background:${sessColor(x.id)}"></span><span style="flex:1;min-width:0"><b>${fmtDate(x.date)}</b>${cur?' · diese':''}<div class="muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${relDate(x.date)}${t.length?' · '+t.map(q=>esc(q.name)+' '+doseTxt(q.sum,q.unit)).join(', '):''}</div></span>${cur?'':`<span class="eye">${hid?'aus':'an'}</span>`}</button>`}).join('')+
+  `<div class="row" style="gap:10px;margin:4px 2px 14px">${S.settings.products.map((p,i)=>`<span class="muted" style="display:inline-flex;align-items:center;gap:4px;font-size:12px">${shapeIcon(SHAPES[i%SHAPES.length],'#8B7F7A')}${esc(p.name)}</span>`).join('')}</div>`}
+ if(sel){const pr=prodById(sel.productId),step=pr?pr.step:(sel.unit==='E'?1:0.05);
+  h+=`<div class="edit"><div class="hd"><span class="dot" style="background:${sel.color};width:14px;height:14px"></span>Punkt ${ptNo(sel)} · ${esc(VIEWS[sel.view])}<span style="flex:1"></span><button class="btn icon" style="height:34px;width:34px" id="eClose" aria-label="Schließen">✕</button></div>
+  <div class="lbl">Dosis</div><div class="stepper"><button id="dm">−</button><div class="val">${doseTxt(sel.dose,sel.unit)}</div><button id="dp">+</button></div>
+  <div class="lbl">Präparat</div><div class="chips">${S.settings.products.map(p=>`<button class="chip ${p.id===sel.productId?'on':''}" data-cp="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button>`).join('')}</div>
+  <div class="lbl">Region</div><input class="field" id="eReg" value="${esc(sel.region)}">
+  <div class="lbl">Tiefe</div><div class="chips">${DEPTHS.map(d=>`<button class="chip ${sel.depth===d?'on':''}" data-dp="${d}">${d}</button>`).join('')}</div>
+  <div class="lbl">Technik</div><div class="chips">${TECHS.map(d=>`<button class="chip ${sel.tech===d?'on':''}" data-tc="${d}">${d}</button>`).join('')}</div>
+  ${twinOf(sel)?`<div class="row" style="margin-bottom:10px;gap:6px"><button class="chip" id="eTw">⇋ Gespiegelt: Punkt ${ptNo(twinOf(sel))}</button><button class="chip" id="eUnl">Verknüpfung lösen</button></div><div class="muted" style="font-size:12px;margin:-4px 0 10px">Dosis, Präparat, Tiefe und Technik gelten für beide Punkte.</div>`:''}
+  <button class="btn danger" id="eDelP" style="width:100%">Punkt löschen</button></div>`;
+ }
+ const tt=totals(s);
+ h+=`<div class="lbl">Summe & Charge</div>`+(tt.length?tt.map(t=>`<div class="tot"><span class="dot" style="background:${t.color};width:14px;height:14px"></span><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${esc(t.name)}</b><span class="v">${doseTxt(t.sum,t.unit)}</span></div>
+  <input data-ch="${esc(t.name)}" placeholder="Chargen-Nr." value="${esc(s.charges[t.name]||'')}"></div></div>`).join(''):'<div class="muted" style="margin:0 2px 12px">Noch keine Punkte gesetzt.</div>');
+ if(s.points.length)h+=`<div class="lbl" style="margin-top:14px">Alle Punkte (${s.points.length})</div><div class="plist">${s.points.map((p,i)=>`<button class="pi ${p.id===S.sel?'on':''}" data-pi="${p.id}"><span class="no" style="background:${ptCol(p)}">${i+1}</span><span class="grow">${esc(p.region)}</span><span class="v">${doseTxt(p.dose,p.unit)}</span></button>`).join('')}</div>`;
+ if(s.strokes.length)h+=`<div class="muted" style="margin:8px 2px">${s.strokes.length} Linie${s.strokes.length>1?'n':''} gezeichnet (ohne Dosis)</div>`;
+ h+=`<div class="lbl" style="margin-top:14px">Notizen</div><textarea class="field" id="sNotes" placeholder="z. B. Aufklärung erfolgt, Verträglichkeit, Kontrolltermin …">${esc(s.notes)}</textarea>`;
+ $('#rpanel').innerHTML=h;
+}
+const rp=$('#rpanel');
+rp.addEventListener('click',e=>{const s=S.session,sel=s.points.find(p=>p.id===S.sel),t=e.target.closest('button');if(!t)return;
+ if(t.dataset.hs){const id=t.dataset.hs;S.hidden.has(id)?S.hidden.delete(id):S.hidden.add(id);renderBoard();renderPanel();return}
+ if(t.id==='eClose'){S.sel=null;renderBoard();renderPanel();return}
+ if(t.dataset.pi){const p=s.points.find(x=>x.id===t.dataset.pi);S.sel=p.id;if(p.view!==S.view){S.view=p.view;renderChart()}else{renderBoard();renderPanel()}return}
+ if(!sel)return;
+ const step=(prodById(sel.productId)||{}).step||(sel.unit==='E'?1:0.05);
+ const tw=twinOf(sel),both=f=>{f(sel);if(tw)f(tw)};
+ if(t.id==='dm'||t.id==='dp'){pushUndo();const d=Math.max(0,Math.round((+sel.dose+(t.id==='dp'?step:-step))*1000)/1000);both(q=>q.dose=d)}
+ else if(t.dataset.cp){const p=prodById(t.dataset.cp);pushUndo();both(q=>Object.assign(q,{productId:p.id,pname:p.name,unit:p.unit,color:p.color,dose:p.dose}));S.productId=p.id}
+ else if(t.dataset.dp){pushUndo();const v=sel.depth===t.dataset.dp?'':t.dataset.dp;both(q=>q.depth=v)}
+ else if(t.dataset.tc){pushUndo();const v=sel.tech===t.dataset.tc?'':t.dataset.tc;both(q=>q.tech=v)}
+ else if(t.id==='eUnl'){pushUndo();if(tw)tw.twin=null;sel.twin=null}
+ else if(t.id==='eTw'){if(tw){S.sel=tw.id;if(tw.view!==S.view)S.view=tw.view;renderChart()}return}
+ else if(t.id==='eDelP'){pushUndo();if(tw)tw.twin=null;s.points=s.points.filter(p=>p!==sel);S.sel=null}
+ else return;
+ save();renderChart();
+});
+rp.addEventListener('focusin',e=>{if(e.target.id==='eReg')pushUndo()});
+rp.addEventListener('input',e=>{const s=S.session,t=e.target;
+ if(t.id==='eReg'){const p=s.points.find(x=>x.id===S.sel);if(p){p.region=t.value;p.regAuto=false;const li=rp.querySelector(`[data-pi="${p.id}"] .grow`);if(li)li.textContent=t.value}}
+ else if(t.dataset.ch!==undefined)s.charges[t.dataset.ch]=t.value;
+ else if(t.id==='sNotes')s.notes=t.value;
+ else return; save();
+});
+rp.addEventListener('change',e=>{const s=S.session,t=e.target;
+ if(t.id==='sDate'&&t.value){s.date=t.value;buildTimeline();renderChart();$('#cTitle').innerHTML=`${esc(S.patient.name)} <span class="sub">· ${fmtDate(s.date)}</span>`;save()}
+ if(t.id==='sPrac'){s.practitioner=t.value;save()}
+});
+function pushUndo(){S.undo.push(JSON.stringify({p:S.session.points,k:S.session.strokes}));if(S.undo.length>80)S.undo.shift();S.redo=[]}
+function restore(from,to){if(!from.length)return;to.push(JSON.stringify({p:S.session.points,k:S.session.strokes}));const o=JSON.parse(from.pop());S.session.points=o.p;S.session.strokes=o.k;
+ if(!S.session.points.find(p=>p.id===S.sel))S.sel=null;save();renderChart()}
+$('#undo').onclick=()=>restore(S.undo,S.redo);
+$('#redo').onclick=()=>restore(S.redo,S.undo);
+$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;S.sel=null;resetCam();renderChart()};
+$('#tools').onclick=e=>{const b=e.target.closest('.tool');if(!b)return;S.tool=b.dataset.t;renderChart();
+ hint({point:'Tippen = Punkt setzen · Punkt antippen = bearbeiten · ziehen = verschieben',line:'Linie zeichnen, z. B. für Filler-Verlauf oder Areale',erase:'Punkte oder Linien antippen bzw. überstreichen zum Löschen'}[S.tool])};
+$('#prods').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.productId=b.dataset.p;
+ if(S.tool==='erase')S.tool='point';renderChart()};
+$('#model').onclick=async e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===curModel())return;S.patient.model=b.dataset.m;await DB.put('patients',S.patient);renderChart()};
+$('#mirror').onclick=()=>{S.settings.mirror=!S.settings.mirror;saveSettings();renderChart();hint(S.settings.mirror?'Spiegeln an: jeder neue Punkt wird auf die andere Gesichtshälfte übernommen':'Spiegeln aus')};
+const twinOf=p=>p&&p.twin?S.session.points.find(q=>q.id===p.twin):null;
+function mirrorPos(p){return {view:p.view==='front'?'front':(p.view==='left'?'right':'left'),x:+(600-p.x).toFixed(1),y:p.y}}
+$('#cmode').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.settings.colorBy=b.dataset.c;saveSettings();renderChart();
+ if(byDate())hint('Farbe = Behandlungsdatum · Form = Präparat · frühere Behandlungen rechts ein-/ausblenden')};
+$('#cBack').onclick=async()=>{clearTimeout(saveT);await DB.put('sessions',S.session);await renderPatient();show('patient')};
+
+/* ---------- Zeichnen mit Apple Pencil ---------- */
+function resetCam(){S.cam={s:1,x:0,y:0};applyCam()}
+function applyCam(){const c=S.cam;cam.setAttribute('transform',`translate(${c.x},${c.y}) scale(${c.s})`);$('#zreset').style.display=c.s>1.02?'':'none'}
+$('#zreset').onclick=resetCam;
+function toVB(cx,cy){const m=board.getScreenCTM().inverse();const pt=board.createSVGPoint();pt.x=cx;pt.y=cy;const r=pt.matrixTransform(m);return {x:r.x,y:r.y}}
+function toC(cx,cy){const v=toVB(cx,cy),c=S.cam;return {x:(v.x-c.x)/c.s,y:(v.y-c.y)/c.s}}
+const touches=new Map();let gest=null,act=null;
+function hitPoint(x,y){const r=11/S.cam.s;let best=null,bd=r;for(const p of S.session.points){if(p.view!==S.view)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}return best}
+function eraseAt(x,y){const s=S.session,r=12/S.cam.s;let ch=false;
+ const p=hitPoint(x,y);if(p){const tw=twinOf(p);if(tw)tw.twin=null;s.points=s.points.filter(q=>q!==p);if(S.sel===p.id)S.sel=null;ch=true}
+ const before=s.strokes.length;s.strokes=s.strokes.filter(k=>k.view!==S.view||!k.pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<r+k.w));if(s.strokes.length!==before)ch=true;
+ return ch}
+const drawsWith=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&S.settings.fingerDraw&&touches.size===0);
+board.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(!drawsWith(e)){ // Finger: zoomen / verschieben, Handballen wird ignoriert
+  if(e.pointerType!=='touch')return;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});board.setPointerCapture(e.pointerId);
+  if(act&&act.type==='stroke'&&act.fromTouch){act=null;$('#live').innerHTML=''}
+  startGesture();return;
+ }
+ if(act)return;
+ board.setPointerCapture(e.pointerId);
+ const c=toC(e.clientX,e.clientY),s=S.session;
+ if(S.tool==='erase'){pushUndo();act={type:'erase',id:e.pointerId,ch:eraseAt(c.x,c.y)};if(act.ch)renderChart();return}
+ const hit=hitPoint(c.x,c.y);
+ if(hit&&S.tool==='point'){act={type:'drag',id:e.pointerId,p:hit,ox:hit.x-c.x,oy:hit.y-c.y,sx:c.x,sy:c.y,moved:false};S.sel=hit.id;renderBoard();renderPanel();return}
+ if(S.tool==='point'){
+  const pr=prodById(S.productId);if(!pr){toast('Bitte zuerst ein Präparat anlegen');return}
+  pushUndo();const p={id:uid(),view:S.view,x:+c.x.toFixed(1),y:+c.y.toFixed(1),productId:pr.id,pname:pr.name,unit:pr.unit,color:pr.color,dose:pr.dose,region:regionOf(S.view,c.x,c.y),regAuto:true,depth:'',tech:''};
+  s.points.push(p);
+  if(S.settings.mirror&&!(S.view==='front'&&Math.abs(c.x-300)<10)){const m=mirrorPos(p);const t={...p,id:uid(),...m,region:regionOf(m.view,m.x,m.y),twin:p.id};p.twin=t.id;s.points.push(t)}
+  S.sel=p.id;act={type:'drag',id:e.pointerId,p,ox:0,oy:0,sx:c.x,sy:c.y,moved:false,isNew:true};save();renderChart();return;
+ }
+ if(S.tool==='line'){const pr=prodById(S.productId)||{color:'#2A2321'};
+  act={type:'stroke',id:e.pointerId,fromTouch:e.pointerType==='touch',k:{id:uid(),view:S.view,color:pr.color,productId:pr.id,w:S.settings.strokeW,pts:[[+c.x.toFixed(1),+c.y.toFixed(1)]],ps:[e.pressure||0.5]}};drawLive()}
+});
+function drawLive(){const k=act.k;k.p=k.ps.reduce((a,b)=>a+b,0)/k.ps.length;$('#live').innerHTML=strokeSvg(k)}
+board.addEventListener('pointermove',e=>{
+ if(touches.has(e.pointerId)){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});moveGesture();return}
+ if(!act||act.id!==e.pointerId)return;
+ const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+ if(act.type==='stroke'){for(const ev of (evs.length?evs:[e])){const c=toC(ev.clientX,ev.clientY),l=act.k.pts[act.k.pts.length-1];
+   if(Math.hypot(c.x-l[0],c.y-l[1])>1.2/S.cam.s){act.k.pts.push([+c.x.toFixed(1),+c.y.toFixed(1)]);if(ev.pressure)act.k.ps.push(ev.pressure)}}
+  drawLive();return}
+ const c=toC(e.clientX,e.clientY);
+ if(act.type==='erase'){if(eraseAt(c.x,c.y)){act.ch=true;renderChart()}return}
+ if(act.type==='drag'){if(!act.moved&&Math.hypot(c.x-act.sx,c.y-act.sy)<4/S.cam.s)return;
+  if(!act.moved&&!act.isNew)pushUndo();act.moved=true;act.p.x=+(c.x+act.ox).toFixed(1);act.p.y=+(c.y+act.oy).toFixed(1);
+  const g=$(`#pts [data-id="${act.p.id}"]`);if(g)g.outerHTML=pointSvg(act.p,ptNo(act.p),true);
+  const tw=twinOf(act.p);if(tw){const m=mirrorPos(act.p);tw.x=m.x;tw.y=m.y;const g2=$(`#pts [data-id="${tw.id}"]`);if(g2)g2.outerHTML=pointSvg(tw,ptNo(tw),false)}}
+});
+function endPtr(e){
+ if(touches.has(e.pointerId)){touches.delete(e.pointerId);startGesture();return}
+ if(!act||act.id!==e.pointerId)return;const a=act;act=null;
+ if(a.type==='stroke'){$('#live').innerHTML='';if(a.k.pts.length>1||S.tool==='line'){pushUndo();const k=a.k;delete k.ps;S.session.strokes.push(k);save();renderChart()}}
+ else if(a.type==='erase'){if(!a.ch)S.undo.pop();else save();renderChart()}
+ else if(a.type==='drag'){if(a.moved){if(a.p.regAuto)a.p.region=regionOf(S.view,a.p.x,a.p.y);const tw=twinOf(a.p);if(tw&&tw.regAuto!==false)tw.region=regionOf(tw.view,tw.x,tw.y);save()}renderChart()}
+}
+board.addEventListener('pointerup',endPtr);board.addEventListener('pointercancel',endPtr);
+function startGesture(){const t=[...touches.values()];if(!t.length){gest=null;return}
+ const mid=t.length>1?{x:(t[0].x+t[1].x)/2,y:(t[0].y+t[1].y)/2}:t[0];const dist=t.length>1?Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y):0;
+ const m=toVB(mid.x,mid.y),c=S.cam;gest={n:t.length,dist,s0:c.s,cx:(m.x-c.x)/c.s,cy:(m.y-c.y)/c.s}}
+function moveGesture(){if(!gest)return;const t=[...touches.values()];if(t.length!==gest.n){startGesture();return}
+ const mid=t.length>1?{x:(t[0].x+t[1].x)/2,y:(t[0].y+t[1].y)/2}:t[0];const m=toVB(mid.x,mid.y);
+ let s=gest.s0;if(t.length>1&&gest.dist>0)s=Math.min(6,Math.max(1,gest.s0*Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y)/gest.dist));
+ if(t.length===1&&S.cam.s<=1.01)return;
+ S.cam={s,x:m.x-gest.cx*s,y:m.y-gest.cy*s};if(s<=1.01)S.cam={s:1,x:0,y:0};applyCam()}
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+
+/* ---------- PDF-Bericht ---------- */
+function viewSvg(s,v,px){const pts=s.points.map((p,i)=>p.view===v?pointSvg(p,i+1,false):'').join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="${px}" height="${px*4/3}">${labelsFor(v)}${othersSvg(v)}${s.strokes.filter(k=>k.view===v).map(k=>strokeSvg(byDate()?{...k,color:sessColor(s.id)}:k)).join('')}${pts}</svg>`}
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function wrap(ctx,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
+async function buildReport(){
+ const s=S.session,P=S.patient,W=1654,H=2339,M=120,pages=[];const SANS='Helvetica Neue, Helvetica, Arial, sans-serif',SER='Georgia, Times New Roman, serif';
+ let ctx,y;
+ const newPage=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);pages.push(c);y=M};
+ const T=(t,x,yy,font,col='#2A2321',al='left')=>{ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(t,x,yy)};
+ newPage();
+ if(S.settings.practice)T(S.settings.practice,M,y+10,`600 30px ${SANS}`,'#8B7F7A');
+ T('Injektionsprotokoll',M,y+72,`600 62px ${SER}`);
+ T(fmtDate(s.date),W-M,y+72,`500 36px ${SANS}`,'#2A2321','right');
+ y+=110;ctx.fillStyle='#9C5B63';ctx.fillRect(M,y,W-2*M,4);y+=56;
+ const info=[['Patientin',P.name],['Geburtsdatum',P.dob?fmtDate(P.dob):'–'],['Behandlungsdatum',fmtDate(s.date)],['Behandler/in',s.practitioner||'–']];
+ const cw=(W-2*M)/4;info.forEach((it,i)=>{T(it[0].toUpperCase(),M+i*cw,y,`700 22px ${SANS}`,'#8B7F7A');T(it[1],M+i*cw,y+42,`500 32px ${SANS}`)});
+ y+=90;
+ const shownOthers=byDate()?S.timeline.filter(x=>x.id!==s.id&&!S.hidden.has(x.id)):[];
+ let vs=['right','front','left'].filter(v=>[s,...shownOthers].some(x=>x.points.some(p=>p.view===v)||x.strokes.some(k=>k.view===v)));if(!vs.length)vs=['front'];
+ const gap=40,bw=Math.min((W-2*M-gap*(vs.length-1))/vs.length,500),bh=bw*4/3,x0=(W-(bw*vs.length+gap*(vs.length-1)))/2;
+ for(let i=0;i<vs.length;i++){const img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(viewSvg(s,vs[i],Math.round(bw*2))));
+  const x=x0+i*(bw+gap);if(headOf(vs[i])){const hi=await loadImg(headOf(vs[i]));ctx.drawImage(hi,x,y,bw,bh)}ctx.drawImage(img,x,y,bw,bh);ctx.strokeStyle='#E8DFD8';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);T(VIEWS[vs[i]],x+bw/2,y+bh+40,`600 26px ${SANS}`,'#8B7F7A','center')}
+ y+=bh+70;
+ if(byDate()){T('FARBE = BEHANDLUNGSDATUM',M,y,`700 22px ${SANS}`,'#8B7F7A');y+=44;let lx=M;
+  for(const x of [s,...shownOthers]){const lab=fmtDate(x.date)+(x.id===s.id?' (diese)':'');ctx.font=`500 26px ${SANS}`;const tw=ctx.measureText(lab).width;
+   if(lx+40+tw>W-M){lx=M;y+=40}ctx.fillStyle=sessColor(x.id);ctx.fillRect(lx,y-22,26,26);T(lab,lx+36,y,`500 26px ${SANS}`);lx+=36+tw+40}
+  y+=40;let px2=M;S.settings.products.forEach((p,i)=>{ctx.fillStyle='#8B7F7A';const sh=SHAPES[i%SHAPES.length],cx=px2+12,cy=y-10,r=11;ctx.beginPath();
+   if(sh==='circle')ctx.arc(cx,cy,r,0,7);else if(sh==='square')ctx.rect(cx-r,cy-r,2*r,2*r);else if(sh==='diamond'){ctx.moveTo(cx,cy-r*1.3);ctx.lineTo(cx+r*1.3,cy);ctx.lineTo(cx,cy+r*1.3);ctx.lineTo(cx-r*1.3,cy)}
+   else if(sh==='triangle'){ctx.moveTo(cx,cy-r*1.3);ctx.lineTo(cx+r*1.2,cy+r*.85);ctx.lineTo(cx-r*1.2,cy+r*.85)}else{for(let k=0;k<6;k++)ctx.lineTo(cx+r*1.1*Math.cos(Math.PI/3*k),cy+r*1.1*Math.sin(Math.PI/3*k))}
+   ctx.fill();ctx.font=`400 24px ${SANS}`;const tw=ctx.measureText(p.name).width;T(p.name,px2+32,y,`400 24px ${SANS}`,'#8B7F7A');px2+=32+tw+36});y+=60}
+ const tt=totals(s);
+ if(tt.length){T('SUMME UND CHARGE',M,y,`700 22px ${SANS}`,'#8B7F7A');y+=20;
+  tt.forEach(t=>{y+=48;ctx.fillStyle=t.color;ctx.beginPath();ctx.arc(M+12,y-10,11,0,7);ctx.fill();T(t.name,M+40,y,`600 30px ${SANS}`);T(doseTxt(t.sum,t.unit),M+620,y,`700 30px ${SANS}`);T('Charge: '+(s.charges[t.name]||'—'),M+900,y,`400 30px ${SANS}`)});y+=60}
+ const cols=[['Nr',M,70],['Ansicht',M+70,210],['Region',M+280,420],['Präparat',M+700,330],['Dosis',M+1030,150],['Tiefe / Technik',M+1180,234]];
+ const head=()=>{ctx.fillStyle='#F6F1EC';ctx.fillRect(M,y,W-2*M,52);cols.forEach(c=>T(c[0],c[1]+12,y+35,`700 22px ${SANS}`,'#8B7F7A'));y+=52};
+ if(s.points.length){head();
+  s.points.forEach((p,i)=>{if(y+50>H-200){newPage();head()}
+   const r=[String(i+1),VIEWS[p.view],p.region,p.pname,doseTxt(p.dose,p.unit),[p.depth,p.tech].filter(Boolean).join(', ')||'–'];
+   ctx.fillStyle=ptCol(p);ctx.beginPath();ctx.arc(cols[0][1]+26,y+30,16,0,7);ctx.fill();T(r[0],cols[0][1]+26,y+39,`700 22px ${SANS}`,'#fff','center');
+   for(let c=1;c<cols.length;c++){ctx.font=`400 26px ${SANS}`;let t=r[c];while(ctx.measureText(t).width>cols[c][2]-20&&t.length>3)t=t.slice(0,-2)+'…';T(t,cols[c][1]+12,y+39,`${c===4?700:400} 26px ${SANS}`)}
+   y+=60;ctx.fillStyle='#EFE8E2';ctx.fillRect(M,y-4,W-2*M,2)});y+=40}
+ if(s.notes){ctx.font=`400 28px ${SANS}`;const lines=wrap(ctx,s.notes,W-2*M);if(y+60>H-200)newPage();T('NOTIZEN',M,y+10,`700 22px ${SANS}`,'#8B7F7A');y+=56;
+  lines.forEach(l=>{if(y>H-200){newPage()}T(l,M,y,`400 28px ${SANS}`);y+=40});y+=20}
+ if(y>H-330)newPage();
+ const sy=H-230;ctx.fillStyle='#2A2321';ctx.fillRect(M,sy,620,2);ctx.fillRect(W-M-620,sy,620,2);T('Ort, Datum',M,sy+36,`400 22px ${SANS}`,'#8B7F7A');T('Unterschrift Ärztin / Arzt',W-M-620,sy+36,`400 22px ${SANS}`,'#8B7F7A');
+ pages.forEach((c,i)=>{ctx=c.getContext('2d');T(`${P.name} · Injektionsprotokoll vom ${fmtDate(s.date)}`,M,H-80,`400 20px ${SANS}`,'#B0A49E');T(`Seite ${i+1} / ${pages.length}`,W-M,H-80,`400 20px ${SANS}`,'#B0A49E','right')});
+ return pages;
+}
+function pdfFromJpegs(pages){
+ const enc=s=>{const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a};
+ const parts=[],offs=[];let off=0;const push=x=>{const b=typeof x==='string'?enc(x):x;parts.push(b);off+=b.length};
+ const obj=(n,fn)=>{offs[n]=off;push(n+' 0 obj\n');fn();push('\nendobj\n')};
+ const N=pages.length,PW=595.28,PH=841.89;push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>push(`<< /Type /Pages /Kids [${pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')}] /Count ${N} >>`));
+ pages.forEach((pg,i)=>{const p=3+i*3;const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im${i} Do Q`;
+  obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`));
+  obj(p+1,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(p+2,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.data.length} >>\nstream\n`);push(pg.data);push('\nendstream')})});
+ const total=3+N*3,xr=off;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let n=1;n<total;n++)x+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
+ push(x);push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+$('#pdf').onclick=async()=>{
+ clearTimeout(saveT);await DB.put('sessions',S.session);
+ const m=modal(`<h2>PDF wird erstellt …</h2><p>Einen Moment.</p>`);
+ try{const pages=await buildReport();
+  const jp=pages.map(c=>{const u=c.toDataURL('image/jpeg',0.92),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return {data:a,w:c.width,h:c.height}});
+  const blob=pdfFromJpegs(jp),safe=(S.patient.name||'Patientin').replace(/[^\wäöüÄÖÜß-]+/g,'_');
+  const file=new File([blob],`Injektionsprotokoll_${safe}_${S.session.date}.pdf`,{type:'application/pdf'});
+  const prev=pages[0].toDataURL('image/jpeg',0.7);
+  m.el.querySelector('.dlg').innerHTML=`<h2>PDF bereit</h2><p>${pages.length} Seite${pages.length>1?'n':''}. Über „Teilen“ in „Dateien“ sichern, per AirDrop an den Praxis-PC senden und in TurboMed (Praxissoftware) ablegen.</p><img class="prev" src="${prev}" alt="Vorschau"><div class="acts"><button class="btn ghost" id="pX">Schließen</button><button class="btn primary" id="pS">Teilen / Sichern</button></div>`;
+  $('#pX').onclick=m.close;$('#pS').onclick=async()=>{if(await shareFile(file))m.close()};
+ }catch(err){m.close();console.error(err);ask('PDF fehlgeschlagen',esc(err.message||err),[{l:'OK',v:1,k:'primary'}])}
+};
+
+/* ---------- Backup ---------- */
+async function exportBackup(){
+ const data={app:'punktgenau',version:1,exported:new Date().toISOString(),settings:{...S.settings,pinHash:null},patients:await DB.all('patients'),sessions:await DB.all('sessions')};
+ const file=new File([JSON.stringify(data)],`Punktgenau-Backup_${todayISO()}.json`,{type:'application/json'});
+ const m=modal(`<h2>Backup erstellen</h2><p>Enthält ${data.patients.length} Patientinnen und ${data.sessions.length} Behandlungen. Bitte an einem sicheren Ort speichern (z. B. Praxis-PC), da es Patientendaten enthält.</p><div class="acts"><button class="btn ghost" id="bX">Abbrechen</button><button class="btn primary" id="bS">Backup sichern</button></div>`);
+ $('#bX').onclick=m.close;$('#bS').onclick=async()=>{if(await shareFile(file)){S.settings.lastBackup=Date.now();await saveSettings();m.close();toast('Backup erstellt');renderHome();if($('#settings').classList.contains('on'))renderSettings()}};
+}
+async function importBackup(f){
+ try{const d=JSON.parse(await f.text());if(d.app!=='punktgenau')throw new Error('Keine Punktgenau-Backup-Datei.');
+  if(!await ask('Backup einspielen?',`${d.patients.length} Patientinnen und ${d.sessions.length} Behandlungen werden übernommen. Vorhandene Einträge mit gleicher Kennung werden überschrieben, alles andere bleibt erhalten.`,[{l:'Abbrechen',v:false,k:'ghost'},{l:'Einspielen',v:true,k:'primary'}]))return;
+  for(const p of d.patients)await DB.put('patients',p);for(const s of d.sessions)await DB.put('sessions',s);
+  if(d.settings){const pin=S.settings.pinHash;S.settings={...DEFAULT_SETTINGS,...d.settings,pinHash:pin};await saveSettings()}
+  toast('Backup eingespielt');renderSettings();
+ }catch(e){ask('Import fehlgeschlagen',esc(e.message),[{l:'OK',v:1,k:'primary'}])}
+}
+
+/* ---------- Einstellungen ---------- */
+async function renderSettings(){
+ const st=S.settings;let persisted=false;try{persisted=await navigator.storage?.persisted?.()}catch(e){}
+ $('#setWrap').innerHTML=`
+ <div class="sec" style="margin-top:0">Praxis</div>
+ <div class="box"><label class="muted">Praxisname (erscheint im PDF)</label><input class="field" id="stPr" value="${esc(st.practice)}" placeholder="z. B. Praxis für Frauenheilkunde …">
+ <label class="muted">Behandler/innen (mit Komma trennen)</label><input class="field" id="stDr" value="${esc(st.practitioners.join(', '))}" placeholder="Dr. med. …"></div>
+ <div class="sec">Präparate</div>
+ <div class="box"><div class="prow muted" style="font-size:12px;font-weight:700"><span>Farbe</span><span>Name</span><span>Einheit</span><span>Standard</span><span>Schritt</span><span></span></div>
+ ${st.products.map((p,i)=>`<div class="prow" data-i="${i}"><input type="color" data-f="color" value="${p.color}"><input data-f="name" value="${esc(p.name)}"><select data-f="unit"><option ${p.unit==='E'?'selected':''} value="E">E</option><option ${p.unit==='ml'?'selected':''} value="ml">ml</option></select><input data-f="dose" inputmode="decimal" value="${num(p.dose)}"><input data-f="step" inputmode="decimal" value="${num(p.step)}"><button class="btn danger icon" data-rm="${i}">✕</button></div>`).join('')}
+ <button class="btn" id="stAdd" style="margin-top:6px">+ Präparat</button>
+ <div class="muted" style="margin-top:10px">E = Einheiten (Botulinumtoxin), ml = Milliliter. Achtung: Einheiten verschiedener Toxin-Präparate sind nicht austauschbar – ggf. je Präparat einen eigenen Eintrag anlegen.</div></div>
+ <div class="sec">Bedienung</div>
+ <div class="box">
+  <div class="switch"><div><b>Auch mit dem Finger zeichnen</b><div class="muted">Aus = nur Apple Pencil setzt Punkte, die Hand kann aufliegen.</div></div><button class="tg ${st.fingerDraw?'on':''}" id="stFg"></button></div>
+  <div class="switch"><div><b>Linienstärke</b></div><div class="chips" style="margin:0">${[2,3,5].map(w=>`<button class="chip ${st.strokeW===w?'on':''}" data-w="${w}">${{2:'Fein',3:'Mittel',5:'Kräftig'}[w]}</button>`).join('')}</div></div>
+ </div>
+ <div class="sec">Sicherheit & Daten</div>
+ <div class="box">
+  <div class="switch"><div><b>PIN-Sperre</b><div class="muted">Sperrt die App beim Verlassen. Empfohlen, da Patientendaten gespeichert sind.</div></div><button class="btn" id="stPin">${st.pinHash?'PIN entfernen':'PIN festlegen'}</button></div>
+  <div class="switch"><div><b>Backup</b><div class="muted">${st.lastBackup?'Zuletzt: '+new Date(st.lastBackup).toLocaleString('de-DE'):'Noch kein Backup erstellt.'}</div></div><div class="row"><button class="btn" id="stImp">Einspielen</button><button class="btn primary" id="stExp">Exportieren</button></div></div>
+  <div class="switch"><div><b>Dauerhafter Speicher</b><div class="muted">${persisted?'Aktiv – iPadOS löscht die Daten nicht automatisch.':'Nicht bestätigt. App über „Zum Home-Bildschirm“ installieren und regelmäßig Backups machen.'}</div></div><span class="pill">${persisted?'✓ aktiv':'—'}</span></div>
+  <input type="file" id="stFile" accept="application/json,.json" style="display:none">
+ </div>
+ <div class="muted" style="margin-top:22px;line-height:1.5">Alle Daten werden ausschließlich lokal auf diesem iPad gespeichert und nicht übertragen. Rechtsverbindliche Dokumentation ist das exportierte PDF in der Praxissoftware.</div>
+ <div class="muted" style="margin-top:10px;font-size:12px">3D-Kopfmodelle: Mann – Lee Perry-Smith-Scan von Infinite-Realities (CC BY 3.0); Frau – ICT Face Model, USC Institute for Creative Technologies (MIT-Lizenz).</div>`;
+ const w=$('#setWrap');
+ $('#stPr').onchange=e=>{st.practice=e.target.value.trim();saveSettings()};
+ $('#stDr').onchange=e=>{st.practitioners=e.target.value.split(',').map(x=>x.trim()).filter(Boolean);saveSettings()};
+ w.querySelectorAll('.prow[data-i]').forEach(r=>r.onchange=e=>{const p=st.products[+r.dataset.i],f=e.target.dataset.f;if(!f)return;let v=e.target.value;
+  if(f==='dose'||f==='step'){v=parseFloat(v.replace(',','.'));if(!(v>=0))return}p[f]=v;saveSettings()});
+ w.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const p=st.products[+b.dataset.rm];if(await ask('Präparat entfernen?',`„${esc(p.name)}“ wird aus der Auswahl entfernt. Bereits dokumentierte Punkte bleiben unverändert.`)){st.products.splice(+b.dataset.rm,1);await saveSettings();renderSettings()}});
+ $('#stAdd').onclick=async()=>{st.products.push({id:uid(),name:'Neues Präparat',unit:'ml',color:'#6B7A8F',dose:0.1,step:0.05});await saveSettings();renderSettings()};
+ $('#stFg').onclick=()=>{st.fingerDraw=!st.fingerDraw;saveSettings();renderSettings()};
+ w.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{st.strokeW=+b.dataset.w;saveSettings();renderSettings()});
+ $('#stExp').onclick=exportBackup;$('#stImp').onclick=()=>$('#stFile').click();
+ $('#stFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importBackup(f)};
+ $('#stPin').onclick=async()=>{
+  if(st.pinHash){if(await ask('PIN entfernen?','Die App ist danach ohne PIN zugänglich.')){st.pinHash=null;await saveSettings();renderSettings()}return}
+  const a=await form('PIN festlegen',[{key:'p1',label:'4-stellige PIN',type:'password'},{key:'p2',label:'PIN wiederholen',type:'password'}],'Festlegen');
+  if(!a)return;if(!/^\d{4}$/.test(a.p1)||a.p1!==a.p2){ask('PIN nicht gespeichert','Bitte zweimal dieselbe 4-stellige Zahl eingeben.',[{l:'OK',v:1,k:'primary'}]);return}
+  st.pinHash=await sha(a.p1);await saveSettings();toast('PIN aktiv');renderSettings()};
+}
+$('#setBack').onclick=()=>{renderHome();show('home')};
+
+/* ---------- Start ---------- */
+(async()=>{
+ try{await DB.open()}catch(e){document.body.innerHTML='<div class="empty" style="padding:80px 24px"><h2>Speicher nicht verfügbar</h2>Dieser Browser erlaubt hier keine lokale Speicherung. Bitte die App direkt in Safari öffnen.</div>';return}
+ const st=await DB.get('meta','settings');S.settings={...structuredClone(DEFAULT_SETTINGS),...(st||{})};if(!st)await saveSettings();
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+ await loadHeads();buildPad();await renderHome();
+ if(S.settings.pinHash){show('lock');afterUnlock=()=>show('home')}else show('home');
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

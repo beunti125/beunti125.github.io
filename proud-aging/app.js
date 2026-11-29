@@ -384,6 +384,7 @@ function svgI(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 function nextWeekly(m){var d=today();for(var i=0;i<8;i++){var x=addDays(d,i);if(wd(x)===+m.day&&!(i===0&&takenOn(x,m.id+':weekly')))return x;}return null;}
 function vMeds(){
   var t=T(),h='<div class="pagehead"><h1>'+esc(t.medsTitle)+'</h1><p>'+esc(t.medsHint)+'</p></div>';
+  h+='<button class="btn full" data-act="addMed" style="margin-bottom:14px">'+ic('plus')+esc(t.addMed)+'</button>';
   if(S.meds.length){
     var tot=0,ok=0;for(var i=0;i<7;i++){var d=addDays(today(),-i);askDoses(d).forEach(function(x){tot++;if(takenOn(d,x.k))ok++;});}
     if(S.medAsk===false)h+='<p class="muted" style="margin:0 4px 12px">'+esc(t.medAskOffHint)+'</p>';
@@ -400,8 +401,7 @@ function vMeds(){
         '<div class="mslots">'+slots+'</div>'+
         (nx?'<p class="mc-next">'+svgI(SLOTIC.weekly)+esc(t.medNext)+': <strong>'+esc(nx===today()?t.today:fd(nx,{weekday:'short',day:'numeric',month:'short'}))+'</strong></p>':'')+
         (wk||S.medAsk===false?'':'<div class="mstrip">'+strip+'</div>')+'</div>';}).join('');
-  } else h+='<p class="empty card">'+esc(t.none)+'</p>';
-  h+='<button class="btn full" data-act="addMed" style="margin-bottom:12px">'+ic('plus')+esc(t.addMed)+'</button>';
+  } else h+='<p class="empty card">'+esc(t.noMeds)+'</p>';
   return h;
 }
 
@@ -435,14 +435,14 @@ function bindMedSuggest(){var f=sheet.querySelector('form')||sheet,inp=f.querySe
     [].forEach.call(f.querySelectorAll('input[name=w]'),function(c){c.checked=(c.value===m[4]);});
     box.hidden=true;toast(T().medFilled);});
 }
-function sheetMed(id){
+function sheetMed(id,opt){opt=opt||{};
   var t=T(),ex=null;S.meds.forEach(function(m){if(m.id===id)ex=m;});var m=ex||{name:'',dose:'',how:'',when:['evening']};
   var checks='<div class="field"><span>'+esc(t.medWhen)+'</span><div class="checks">'+SLOTS.concat(['weekly']).map(function(s){return '<label><input type="checkbox" name="w" value="'+s+'"'+(m.when.indexOf(s)>=0?' checked':'')+'><span>'+esc(s==='weekly'?t.weekly:t.slots[s])+'</span></label>';}).join('')+'</div></div>'+
     '<label class="field"><span>'+esc(t.weekday)+' ('+esc(t.weekly)+')</span><select class="input" name="day">'+[1,2,3,4,5,6,0].map(function(n){return '<option value="'+n+'"'+(+(m.day==null?wd():m.day)===n?' selected':'')+'>'+esc(wdName(n))+'</option>';}).join('')+'</select></label>';
   openSheet('<h2>'+esc(ex?t.editMed:t.addMed)+'</h2>'+fText('name',t.medName,m.name,'',true)+fText('dose',t.medDose,m.dose,t.medDoseEx,true)+'<div class="dchips" id="dchips"></div>'+checks+fActions(!!ex),
   function(f){var w=[].map.call(f.querySelectorAll('input[name=w]:checked'),function(x){return x.value;});var nm=f.querySelector('[name=name]').value.trim(),ds=f.dose.value.trim();
     if(!nm||!ds||!w.length){showErr(f,S.lang==='en'?'Please fill in name, dose and time.':S.lang==='tr'?'Lütfen ad, doz ve zamanı girin.':'Bitte Name, Dosierung und Zeitpunkt angeben.');return false;}
-    var dy=+f.querySelector('[name=day]').value;if(ex){ex.name=nm;ex.dose=ds;ex.when=w;ex.day=dy;}else S.meds.push({id:uid(),name:nm,dose:ds,how:'',when:w,day:dy,since:today(),src:PM?'praxis':undefined});save();render();toast(t.saved);},
+    var dy=+f.querySelector('[name=day]').value;if(ex){ex.name=nm;ex.dose=ds;ex.when=w;ex.day=dy;}else S.meds.push({id:uid(),name:nm,dose:ds,how:'',when:w,day:dy,since:(opt.since&&opt.since<today()?opt.since:today()),src:PM?'praxis':undefined});save();render();toast(t.saved);},
   function(a,f){if(a==='del'){var b=f.querySelector('[data-sact=del]');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='?';showErr(f,t.medDeleteQ);return;}S.meds=S.meds.filter(function(x){return x.id!==id;});save();sheet.close();render();toast(t.deleted);}});
   bindMedSuggest();bindDoseChips();
 }
@@ -906,7 +906,7 @@ function startForm(d){
   if(M.sleep){steps.push('h','through');if(hotOn())steps.push('hotN');}
   if(M.mood){if(hotOn())steps.push('hotD');steps.push('mood','energy');}
   if(M.weight&&S.glp1)steps.push('gi');
-  if(M.meds&&askDoses(d).length)steps.push('meds');
+  if(M.meds&&(askDoses(d).length||!S.meds.length))steps.push('meds');
   if(M.weight&&weightDue(d))steps.push('kg');
   if(M.sleep&&(genDue()||genHere))steps.push('ein','durch');
   var ac=M.aes?aesCheckFor(d):null,as=M.aes?aesSatFor(d):null;if(ac)steps.push('aesC');if(as)steps.push('aesS','aesR');if(M.aes&&skinDue(d))steps.push('skin');if(M.aes&&wishDue(d))steps.push('wish');
@@ -940,7 +940,7 @@ function vForm(){
   else if(k==='hotD'){q=t.q_hotD;body=bigStepper('hotD',a.hotD,0,30,1,'',0);}
   else if(k==='mood'){q=t.q_mood;body=scale5('mood');}
   else if(k==='energy'){q=t.q_energy;body=scale5('energy');}
-  else if(k==='meds'){q=t.q_meds;hint=t.q_medsHint;body='<div class="card">'+askDoses(F.d).map(function(x){var on=!!a.meds[x.k];return '<button class="check'+(on?' on':'')+'" data-act="fMed" data-k="'+x.k+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct"><strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong><span class="small muted">'+esc(slotLabel(x.m,x.s))+'</span></span></button>';}).join('')+'</div>';}
+  else if(k==='meds'){q=t.q_meds;hint=t.q_medsHint;var qd=askDoses(F.d);body=(qd.length?'<div class="card">'+qd.map(function(x){var on=!!a.meds[x.k];return '<button class="check'+(on?' on':'')+'" data-act="fMed" data-k="'+x.k+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct"><strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong><span class="small muted">'+esc(slotLabel(x.m,x.s))+'</span></span></button>';}).join('')+'</div>':'<p class="empty card">'+esc(t.noMeds)+'</p>')+'<button class="btn light full qaddmed" data-act="addMedQ">'+ic('plus')+esc(tx({de:'Weiteres Medikament hinzufügen',en:'Add another medication',tr:'Başka ilaç ekle'}))+'</button>';}
   else if(k==='gi'){q=t.q_gi;hint=t.q_giHint;body=yesNo('gi');}
   else if(k==='kg'){q=t.q_kgWeekly;hint=t.q_kg+' '+t.q_kgHint;opt=true;body='<label class="field"><span>'+esc(t.weightKg)+'</span><input class="input big-in" type="text" inputmode="decimal" name="fkg" value="'+esc(a.kg)+'" placeholder="72'+T().dec+'5"></label><p class="err ferr" hidden>25–300 '+t.kg+'</p>';}
   else if(k==='ein'){q=t.genEin;hint=t.genEinHint;body=yesNo('ein');}
@@ -962,7 +962,7 @@ function ansText(k){var t=T(),a=F.a,v=a[k];
   if(k==='mood'||k==='energy'||k==='aesS'||k==='skin')return v+'/5 · '+t.scale[v-1];
   if(k==='wish')return v.length?v.map(function(w){return t.wishAreas[w];}).join(', '):t.notGiven;
   if(k==='aesC')return {ok:t.aesOk,mild:t.aesMild,bad:t.aesBad}[v]||'–';
-  if(k==='meds'){var ds=askDoses(F.d),n=ds.filter(function(x){return a.meds[x.k];}).length;return n+' / '+ds.length+' '+t.taken;}
+  if(k==='meds'){var ds=askDoses(F.d);if(!ds.length)return T().noMeds;var n=ds.filter(function(x){return a.meds[x.k];}).length;return n+' / '+ds.length+' '+t.taken;}
   if(k==='kg')return v?num(pnum(v))+' '+t.kg:t.notGiven; if(k==='note')return v?v:t.notGiven;
   return v==null?'–':(v?t.yes:t.no);}
 function qLabel(k){var t=T();return {h:t.q_h,through:t.q_through,hotN:t.q_hotN,hotD:t.q_hotD,mood:t.q_mood,energy:t.q_energy,meds:t.q_meds,kg:t.q_kg,ein:t.genEin,durch:t.genDurch,note:t.q_note,gi:t.q_gi,aesC:t.aesCheckL,aesS:t.aesSatL,aesR:t.q_aesR,skin:t.skinL,wish:t.wishL}[k];}
@@ -1172,6 +1172,7 @@ root.addEventListener('click',function(e){
   else if(a==='editWeight')sheetWeight(b.dataset.d);
   else if(a==='goal')sheetGoal();
   else if(a==='addMed')sheetMed();
+  else if(a==='addMedQ')sheetMed(null,{since:F&&F.d});
   else if(a==='editMed')sheetMed(b.dataset.id);
   else if(a==='addMood')sheetMood();
   else if(a==='editMood')sheetMood(b.dataset.d);

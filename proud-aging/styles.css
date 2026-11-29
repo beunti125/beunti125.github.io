@@ -879,3 +879,4 @@ p,small{text-wrap:pretty}
 .legend .trv{color:var(--navy);font-weight:700}
 .chart .goalt,.chart .mkt{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .legend i.lh{width:7px;height:7px;border-radius:50%;background:#C9A36B}
+.qaddmed{margin-top:12px}

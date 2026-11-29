@@ -355,12 +355,15 @@ function slotLabel(m,s){var t=T();return s==='weekly'?t.weekly+' ('+wdName(m.day
 function askDoses(d){var ds=doses(d);return S.medAsk===false?ds.filter(function(x){return /:weekly$/.test(x.k);}):ds;}
 function doses(d){d=d||today();var a=[];S.meds.forEach(function(m){if(m.since&&d<m.since)return;SLOTS.forEach(function(s){if(m.when.indexOf(s)>=0)a.push({m:m,s:s,k:m.id+':'+s});});if(m.when.indexOf('weekly')>=0&&+m.day===wd(d))a.push({m:m,s:'weekly',k:m.id+':weekly'});});return a;}
 function takenOn(d,k){return !!(S.medLog[d]&&S.medLog[d][k]);}
+function gDoses(list){var g=[],idx={};list.forEach(function(x){var w=wkOf(x.m),id=(w?'wk:'+w:'id:'+x.m.id)+'|'+x.s;
+  if(idx[id]==null){idx[id]=g.length;g.push({m:x.m,s:x.s,ks:[x.k],alt:[]});}else{g[idx[id]].ks.push(x.k);g[idx[id]].alt.push(x.m.name+' '+x.m.dose);}});return g;}
+function gLabel(x){return '<strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong>'+(x.alt.length?'<span class="small muted galt">= '+esc(x.alt.join(', '))+'</span>':'');}
 function medChecklist(){
   var t=T(),ds=doses(),d=today();
   if(!ds.length)return '<p class="muted small" style="margin:6px 0 10px">'+esc(t.noMeds)+'</p><button class="btn light sm" data-act="go" data-v="meds">'+esc(t.addMeds)+'</button>';
-  var n=ds.filter(function(x){return takenOn(d,x.k);}).length;
-  return '<div class="progress" aria-hidden="true"><i style="width:'+Math.round(n/ds.length*100)+'%"></i></div><p class="muted small" style="margin:0 0 4px">'+n+' / '+ds.length+' '+esc(t.taken)+'</p>'+
-    ds.map(function(x){var on=takenOn(d,x.k);return '<button class="check'+(on?' on':'')+'" data-act="take" data-k="'+x.k+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct"><strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong><span class="small muted">'+esc(slotLabel(x.m,x.s))+(x.m.how?' · '+esc(x.m.how):'')+'</span></span></button>';}).join('');
+  var gs=gDoses(ds),n=gs.filter(function(x){return x.ks.some(function(k){return takenOn(d,k);});}).length;
+  return '<div class="progress" aria-hidden="true"><i style="width:'+Math.round(n/gs.length*100)+'%"></i></div><p class="muted small" style="margin:0 0 4px">'+n+' / '+gs.length+' '+esc(t.taken)+'</p>'+
+    gs.map(function(x){var on=x.ks.some(function(k){return takenOn(d,k);});return '<button class="check'+(on?' on':'')+'" data-act="take" data-k="'+x.ks.join(',')+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct">'+gLabel(x)+'<span class="small muted">'+esc(slotLabel(x.m,x.s))+(x.m.how?' · '+esc(x.m.how):'')+'</span></span></button>';}).join('');
 }
 function medForm(m){var n=(m.name+' '+(m.how||'')).toLowerCase(),hit=null;
   MEDDB.forEach(function(x){if(!hit&&m.name.toLowerCase().indexOf(x[0].toLowerCase())===0)hit=x[3];});
@@ -454,7 +457,7 @@ function sheetMed(id,opt){opt=opt||{};
     var tw=wkTwin(nm,ex&&ex.id);
     if(tw&&!f.dataset.wkok){var box=f.querySelector('#wkwarn'),wk=wkOf(nm);
       box.innerHTML='<p><strong>'+esc(tx({de:'Gleicher Wirkstoff',en:'Same active ingredient',tr:'Aynı etken madde'}))+' ('+esc(wk)+'):</strong> '+esc(tx({de:'„'+nm+'“ ist dasselbe Medikament wie „'+tw.name+' '+tw.dose+'“, nur unter anderem Namen. Bitte nicht doppelt einnehmen.'+(normq(ds)!==normq(tw.dose)?' Achtung, andere Dosis ('+tw.dose+' → '+ds+'): Die Anzahl der Kapseln bzw. Anwendungen bitte mit der Ärztin klären.':''),en:'“'+nm+'” is the same medicine as “'+tw.name+' '+tw.dose+'”, just under another name. Please do not take it twice.'+(normq(ds)!==normq(tw.dose)?' Note the different dose ('+tw.dose+' → '+ds+'): please confirm the number of capsules or applications with your doctor.':''),tr:'“'+nm+'”, “'+tw.name+' '+tw.dose+'” ile aynı ilaçtır, sadece farklı isimle. Lütfen iki kez almayın.'+(normq(ds)!==normq(tw.dose)?' Dikkat, farklı doz ('+tw.dose+' → '+ds+'): kapsül veya uygulama sayısını lütfen doktorunuzla netleştirin.':'')}))+'</p>'+
-        '<div class="wkbtns"><button type="button" class="btn" data-sact="wkreplace">'+esc(tx({de:'„'+tw.name+'“ ersetzen',en:'Replace “'+tw.name+'”',tr:'“'+tw.name+'” yerine koy'}))+'</button><button type="button" class="btn light" data-sact="wkboth">'+esc(tx({de:'Trotzdem zusätzlich',en:'Add anyway',tr:'Yine de ekle'}))+'</button></div>';
+        '<div class="wkbtns"><button type="button" class="btn" data-sact="wkreplace">'+esc(tx({de:'„'+tw.name+'“ ersetzen',en:'Replace “'+tw.name+'”',tr:'“'+tw.name+'” yerine koy'}))+'</button><button type="button" class="btn light" data-close>'+esc(t.cancel)+'</button></div>';
       box.hidden=false;box.scrollIntoView({block:'nearest',behavior:'smooth'});return false;}
     doSave(f,nm,ds,w,null);},
   function(a,f){if(a==='wkreplace'||a==='wkboth'){var w=[].map.call(f.querySelectorAll('input[name=w]:checked'),function(x){return x.value;});var nm=f.querySelector('[name=name]').value.trim(),ds=f.dose.value.trim();doSave(f,nm,ds,w,a==='wkreplace'?wkTwin(nm,ex&&ex.id):null);sheet.close();return;}
@@ -965,7 +968,7 @@ function vForm(){
   else if(k==='hotD'){q=t.q_hotD;body=bigStepper('hotD',a.hotD,0,30,1,'',0);}
   else if(k==='mood'){q=t.q_mood;body=scale5('mood');}
   else if(k==='energy'){q=t.q_energy;body=scale5('energy');}
-  else if(k==='meds'){q=t.q_meds;hint=t.q_medsHint;var qd=askDoses(F.d);body=(qd.length?'<div class="card">'+qd.map(function(x){var on=!!a.meds[x.k];return '<button class="check'+(on?' on':'')+'" data-act="fMed" data-k="'+x.k+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct"><strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong><span class="small muted">'+esc(slotLabel(x.m,x.s))+'</span></span></button>';}).join('')+'</div>':'<p class="empty card">'+esc(t.noMeds)+'</p>')+'<button class="btn light full qaddmed" data-act="addMedQ">'+ic('plus')+esc(tx({de:'Weiteres Medikament hinzufügen',en:'Add another medication',tr:'Başka ilaç ekle'}))+'</button>';}
+  else if(k==='meds'){q=t.q_meds;hint=t.q_medsHint;var qd=askDoses(F.d);body=(qd.length?'<div class="card">'+gDoses(qd).map(function(x){var on=x.ks.some(function(k){return a.meds[k];});return '<button class="check'+(on?' on':'')+'" data-act="fMed" data-k="'+x.ks.join(',')+'" aria-pressed="'+on+'"><span class="box">'+ic('check')+'</span><span class="ct">'+gLabel(x)+'<span class="small muted">'+esc(slotLabel(x.m,x.s))+'</span></span></button>';}).join('')+'</div>':'<p class="empty card">'+esc(t.noMeds)+'</p>')+'<button class="btn light full qaddmed" data-act="addMedQ">'+ic('plus')+esc(tx({de:'Weiteres Medikament hinzufügen',en:'Add another medication',tr:'Başka ilaç ekle'}))+'</button>';}
   else if(k==='gi'){q=t.q_gi;hint=t.q_giHint;body=yesNo('gi');}
   else if(k==='kg'){q=t.q_kgWeekly;hint=t.q_kg+' '+t.q_kgHint;opt=true;body='<label class="field"><span>'+esc(t.weightKg)+'</span><input class="input big-in" type="text" inputmode="decimal" name="fkg" value="'+esc(a.kg)+'" placeholder="72'+T().dec+'5"></label><p class="err ferr" hidden>25–300 '+t.kg+'</p>';}
   else if(k==='ein'){q=t.genEin;hint=t.genEinHint;body=yesNo('ein');}
@@ -987,7 +990,7 @@ function ansText(k){var t=T(),a=F.a,v=a[k];
   if(k==='mood'||k==='energy'||k==='aesS'||k==='skin')return v+'/5 · '+t.scale[v-1];
   if(k==='wish')return v.length?v.map(function(w){return t.wishAreas[w];}).join(', '):t.notGiven;
   if(k==='aesC')return {ok:t.aesOk,mild:t.aesMild,bad:t.aesBad}[v]||'–';
-  if(k==='meds'){var ds=askDoses(F.d);if(!ds.length)return T().noMeds;var n=ds.filter(function(x){return a.meds[x.k];}).length;return n+' / '+ds.length+' '+t.taken;}
+  if(k==='meds'){var ds=askDoses(F.d);if(!ds.length)return T().noMeds;var gs=gDoses(ds),n=gs.filter(function(x){return x.ks.some(function(k){return a.meds[k];});}).length;return n+' / '+gs.length+' '+t.taken;}
   if(k==='kg')return v?num(pnum(v))+' '+t.kg:t.notGiven; if(k==='note')return v?v:t.notGiven;
   return v==null?'–':(v?t.yes:t.no);}
 function qLabel(k){var t=T();return {h:t.q_h,through:t.q_through,hotN:t.q_hotN,hotD:t.q_hotD,mood:t.q_mood,energy:t.q_energy,meds:t.q_meds,kg:t.q_kg,ein:t.genEin,durch:t.genDurch,note:t.q_note,gi:t.q_gi,aesC:t.aesCheckL,aesS:t.aesSatL,aesR:t.q_aesR,skin:t.skinL,wish:t.wishL}[k];}
@@ -1182,7 +1185,7 @@ root.addEventListener('click',function(e){
   else if(a==='fPrev')formPrev();
   else if(a==='fSkip')formSkip();
   else if(a==='fAns'){if(Date.now()<navLock)return;if(navigator.vibrate){try{navigator.vibrate(8);}catch(err){}}formAnswer(b.dataset.k,b.dataset.val);}
-  else if(a==='fMed'){var mk=b.dataset.k;F.a.meds[mk]=!F.a.meds[mk];render();}
+  else if(a==='fMed'){var mks=b.dataset.k.split(','),mv=!mks.some(function(k){return F.a.meds[k];});mks.forEach(function(k){F.a.meds[k]=mv;});render();}
   else if(a==='fJump'){F.i=+b.dataset.i;render();window.scrollTo(0,0);}
   else if(a==='fSave')formSave();
   else if(a==='fCancel'){F=null;setView('fill');}
@@ -1201,7 +1204,7 @@ root.addEventListener('click',function(e){
   else if(a==='editMed')sheetMed(b.dataset.id);
   else if(a==='addMood')sheetMood();
   else if(a==='editMood')sheetMood(b.dataset.d);
-  else if(a==='take'){var d=today(),k=b.dataset.k;S.medLog[d]=S.medLog[d]||{};S.medLog[d][k]=!S.medLog[d][k];save();var y=window.scrollY;render();window.scrollTo(0,y);}
+  else if(a==='take'){var d=today(),tks=b.dataset.k.split(',');S.medLog[d]=S.medLog[d]||{};var tv=!tks.some(function(k){return S.medLog[d][k];});tks.forEach(function(k){S.medLog[d][k]=tv;});save();var y=window.scrollY;render();window.scrollTo(0,y);}
   else if(a==='lang'){S.lang=b.dataset.l;save();render();}
   else if(a==='export')exportData();
   else if(a==='demo')confirmSheet(t.demoHint,t.demo,demoData);

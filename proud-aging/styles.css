@@ -890,3 +890,4 @@ p,small{text-wrap:pretty}
 .wkbtns .btn{margin:0;min-width:0;font-size:.9rem;padding-left:8px;padding-right:8px;white-space:normal;line-height:1.2}
 .mc-wk{display:inline-block;font-size:.78rem;color:var(--muted);background:#F1ECE4;border-radius:999px;padding:3px 9px;margin-left:6px}
 .mc-prev{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.ct .galt{display:block;margin:1px 0 2px}

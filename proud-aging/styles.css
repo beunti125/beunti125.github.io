@@ -880,3 +880,13 @@ p,small{text-wrap:pretty}
 .chart .goalt,.chart .mkt{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .legend i.lh{width:7px;height:7px;border-radius:50%;background:#C9A36B}
 .qaddmed{margin-top:12px}
+
+/* Wirkstoff-Abgleich */
+.wkhint{margin:-6px 2px 12px;font-size:.86rem;color:var(--muted);line-height:1.4}
+.wkhint strong{color:var(--navy)}
+.wkwarn{background:#FFF4E5;border:1px solid #F1C98A;border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-size:.92rem;line-height:1.45;color:#5A3B0E}
+.wkwarn p{margin:0 0 10px}
+.wkbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wkbtns .btn{margin:0;min-width:0;font-size:.9rem;padding-left:8px;padding-right:8px;white-space:normal;line-height:1.2}
+.mc-wk{display:inline-block;font-size:.78rem;color:var(--muted);background:#F1ECE4;border-radius:999px;padding:3px 9px;margin-left:6px}
+.mc-prev{margin:8px 0 0;font-size:.82rem;color:var(--muted)}

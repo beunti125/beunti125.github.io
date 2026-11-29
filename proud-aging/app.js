@@ -355,9 +355,9 @@ function slotLabel(m,s){var t=T();return s==='weekly'?t.weekly+' ('+wdName(m.day
 function askDoses(d){var ds=doses(d);return S.medAsk===false?ds.filter(function(x){return /:weekly$/.test(x.k);}):ds;}
 function doses(d){d=d||today();var a=[];S.meds.forEach(function(m){if(m.since&&d<m.since)return;SLOTS.forEach(function(s){if(m.when.indexOf(s)>=0)a.push({m:m,s:s,k:m.id+':'+s});});if(m.when.indexOf('weekly')>=0&&+m.day===wd(d))a.push({m:m,s:'weekly',k:m.id+':weekly'});});return a;}
 function takenOn(d,k){return !!(S.medLog[d]&&S.medLog[d][k]);}
-function gDoses(list){var g=[],idx={};list.forEach(function(x){var w=wkOf(x.m),id=(w?'wk:'+w:'id:'+x.m.id)+'|'+x.s;
-  if(idx[id]==null){idx[id]=g.length;g.push({m:x.m,s:x.s,ks:[x.k],alt:[]});}else{g[idx[id]].ks.push(x.k);g[idx[id]].alt.push(x.m.name+' '+x.m.dose);}});return g;}
-function gLabel(x){return '<strong>'+esc(x.m.name)+' · '+esc(x.m.dose)+'</strong>'+(x.alt.length?'<span class="small muted galt">= '+esc(x.alt.join(', '))+'</span>':'');}
+function gDoses(list){var g=[],idx={};list.forEach(function(x){var w=wkOf(x.m),id=(w?'wk:'+w:'id:'+x.m.id)+'|'+x.s,nm=x.m.name+' · '+x.m.dose;
+  if(idx[id]==null){idx[id]=g.length;g.push({m:x.m,s:x.s,ks:[x.k],nms:[nm],wk:w});}else{g[idx[id]].ks.push(x.k);if(g[idx[id]].nms.indexOf(nm)<0)g[idx[id]].nms.push(nm);}});return g;}
+function gLabel(x){var w=x.wk&&x.nms.some(function(n){return normq(n).indexOf(normq(x.wk))!==0;})?x.wk:'';return '<strong>'+esc(x.nms.join(' / '))+'</strong>'+(w?'<span class="small muted galt">= '+esc(w)+'</span>':'');}
 function medChecklist(){
   var t=T(),ds=doses(),d=today();
   if(!ds.length)return '<p class="muted small" style="margin:6px 0 10px">'+esc(t.noMeds)+'</p><button class="btn light sm" data-act="go" data-v="meds">'+esc(t.addMeds)+'</button>';

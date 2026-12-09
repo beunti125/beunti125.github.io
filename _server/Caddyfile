@@ -1,0 +1,35 @@
+{
+	email info@frauenarzt-berlin-charlottenburg.de
+}
+
+(sicherheit) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+	}
+	log {
+		output file /var/log/caddy/zugriff.log {
+			roll_keep_for 336h
+		}
+	}
+}
+
+proudaging.de {
+	import sicherheit
+	root * /srv/site
+	@intern path /_server/* /.git/* /README.md
+	respond @intern 404
+	encode zstd gzip
+	@bilder path *.jpg *.woff2
+	header @bilder Cache-Control "public, max-age=2592000"
+	file_server
+}
+
+www.proudaging.de, proudageing.de, www.proudageing.de {
+	import sicherheit
+	redir https://proudaging.de{uri} permanent
+}

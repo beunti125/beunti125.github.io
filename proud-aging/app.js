@@ -1262,9 +1262,15 @@ try{if(!S.badges)checkBadges(true);}catch(e){}
 /* Schnellstart wie ein Widget: Tipp aufs App-Symbol oeffnet direkt den heutigen Fragebogen */
 function canAutoForm(){return !!(S.mods&&S.lang&&!PM&&!F&&!dayDone(today()));}
 var wantForm=/[?&]start=form\b/.test(location.search)||location.hash==='#fragebogen',wasUpd=false;
+/* Probe von der Website (?probe=1&lang=de): direkt der Fragebogen, alle Bereiche ausgewaehlt */
+var probe=/[?&]probe\b/.test(location.search),pLang=(location.search.match(/[?&]lang=(de|en|tr)\b/)||[])[1];
+if(probe){if(pLang)S.lang=pLang;
+  var pFresh=!S.sleep.length&&!S.weight.length&&!S.meds.length&&!S.mood.length&&!S.aes.length;
+  if(!S.mods||pFresh){S.who=S.who||'meno';var pm={};MODS.forEach(function(k){pm[k]=true;});S.mods=pm;if(S.filled)delete S.filled[today()];}
+  PM=false;F=null;save();wantForm=true;}
 try{wasUpd=!!sessionStorage.getItem('pa-upd');}catch(e){}
 if(wantForm&&history.replaceState)history.replaceState(null,'',location.pathname);
-if(canAutoForm()&&!wasUpd&&(wantForm||S.autoForm!==false))startForm(today());else render();
+if(probe&&S.mods)startForm(today());else if(canAutoForm()&&!wasUpd&&(wantForm||S.autoForm!==false))startForm(today());else render();
 var hiddenAt=0;
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='hidden'){hiddenAt=Date.now();return;}

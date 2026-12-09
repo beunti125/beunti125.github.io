@@ -8,7 +8,9 @@ if(window.innerWidth>=480&&window.name!=='pa-inner'){
   var fit=function(){var ph=document.getElementById('pfPhone');if(!ph)return;var sc=Math.min(1,(window.innerHeight-40)/872,(window.innerWidth-40)/418);ph.style.transform='translate(-50%,-50%) scale('+sc+')';};fit();window.addEventListener('resize',fit);
   return;
 }
-var KEY='proud-aging-app-v1';
+/* Probe von der Website: eigener Speicher, echte Daten bleiben unberuehrt */
+var PROBE=/[?&]probe\b/.test(location.search);try{if(PROBE)sessionStorage.setItem('pa-probe','1');else if(sessionStorage.getItem('pa-probe'))PROBE=true;}catch(e){}
+var KEY=PROBE?'proud-aging-probe-v1':'proud-aging-app-v1';
 var ICONS={
   today:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -1262,12 +1264,11 @@ try{if(!S.badges)checkBadges(true);}catch(e){}
 /* Schnellstart wie ein Widget: Tipp aufs App-Symbol oeffnet direkt den heutigen Fragebogen */
 function canAutoForm(){return !!(S.mods&&S.lang&&!PM&&!F&&!dayDone(today()));}
 var wantForm=/[?&]start=form\b/.test(location.search)||location.hash==='#fragebogen',wasUpd=false;
-/* Probe von der Website (?probe=1&lang=de): direkt der Fragebogen, alle Bereiche ausgewaehlt */
+/* Probe von der Website (?probe=1&lang=de): erfundene Beispieldaten, alle Bereiche, direkt der heutige Fragebogen */
 var probe=/[?&]probe\b/.test(location.search),pLang=(location.search.match(/[?&]lang=(de|en|tr)\b/)||[])[1];
-if(probe){if(pLang)S.lang=pLang;
-  var pFresh=!S.sleep.length&&!S.weight.length&&!S.meds.length&&!S.mood.length&&!S.aes.length;
-  if(!S.mods||pFresh){S.who=S.who||'meno';var pm={};MODS.forEach(function(k){pm[k]=true;});S.mods=pm;if(S.filled)delete S.filled[today()];}
-  PM=false;F=null;save();wantForm=true;}
+if(probe){if(pLang)S.lang=pLang;PM=false;F=null;demoData();var td=today();
+  ['sleep','mood','weight','gi','skin'].forEach(function(k){S[k]=(S[k]||[]).filter(function(x){return x.d!==td;});});
+  if(S.filled)delete S.filled[td];if(S.medLog)delete S.medLog[td];save();wantForm=true;}
 try{wasUpd=!!sessionStorage.getItem('pa-upd');}catch(e){}
 if(wantForm&&history.replaceState)history.replaceState(null,'',location.pathname);
 if(probe&&S.mods)startForm(today());else if(canAutoForm()&&!wasUpd&&(wantForm||S.autoForm!==false))startForm(today());else render();

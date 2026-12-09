@@ -202,7 +202,7 @@ var DC={sleep:0,mood:0,weight:0};
 function dcInfo(kind,d){
   if(kind==='mood'){var m=moodFor(d);return m&&m.mood!=null?{c:'mv'+m.mood,dot:hotOn()&&m.hot>0}:null;}
   if(kind==='sleep'){var s=sleepFor(d);return s?{c:s.h>=7?'sv3':s.h>=6?'sv2':'sv1',dot:hotOn()&&!!s.hot,x:!s.through}:null;}
-  var w=null;S.weight.forEach(function(x){if(x.d===d)w=x;});return w?{c:'wv',lbl:num(w.kg)}:null;}
+  var w=null;S.weight.forEach(function(x){if(x.d===d&&(!w||wMine(x)))w=x;});return w?{c:'wv',lbl:num(w.kg)}:null;}
 function dayCal(kind){var t=T(),base=parse(today()),off=DC[kind]||0,first=new Date(base.getFullYear(),base.getMonth()+off,1),yy=first.getFullYear(),mm=first.getMonth(),dim=new Date(yy,mm+1,0).getDate(),lead=(first.getDay()+6)%7,td=today();
   var src=kind==='mood'?S.mood:kind==='sleep'?S.sleep:S.weight,oldest=src.reduce(function(a,x){return !a||x.d<a?x.d:a;},null);
   var canPrev=oldest&&oldest<yy+'-'+String(mm+1).padStart(2,'0')+'-01';
@@ -263,6 +263,7 @@ function xAxis(d0,d1,X,TP,H,B){var g='';dTicks(d0,d1).forEach(function(k){var x=
 function lineChart(pts,goal,unit,labelFn,marks,opt){
   opt=opt||{};var t=T(),W=340,H=220,L=36,R=14,TP=18,B=26,id='lg'+(++CHID);
   if(!pts.length)return '<p class="empty">'+esc(t.none)+'</p>';
+  pts=pts.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});
   var vs=pts.map(function(p){return p.v;});if(goal!=null)vs.push(goal);
   var lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs),st=niceStep(Math.max(hi-lo,1),5),mn=Math.floor((lo-st*.4)/st)*st,mx=Math.ceil((hi+st*.4)/st)*st;
   var d0=opt.from&&opt.from<pts[0].d?opt.from:pts[0].d,d1=opt.to&&opt.to>pts[pts.length-1].d?opt.to:pts[pts.length-1].d;if(d1===d0)d1=addDays(d0,1);
@@ -272,24 +273,36 @@ function lineChart(pts,goal,unit,labelFn,marks,opt){
   g+=xAxis(d0,d1,X,TP,H,B);
   if(goal!=null)g+='<line class="goal" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(goal)+'" y2="'+Y(goal)+'"/><text class="goalt" x="'+(W-R)+'" y="'+(Y(goal)-5)+'" text-anchor="end">'+esc(t.goal)+' '+num(goal)+' '+unit+'</text>';
   (marks||[]).forEach(function(z){if(z.d<d0||z.d>d1)return;var x=X(z.d).toFixed(1);g+='<line class="mk" x1="'+x+'" x2="'+x+'" y1="'+TP+'" y2="'+(H-B)+'"/><text class="mkt" x="'+(+x+3)+'" y="'+(TP+8)+'">'+esc(z.dose)+'</text>';});
-  var P=pts.map(function(p){return [X(p.d).toFixed(1),Y(p.v).toFixed(1)];});
-  if(pts.length>1)g+='<path class="area" fill="url(#'+id+')" d="M'+P[0][0]+','+Y(mn).toFixed(1)+' L'+P.map(function(q){return q.join(',');}).join(' L')+' L'+P[P.length-1][0]+','+Y(mn).toFixed(1)+' Z"/>';
-  var trend=false,slope=0;
-  if(pts.length>=4){var xs=pts.map(function(p){return dDiff(pts[0].d,p.d);}),n0=xs.length,mxs=xs.reduce(function(a,b){return a+b;},0)/n0,mys=vs.slice(0,n0).reduce(function(a,b){return a+b;},0)/n0,sxy=0,sxx=0;
-    xs.forEach(function(x,i){sxy+=(x-mxs)*(pts[i].v-mys);sxx+=(x-mxs)*(x-mxs);});
+  /* zwei Kurven: eigene Werte (Patientin) und Praxis-Werte */
+  var own=pts.filter(function(p){return p.src!=='praxis';}),prx=pts.filter(function(p){return p.src==='praxis';});
+  var dates=[];pts.forEach(function(p){if(dates.indexOf(p.d)<0)dates.push(p.d);});
+  var pt=function(p){return [X(p.d).toFixed(1),Y(p.v).toFixed(1)];};
+  if(own.length>1){var P0=own.map(pt);g+='<path class="area" fill="url(#'+id+')" d="M'+P0[0][0]+','+Y(mn).toFixed(1)+' L'+P0.map(function(q){return q.join(',');}).join(' L')+' L'+P0[P0.length-1][0]+','+Y(mn).toFixed(1)+' Z"/>';}
+  var trend=false,slope=0,tser=own.length>=4?own:prx.length>=4?prx:null;
+  if(tser){var xs=tser.map(function(p){return dDiff(tser[0].d,p.d);}),n0=xs.length,mxs=xs.reduce(function(a,b){return a+b;},0)/n0,mys=tser.reduce(function(a,p){return a+p.v;},0)/n0,sxy=0,sxx=0;
+    xs.forEach(function(x,i){sxy+=(x-mxs)*(tser[i].v-mys);sxx+=(x-mxs)*(x-mxs);});
     if(sxx>0){slope=sxy/sxx;var fy=function(x){return mys+slope*(x-mxs);};
-      g+='<line class="trend" x1="'+P[0][0]+'" y1="'+Y(fy(0)).toFixed(1)+'" x2="'+P[n0-1][0]+'" y2="'+Y(fy(xs[n0-1])).toFixed(1)+'"/>';trend=true;}}
-  g+='<polyline class="line" points="'+P.map(function(q){return q.join(',');}).join(' ')+'"/>';
-  var pr=false;pts.forEach(function(p,i){if(p.src==='praxis')pr=true;g+='<circle class="dot'+(p.src==='praxis'?' pr':'')+'" cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="'+(pts.length>40?3:4.5)+'"/>';});
+      g+='<line class="trend" x1="'+X(tser[0].d).toFixed(1)+'" y1="'+Y(fy(0)).toFixed(1)+'" x2="'+X(tser[n0-1].d).toFixed(1)+'" y2="'+Y(fy(xs[n0-1])).toFixed(1)+'"/>';trend=true;}}
+  var r=pts.length>40?3:4.5;
+  [[own,''],[prx,' pr']].forEach(function(sr){var a=sr[0];if(!a.length)return;var P=a.map(pt);
+    if(a.length>1)g+='<polyline class="line'+sr[1]+'" points="'+P.map(function(q){return q.join(',');}).join(' ')+'"/>';
+    a.forEach(function(p,i){g+='<circle class="dot'+sr[1]+'" data-g="'+dates.indexOf(p.d)+'" cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="'+(sr[1]?r+0.5:r)+'"/>';});});
   if(pts.length>=3){var iMax=0,iMin=0;pts.forEach(function(p,i){if(p.v>pts[iMax].v)iMax=i;if(p.v<pts[iMin].v)iMin=i;});
     if(pts[iMax].v>pts[iMin].v){var cl=function(x){return Math.max(L+14,Math.min(W-R-14,+x));};
       var gy=goal!=null?Y(goal):-99,near=function(y,x){return Math.abs(y-gy)<14&&x>W-100;};
-      var ya=+P[iMax][1]-9,yb=+P[iMin][1]+17;
-      if(ya>TP+4&&!near(ya,+P[iMax][0]))g+='<text class="mmt" x="'+cl(P[iMax][0])+'" y="'+ya.toFixed(1)+'" text-anchor="middle">'+num(pts[iMax].v)+'</text>';
-      if(yb<H-B-2&&!near(yb,+P[iMin][0]))g+='<text class="mmt" x="'+cl(P[iMin][0])+'" y="'+yb.toFixed(1)+'" text-anchor="middle">'+num(pts[iMin].v)+'</text>';}}
-  var n=pts.length;pts.forEach(function(p,i){var x0=i===0?L:(X(pts[i-1].d)+X(p.d))/2,x1=i===n-1?W-R:(X(p.d)+X(pts[i+1].d))/2;g+='<rect class="hit" data-i="'+i+'" x="'+x0+'" y="'+TP+'" width="'+Math.max(1,x1-x0)+'" height="'+(H-TP-B)+'"/>';});
-  var lg=(trend||pr)?'<div class="legend"><span><i class="ln"></i>'+esc(tx({de:'Messwerte',en:'Readings',tr:'Ölçümler'}))+'</span>'+(trend?'<span><i class="lt"></i>'+esc(tx({de:'Trend',en:'Trend',tr:'Eğilim'}))+': <strong class="trv">'+(slope*7>0.05?'+':slope*7<-0.05?'−':'±')+num(Math.abs(slope*7))+' '+esc(unit)+' '+esc(tx({de:'pro Woche',en:'per week',tr:'haftada'}))+'</strong></span>':'')+(pr?'<span><i class="lp"></i>'+esc(tx({de:'in der Praxis gemessen',en:'measured at the practice',tr:'muayenehanede ölçüldü'}))+'</span>':'')+'</div>':'';
-  var info=pts.map(labelFn);
+      var A=pt(pts[iMax]),Bm=pt(pts[iMin]),ya=+A[1]-9,yb=+Bm[1]+17;
+      if(ya>TP+4&&!near(ya,+A[0]))g+='<text class="mmt" x="'+cl(A[0])+'" y="'+ya.toFixed(1)+'" text-anchor="middle">'+num(pts[iMax].v)+'</text>';
+      if(yb<H-B-2&&!near(yb,+Bm[0]))g+='<text class="mmt" x="'+cl(Bm[0])+'" y="'+yb.toFixed(1)+'" text-anchor="middle">'+num(pts[iMin].v)+'</text>';}}
+  var n=dates.length;dates.forEach(function(d,i){var x0=i===0?L:(X(dates[i-1])+X(d))/2,x1=i===n-1?W-R:(X(d)+X(dates[i+1]))/2;g+='<rect class="hit" data-i="'+i+'" x="'+x0+'" y="'+TP+'" width="'+Math.max(1,x1-x0)+'" height="'+(H-TP-B)+'"/>';});
+  var both=own.length&&prx.length,lgp=[];
+  if(own.length&&(both||trend))lgp.push('<span><i class="ln"></i>'+esc(opt.ownLbl||tx({de:'Messwerte',en:'Readings',tr:'Ölçümler'}))+'</span>');
+  if(prx.length)lgp.push('<span><i class="lp2"></i>'+esc(opt.prLbl||tx({de:'in der Praxis gemessen',en:'measured at the practice',tr:'muayenehanede ölçüldü'}))+'</span>');
+  if(trend)lgp.push('<span><i class="lt"></i>'+esc(tx({de:'Trend',en:'Trend',tr:'Eğilim'}))+(both?' ('+esc(tser===own?(opt.ownShort||tx({de:'eigene Werte',en:'own readings',tr:'kendi ölçümleriniz'})):tx({de:'Praxis',en:'practice',tr:'muayenehane'}))+')':'')+': <strong class="trv">'+(slope*7>0.05?'+':slope*7<-0.05?'−':'±')+num(Math.abs(slope*7))+' '+esc(unit)+' '+esc(tx({de:'pro Woche',en:'per week',tr:'haftada'}))+'</strong></span>');
+  var lg=lgp.length?'<div class="legend">'+lgp.join('')+'</div>':'';
+  /* Abstand Praxiswaage zu eigener Waage (Messungen hoechstens 3 Tage auseinander) */
+  var df=[];if(both)prx.forEach(function(p){var b=null,bd=99;own.forEach(function(o){var k=Math.abs(dDiff(o.d,p.d));if(k<bd){bd=k;b=o;}});if(b&&bd<=3)df.push(p.v-b.v);});
+  if(df.length){var av=df.reduce(function(a,b){return a+b;},0)/df.length;if(Math.abs(av)>=0.1)lg+='<p class="scdiff">'+esc(opt.diffLbl||tx({de:'Praxiswaage im Vergleich zu eigener Waage',en:'Practice scale compared with own scale',tr:'Muayenehane tartısı kendi tartınıza göre'}))+': <strong>Ø '+(av>0?'+':'−')+num(Math.abs(av))+' '+esc(unit)+'</strong></p>';}
+  var info=dates.map(function(d){var a=[];[own,prx].forEach(function(sr){sr.forEach(function(p,i){if(p.d===d)a.push(labelFn(p,i,sr));});});return fdl(d)+': '+a.join(' · ')+(opt.extra?opt.extra(d):'');});
   return '<div class="chart line-chart" data-info="'+esc(JSON.stringify(info))+'"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+'</svg>'+lg+'<div class="chartinfo muted">'+esc(t.tapPoint)+'</div></div>';
 }
 function sleepChart(days,es){
@@ -318,7 +331,7 @@ function bindCharts(){
     var info=JSON.parse(c.getAttribute('data-info')||'[]'),out=c.querySelector('.chartinfo'),svg=c.querySelector('svg');
     function pick(e){var h=e.target.closest('.hit');if(!h)return;var i=+h.dataset.i;out.textContent=info[i];out.classList.remove('muted');
       [].forEach.call(svg.querySelectorAll('.sel'),function(s){s.classList.remove('sel');});
-      var bars=svg.querySelectorAll('.dot');if(bars.length&&bars[i])bars[i].classList.add('sel');}
+      var grp=svg.querySelectorAll('.dot[data-g="'+i+'"]');if(grp.length)[].forEach.call(grp,function(b){b.classList.add('sel');});else{var bars=svg.querySelectorAll('.dot');if(bars.length&&bars[i])bars[i].classList.add('sel');}}
     svg.addEventListener('click',pick);svg.addEventListener('pointermove',function(e){var el=e.pointerType==='mouse'?e.target:document.elementFromPoint(e.clientX,e.clientY);if(el&&svg.contains(el))pick({target:el});});
   });
 }
@@ -329,19 +342,22 @@ function vWeight(){
   var h='<div class="pagehead"><h1>'+esc(t.weightTitle)+'</h1></div>';
   h+='<div class="kpis"><div class="kpi"><span>'+esc(t.current)+'</span><strong>'+(last?num(last.kg)+' '+t.kg:'–')+'</strong></div><div class="kpi"><span>'+esc(t.sinceStart)+'</span><strong>'+(all0.length>1?(last.kg-first.kg>0?'+':'−')+num(Math.abs(last.kg-first.kg))+' '+t.kg:'–')+'</strong></div><div class="kpi"><span>'+esc(t.goal)+'</span><strong>'+(S.goal?num(S.goal)+' '+t.kg:'–')+'</strong></div></div>';
   if(S.glp1){var g14=last14().map(giFor).filter(Boolean);h+='<div class="card"><div class="row"><h2>'+esc(t.giDays)+'</h2><span class="big">'+g14.filter(function(x){return x.v;}).length+' / '+g14.length+'</span></div><p class="sub" style="margin:2px 0 0">'+esc(t.moodSub)+'</p></div>';}
-  h+='<div class="card"><h2>'+esc(t.weightChart)+'</h2>'+lineChart(w.map(function(x){return {d:x.d,v:x.kg,src:x.src};}),S.goal,t.kg,function(p,i,a){var dz=null;(S.doseLog||[]).forEach(function(z){if(z.d<=p.d)dz=z;});var pv=i>0?a[i-1]:null;return fdl(p.d)+': '+num(p.v)+' '+t.kg+(pv?' ('+(p.v-pv.v>0?'+':p.v-pv.v<0?'−':'±')+num(Math.abs(p.v-pv.v))+')':'')+(p.src==='praxis'?' · '+t.fromPraxis:'')+(dz?' · '+dz.name+' '+dz.dose:'');},(S.doseLog||[]).filter(function(z){return z.d>=from;}),{from:from,to:today()})+(w.length>1?'<p class="rngdelta">'+esc(t.rngDelta.replace('{r}',t.rngDat[RANGE>91?2:RANGE>14?1:0]))+': <strong>'+(w[w.length-1].kg-w[0].kg>0?'+':'−')+num(Math.abs(w[w.length-1].kg-w[0].kg))+' '+t.kg+'</strong></p>':'')+'</div>';
+  h+='<div class="card"><h2>'+esc(t.weightChart)+'</h2>'+lineChart(w.map(function(x){return {d:x.d,v:x.kg,src:x.src};}),S.goal,t.kg,function(p,i,a){var pv=i>0?a[i-1]:null;return (p.src==='praxis'?t.fromPraxis:wOwnLbl())+' '+num(p.v)+' '+t.kg+(pv?' ('+(p.v-pv.v>0?'+':p.v-pv.v<0?'−':'±')+num(Math.abs(p.v-pv.v))+')':'');},(S.doseLog||[]).filter(function(z){return z.d>=from;}),{from:from,to:today(),ownLbl:wOwnLbl(1),ownShort:PM?tx({de:'Patientin',en:'patient',tr:'hasta'}):null,diffLbl:PM?tx({de:'Praxiswaage im Vergleich zur Waage der Patientin',en:'Practice scale compared with the patient\'s scale',tr:'Muayenehane tartısı hastanın tartısına göre'}):null,prLbl:tx({de:'Praxis-Messungen',en:'Practice readings',tr:'Muayenehane ölçümleri'}),extra:function(d){var dz=null;(S.doseLog||[]).forEach(function(z){if(z.d<=d)dz=z;});return dz?' · '+dz.name+' '+dz.dose:'';}})+(w.length>1?'<p class="rngdelta">'+esc(t.rngDelta.replace('{r}',t.rngDat[RANGE>91?2:RANGE>14?1:0]))+': <strong>'+(w[w.length-1].kg-w[0].kg>0?'+':'−')+num(Math.abs(w[w.length-1].kg-w[0].kg))+' '+t.kg+'</strong></p>':'')+'</div>';
   h+='<div class="btnrow2"><button class="btn" data-act="addWeight">'+ic('pen')+esc(t.enterWeight)+'</button><button class="btn light" data-act="goal">'+esc(t.setGoal)+'</button></div>';
   var all=S.weight.slice().sort(byDate).slice(0,6);
-  h+=dayCal('weight')+'<div class="card"><h2>'+esc(T().dcLastW)+'</h2>'+(all.length?'<ul class="list">'+all.map(function(x){return '<li><div><div class="t">'+num(x.kg)+' '+t.kg+(x.src==='praxis'?' <span class="pbadge">'+esc(t.fromPraxis)+'</span>':'')+'</div><div class="m">'+esc(fdl(x.d))+'</div></div><button class="edit" data-act="editWeight" data-d="'+x.d+'" aria-label="'+esc(t.edit)+'">'+ic('pen')+'</button></li>';}).join('')+'</ul>':'<p class="empty">'+esc(t.none)+'</p>')+'</div>';
+  h+=dayCal('weight')+'<div class="card"><h2>'+esc(T().dcLastW)+'</h2>'+(all.length?'<ul class="list">'+all.map(function(x){return '<li><div><div class="t">'+num(x.kg)+' '+t.kg+(x.src==='praxis'?' <span class="pbadge">'+esc(t.fromPraxis)+'</span>':'')+'</div><div class="m">'+esc(fdl(x.d))+'</div></div>'+(PM||x.src!=='praxis'?'<button class="edit" data-act="editWeight" data-d="'+x.d+'" data-src="'+(x.src==='praxis'?'praxis':'')+'" aria-label="'+esc(t.edit)+'">'+ic('pen')+'</button>':'')+'</li>';}).join('')+'</ul>':'<p class="empty">'+esc(t.none)+'</p>')+'</div>';
   return h;
 }
-function sheetWeight(d){
-  var t=T(),ex=null;S.weight.forEach(function(x){if(x.d===d)ex=x;});
+function wMine(x){return PM?x.src==='praxis':x.src!=='praxis';}
+function wOwnLbl(long){return PM?tx(long?{de:'Messungen der Patientin',en:'Patient readings',tr:'Hasta ölçümleri'}:{de:'Patientin',en:'Patient',tr:'Hasta'}):tx(long?{de:'Ihre eigenen Messungen',en:'Your own readings',tr:'Kendi ölçümleriniz'}:{de:'Eigene Waage',en:'Own scale',tr:'Kendi tartınız'});}
+function wSet(d,kg){S.weight=S.weight.filter(function(x){return !(x.d===d&&wMine(x));});if(kg!=null)S.weight.push(PM?{d:d,kg:Math.round(kg*10)/10,src:'praxis'}:{d:d,kg:Math.round(kg*10)/10});}
+function sheetWeight(d,src){
+  var t=T(),ex=null;if(src==='praxis'&&!PM)return;S.weight.forEach(function(x){if(x.d===d&&wMine(x))ex=x;});
   var last=S.weight.slice().sort(byDate)[0],e=ex||{d:d||today(),kg:last?last.kg:70};
   openSheet('<h2>'+esc(t.enterWeight)+'</h2>'+fDate(e.d)+'<label class="field"><span>'+esc(t.weightKg)+'</span><input class="input" type="text" inputmode="decimal" name="kg" value="'+num(e.kg)+'" required></label>'+fActions(!!ex),
   function(f){var kg=pnum(f.kg.value);if(!(kg>=25&&kg<=300)){showErr(f,'25–300 '+t.kg);return false;}var d=f.d.value||today();
-    S.weight=S.weight.filter(function(x){return x.d!==d&&x.d!==e.d;});S.weight.push(PM?{d:d,kg:Math.round(kg*10)/10,src:'praxis'}:{d:d,kg:Math.round(kg*10)/10});save();render();toast(t.saved);},
-  function(a){if(a==='del'){S.weight=S.weight.filter(function(x){return x.d!==e.d;});save();sheet.close();render();toast(t.deleted);}});
+    if(ex&&ex.d!==d)wSet(ex.d,null);wSet(d,kg);save();render();toast(t.saved);},
+  function(a){if(a==='del'){wSet(e.d,null);save();sheet.close();render();toast(t.deleted);}});
 }
 function sheetGoal(){var t=T();
   openSheet('<h2>'+esc(t.setGoal)+'</h2><label class="field"><span>'+esc(t.goalKg)+'</span><input class="input" type="text" inputmode="decimal" name="g" value="'+(S.goal?num(S.goal):'')+'"></label>'+fActions(false),
@@ -809,7 +825,7 @@ function demoData(){
   }
   /* Gewicht wöchentlich, Wegovy-Start vor 168 Tagen */
   for(var k=N-7;k>=0;k-=7){var dd=addDays(d0,-k),q=(N-7-k)/(N-7);w.push({d:dd,kg:Math.round((88.6-10.4*(1-Math.pow(1-q,1.6))+(rnd()-.5)*0.5)*10)/10});}
-  w[2].src='praxis';w[8].src='praxis';w[14].src='praxis';w[20].src='praxis';
+  [2,6,10,14,18,22].forEach(function(k){var b=w[k];if(b)w.push({d:addDays(b.d,2),kg:Math.round((b.kg-0.1+0.7+(rnd()-.5)*0.4)*10)/10,src:'praxis'});});w=w.filter(function(x){return x.d<=d0;});
   var dl=[[-168,'0,25 mg'],[-140,'0,5 mg'],[-112,'1 mg'],[-84,'1,7 mg'],[-42,'2,4 mg']].map(function(x){return {d:addDays(d0,x[0]),name:'Wegovy',dose:x[1]};});
   /* Magen-Darm: gehäuft nach Dosis-Erhöhung */
   Object.keys(fl).forEach(function(dd){var near=dl.some(function(x){var n=dDiff(x.d,dd);return n>=0&&n<=5;});gi.push({d:dd,v:near?rnd()<0.55:rnd()<0.06});});
@@ -934,7 +950,7 @@ function sheetDay(){var t=T();openSheet('<h2>'+esc(t.chooseDay)+'</h2>'+fDate(ad
 
 /* ---------- Fragebogen ---------- */
 function startForm(d){
-  var s=sleepFor(d),m=moodFor(d),w=null;S.weight.forEach(function(x){if(x.d===d)w=x;});
+  var s=sleepFor(d),m=moodFor(d),w=null;S.weight.forEach(function(x){if(x.d===d&&wMine(x))w=x;});
   var meds={};askDoses(d).forEach(function(x){meds[x.k]=takenOn(d,x.k);});
   var M=mods(),steps=[],genHere=S.gen&&S.gen.at===d,gi=giFor(d);
   if(M.sleep){steps.push('h','through');if(hotOn())steps.push('hotN');}
@@ -1014,7 +1030,7 @@ function formSave(){
   if(has('wish'))S.wish={at:d,areas:a.wish.slice()};
   S.filled[d]=true;
   if(F.steps.indexOf('meds')>=0){S.medLog[d]=S.medLog[d]||{};for(var k in a.meds)S.medLog[d][k]=!!a.meds[k];}
-  if(has('kg')){var kg=pnum(a.kg);S.weight=S.weight.filter(function(x){return x.d!==d;});if(kg>=25&&kg<=300)S.weight.push(PM?{d:d,kg:Math.round(kg*10)/10,src:'praxis'}:{d:d,kg:Math.round(kg*10)/10});}
+  if(has('kg')){var kg=pnum(a.kg);wSet(d,kg>=25&&kg<=300?kg:null);}
   if(F.steps.indexOf('ein')>=0&&a.ein!=null&&a.durch!=null)S.gen={at:d,ein:!!a.ein,durch:!!a.durch};
   save();var dd=d;F=null;view='done';root.className='app formmode'+(REDUCED?'':' pa-in');lastKey='done';lastFi=-1;
   var isToday=dd===today(),ins=isToday?insight():'';var nb=checkBadges();var nbH=nb.length?'<div class="newbdg">'+nb.map(function(id){var B=t.bdg[id];return '<div class="nb"><span class="bi">'+badgeIc(id)+'</span><div><small>'+esc(t.bdgNew)+'</small><strong>'+esc(B[0])+'</strong><p>'+esc(B[1])+'</p></div></div>';}).join('')+'</div>':'';
@@ -1203,7 +1219,7 @@ root.addEventListener('click',function(e){
   else if(a==='editSleep')sheetSleep(b.dataset.d);
   else if(a==='gen')sheetGen();
   else if(a==='addWeight')sheetWeight();
-  else if(a==='editWeight')sheetWeight(b.dataset.d);
+  else if(a==='editWeight')sheetWeight(b.dataset.d,b.dataset.src);
   else if(a==='goal')sheetGoal();
   else if(a==='addMed')sheetMed();
   else if(a==='addMedQ')sheetMed(null,{since:F&&F.d});

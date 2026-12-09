@@ -891,3 +891,12 @@ p,small{text-wrap:pretty}
 .mc-wk{display:inline-block;font-size:.78rem;color:var(--muted);background:#F1ECE4;border-radius:999px;padding:3px 9px;margin-left:6px}
 .mc-prev{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
 .ct .galt{display:block;margin:1px 0 2px}
+/* Gewicht: zweite Kurve (Praxis-Messungen) */
+.chart .line.pr{stroke:#B5652A;stroke-width:2.2}
+.chart .dot.pr{fill:#fff;stroke:#B5652A;stroke-width:2.6}
+.chart .dot.pr.sel{fill:#B5652A;stroke:#fff}
+.legend i.lp2{width:14px;height:10px;border-radius:0;background:none;position:relative;border-top:2.5px solid #B5652A;margin-top:5px}
+.legend i.lp2::after{content:"";position:absolute;left:2px;top:-6.5px;width:6px;height:6px;border-radius:50%;background:#fff;border:2px solid #B5652A}
+.scdiff{margin:8px 0 0;font-size:.85rem;color:var(--muted)}.scdiff strong{color:var(--ink)}
+.scdiff strong{white-space:nowrap}
+.chart .line:not(.pr){stroke-width:2.6}

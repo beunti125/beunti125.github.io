@@ -1311,11 +1311,24 @@ var POOL={ bowl:["teriyaki","sesam","drumsticks","gebratenenudeln","friedrice"],
 for(var _s in SLOTS2) SLOTS2[_s].forEach(function(sl){ if(POOL[sl].indexOf(_s)<0) POOL[sl].push(_s); });
 var FREE=["Freie Wahl – heute kein passendes Rezept",null];
 var FAKE_NAME={crispy:"Crispy-Chicken-Burger + Ofenpommes", smash:"Smash-Burger + Ofenpommes", schnitzel:"Rahmschnitzel + Pommes", steak:"Steak mit Pfeffer-Rahmsoße + Pommes"};
+/* Budget: fester Betrag pro Woche, Plan wird passend gebaut */
+var OB_BUDGETS=[[40,"40 €"],[50,"50 €"],[60,"60 €"],[70,"70 €"],[80,"80 €"],[0,"Egal"]];
+function budgetEur(P){ if(!P) return 0; if(P.budgetEur!=null) return +P.budgetEur; return P.budget==="low"?40:(P.budget==="mid"?60:0); }
+function bLevel(P){ var B=budgetEur(P); return !B?"high":(B<=40?"low":(B<=60?"mid":"high")); }
+function planCost(P,G){ var base=baseFor(P).reduce(function(a,b){return a+b[2];},0), sum=0; for(var r=1;r<=NW;r++) sum+=shopFor(G[r]).reduce(function(a,b){return a+b[2];},0)+base; return sum/NW; }
+var PLAN_COST=null;
+function genPlanFit(P){
+  var B=budgetEur(P), G=genPlan(P), c=planCost(P,G);
+  if(B&&c>B){ var best=G, bc=c;
+    [0.5,1,2,3,6,12,25].some(function(k){ P._bk=k; var g=genPlan(P), cc=planCost(P,g); if(cc<bc){ best=g; bc=cc; } return cc<=B; });
+    delete P._bk; G=best; c=bc; }
+  PLAN_COST=c; return G;
+}
 function recScore(id,P){
   var tg=REC_TAGS[id]||[], s=0;
   tg.forEach(function(t){ if((P.dis||[]).indexOf(t)>=0) s-=30; if((P.likes||[]).indexOf(t)>=0) s+=2.5; });
-  var n=NUT[id], k=P.budget==="low"?3:(P.budget==="mid"?1:0); if(n) s-=Math.max(0,n.eur-2)*k;
-  if(id==="steak"&&P.budget==="low") s-=10;
+  var bl=bLevel(P), n=NUT[id], k=bl==="low"?3:(bl==="mid"?1:0); if(n) s-=Math.max(0,n.eur-2)*k; if(n&&P._bk) s-=n.eur*P._bk;
+  if(id==="steak"&&bl==="low") s-=10;
   return s;
 }
 function genPlan(P){
@@ -1423,7 +1436,7 @@ function bfFor(P,dow){
 }
 function buildCustom(){
   if(ISY) return;
-  var G=genPlan(PROF);
+  var G=genPlanFit(PROF);
   for(var r=1;r<=NW;r++){ var g=G[r];
     W[r]={bowl:dish(g.bowl,"bowl"), wrap:dish(g.wrap,"wrap"), pasta:dish(g.pasta,"pasta"), fake:dish(g.fake,"fake"), sun:dish(g.sun,"sun"),
       mi:g.mi?[genTx("Rahmschnitzel aus dem Gefrierfach + Bratkartoffeln"),"schnitzel"]:null, sunDinner:g.sunDinner?dish(g.sunDinner,g.sunDinner==="bratkartoffeln"?"x":"fake"):null,
@@ -1953,6 +1966,7 @@ function renderVorrat(){
   if(useB) html+='<p class="note">Regel: Mindestens 1 Portion Bolognese sollte immer im Gefrierfach liegen. Das ist dein Ersatz fürs Bestellen.</p>';
   html+='<div class="card"><span class="label">Plan-Start (ein '+DOW_LONG[SD]+')</span><label for="startin" class="note">Woche 1 beginnt an diesem '+DOW_LONG[SD]+'. Danach läuft die Rotation automatisch weiter.</label><input type="date" id="startin" value="'+fmtISO(s)+'"></div>';
   html+='<div class="card"><span class="label">Profil</span><span class="note">'+(ISY?'Original-Plan (Yunus)':esc(pName())+' · '+kcalTarget()+' kcal/Tag · ca. '+eur(weekCost(1))+' pro Woche')+'</span><button class="btn ghost small" data-ob="1" style="margin-top:8px">Fragebogen neu ausfüllen</button></div>';
+  if(!ISY){ var BB=budgetEur(PROF); html+='<div class="card"><span class="label">Budget pro Woche</span><span class="note">'+(BB?'Ziel '+BB+' € · dein Plan kostet ca. '+Math.round(PLAN_COST||weekCost(1))+' €'+((PLAN_COST||0)>BB+0.5?' – günstiger geht es mit deinen Angaben nicht.':' – passt.'):'Kein Limit · dein Plan kostet ca. '+Math.round(PLAN_COST||weekCost(1))+' €')+'</span><div class="obchips" style="margin-top:8px">'+OB_BUDGETS.map(function(o){ return '<button class="obchip" data-bud="'+o[0]+'" aria-pressed="'+(BB===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'; }
   html+='<div class="card"><span class="label">Veganer Modus'+(isVegan()?' · an':'')+'</span><span class="note">'+(isVegan()?'Dein Plan, deine Einkaufsliste und dein Frühstück sind komplett pflanzlich.':'Komplett pflanzlicher Plan mit über 30 veganen Rezepten – inspiriert von den beliebtesten Gerichten bekannter veganer Köch:innen.')+'</span><button class="btn '+(isVegan()?'ghost ':'')+'small" data-vegan="1" style="margin-top:8px">'+(isVegan()?'Veganen Modus ausschalten':'Veganen Modus einschalten')+'</button></div>';
   html+='<div class="card"><span class="label">Auf dem Handy wie eine App</span><span class="note">iPhone (Safari): Teilen-Symbol → „Zum Home-Bildschirm“. Android (Chrome): Menü (⋮) → „App installieren“. Danach funktioniert alles auch offline.</span></div>';
   el.innerHTML=html+'</div>';
@@ -2662,8 +2676,8 @@ setTimeout(invRefresh,0);
 var OB=null;
 var OB_DAYS=[1,2,3,4,5,6,0];
 function obStart(pre){
-  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:"",diet:"all",alg:[],likes:[],dis:[],bf:["muesli"],sex:"m",age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",order:100};
-  if(!d.alg) d.alg=[];
+  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:"",diet:"all",alg:[],likes:[],dis:[],bf:["muesli"],sex:"m",age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",budgetEur:50,order:100};
+  if(!d.alg) d.alg=[]; if(d.budgetEur==null) d.budgetEur=budgetEur(d);
   OB={step:0,d:d,again:!!pre};
   var el=document.getElementById("ob"); if(!el){ el=document.createElement("div"); el.id="ob"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","obq"); document.body.appendChild(el);
     el.addEventListener("click",obClick); el.addEventListener("input",obInput); }
@@ -2680,6 +2694,7 @@ var OB_STEPS=[
     b:'<input class="obtext" type="text" data-in="name" value="'+esc(d.name)+'" placeholder="Dein Vorname" autocomplete="given-name" maxlength="20">'+(OB.again||!/yunus/i.test(location.hash+location.search)?'':'<button class="oblink" data-yunus="1">Ich bin Yunus – Original-Plan laden</button>')}; },
   function(d){ return {q:"Freut mich"+(d.name?", "+d.name:"")+"! Wie isst du?", b:obChips("diet",[["all","Ich esse alles"],["nopork","Kein Schweinefleisch"],["pesce","Vegetarisch + Fisch"],["veggie","Vegetarisch"],["vegan","Vegan"]],false)+'<p class="obhint">'+({all:"Fleisch, Fisch und Vegetarisches gemischt.",nopork:"Ohne Schwein tausche ich Speck gegen Putenspeck, Hack gegen Rinderhack und Aufschnitt gegen Geflügel.",pesce:"Kein Fleisch – Fisch und vegetarische Gerichte.",veggie:"Kein Fleisch und kein Fisch.",vegan:"Komplett pflanzlich: kein Fleisch, Fisch, Ei, Milch oder Honig. Über 30 vegane Rezepte – nachgebaut nach den beliebtesten Gerichten von Bianca Zapatka, Rainbow Plant Life, Minimalist Baker & Co. Mit Tofu, Linsen und Soja kommst du trotzdem auf genug Eiweiß."}[d.diet])+'</p>'}; },
   function(d){ return {q:"Hast du Allergien oder Unverträglichkeiten? Gerichte damit fliegen komplett raus.", b:obChips("alg",OB_ALG,true)+'<p class="obhint">Nichts davon? Einfach weiter. Wichtig: Prüf bei Allergien trotzdem immer die Zutatenliste auf der Packung – Rezepturen ändern sich und Spuren stehen nur dort.</p>'}; },
+  function(d){ return {q:"Wie viel willst du pro Woche fürs Essen ausgeben? Danach richte ich den ganzen Plan aus.", b:obChips("budgetEur",OB_BUDGETS,false)+'<p class="obhint">'+(d.budgetEur?'Gilt für den kompletten Wocheneinkauf mit Frühstück. Ich nehme dann günstigere Gerichte, bis der Plan reinpasst – am Ende siehst du, was er wirklich kostet.':'Dann plane ich nach Geschmack, nicht nach Preis.')+'</p>'}; },
   function(d){ return {q:"Worauf hast du richtig Bock? Tipp alles an, was du magst.", b:obChips("likes",OB_LIKES,true)}; },
   function(d){ return {q:"Und was geht gar nicht? Das lasse ich weg.", b:obChips("dis",OB_DIS,true)+'<p class="obhint">Nichts davon? Einfach weiter.</p>'}; },
   function(d){ return {q:"Was isst du morgens?", b:obChips("bf",OB_BF,true)}; },
@@ -2689,20 +2704,20 @@ var OB_STEPS=[
     b:'<span class="oblabel">Einkaufstag</span>'+obChips("shopDay",OB_DAYS.map(function(i){return [i,DOW[i]];}),false)+
       '<span class="oblabel">Auto zum Einkaufen?</span>'+obChips("car",[[true,"Ja"],[false,"Nein, zu Fuß / Rad"]],false)+
       '<span class="oblabel">An welchen Tagen brauchst du Essen zum Mitnehmen?</span>'+obChips("box",OB_DAYS.map(function(i){return [i,DOW[i]];}),true)}; },
-  function(d){ return {q:"Jetzt zum Geld – da hol ich am meisten für dich raus. Wie viel darf der Wocheneinkauf kosten?",
-    b:obChips("budget",[["low","Unter 40 €"],["mid","40–60 €"],["high","Egal, Hauptsache lecker"]],false)+
-      '<span class="oblabel">Was gibst du im Monat für Bestellen und Imbiss aus?</span>'+obChips("order",[[0,"Fast nichts"],[50,"ca. 50 €"],[100,"ca. 100 €"],[200,"ca. 200 €"],[300,"300 € +"]],false)}; },
+  function(d){ return {q:"Noch was zum Geld: Damit ich dir zeigen kann, wie viel du sparst – wie oft bestellst du?",
+    b:'<span class="oblabel">Was gibst du im Monat für Bestellen und Imbiss aus?</span>'+obChips("order",[[0,"Fast nichts"],[50,"ca. 50 €"],[100,"ca. 100 €"],[200,"ca. 200 €"],[300,"300 € +"]],false)}; },
   function(d){ var sm=obSummary(d); return {q:"Fertig! Dein Plan steht. Sechs Wochen im Wechsel, danach geht's von vorne los.", b:sm}; }
 ];
-function obVal(k,v){ if(k==="shopDay"||k==="order") return +v; if(k==="car") return v==="true"; if(k==="box") return +v; return v; }
+function obVal(k,v){ if(k==="shopDay"||k==="order"||k==="budgetEur") return +v; if(k==="car") return v==="true"; if(k==="box") return +v; return v; }
 function obSummary(d){
   var keep=PROF, keepPF=PF; PROF=JSON.parse(JSON.stringify(d)); PROF.mode="custom"; PROF.kcal=calcKcal(d); PF=Math.max(0.6,Math.min(1.2,Math.round(PROF.kcal/3000*20)/20));
-  var G=genPlan(PROF), base=baseFor(PROF), costs=[], rows="";
+  var G=genPlanFit(PROF), base=baseFor(PROF), costs=[], rows="";
   for(var r=1;r<=NW;r++){ var g=G[r]; costs.push(shopFor(g).concat(base).reduce(function(a,b){return a+b[2];},0));
     rows+='<div class="obwk"><b>Woche '+r+'</b><span>'+[dish(g.bowl,"bowl"),dish(g.pasta,"pasta"),dish(g.fake,"fake")].map(function(x){return esc(genTx(x[0]).split(" (")[0]);}).join(" · ")+'</span></div>'; }
   PROF=keep; PF=keepPF;
   var avg=costs.reduce(function(a,b){return a+b;},0)/costs.length, meal=avg/21, save=Math.max(0,Math.round(d.order*(1-meal/13)/5)*5);
-  return '<div class="obstats"><div><b>'+Math.round(avg)+' €</b><span>pro Woche</span></div><div><b>'+meal.toFixed(2).replace(".",",")+' €</b><span>pro Mahlzeit</span></div><div><b>'+calcKcal(d).toLocaleString("de-DE")+'</b><span>kcal am Tag</span></div></div>'+
+  var B=budgetEur(d), bud=B?(avg<=B+0.5?'<p class="obsave">Passt in dein Budget: <b>ca. '+Math.round(avg)+' € von '+B+' €</b> pro Woche.</p>':'<p class="obsave">Dein Budget sind '+B+' €. Günstiger als <b>ca. '+Math.round(avg)+' €</b> geht es mit deinen Angaben nicht – mit weniger Fleisch oder „Vegetarisch“/„Vegan“ wird es billiger.</p>'):'';
+  return bud+'<div class="obstats"><div><b>'+Math.round(avg)+' €</b><span>pro Woche</span></div><div><b>'+meal.toFixed(2).replace(".",",")+' €</b><span>pro Mahlzeit</span></div><div><b>'+calcKcal(d).toLocaleString("de-DE")+'</b><span>kcal am Tag</span></div></div>'+
     (save>0?'<p class="obsave">Statt zu bestellen sparst du bis zu <b>'+save+' € im Monat</b>.</p>':'')+
     '<div class="obweeks">'+rows+'</div><p class="obhint">'+DOW_LONG[d.shopDay]+' einkaufen, '+DOW_LONG[(d.shopDay+2)%7]+' großer Kochtag, '+DOW_LONG[(d.shopDay+5)%7]+' Fakeaway. Alles lässt sich später unter Vorrat neu einstellen.</p>';
 }
@@ -2728,12 +2743,13 @@ function obClick(e){
   if(b.dataset.obx){ document.getElementById("ob").classList.remove("open"); document.body.classList.remove("ob-open"); return; }
 }
 function obFinish(){
-  var d=OB.d; d.mode="custom"; d.kcal=calcKcal(d); d.papa=false; if(!d.name) d.name="";
+  var d=OB.d; d.mode="custom"; d.kcal=calcKcal(d); d.budget=bLevel(d); d.papa=false; if(!d.name) d.name="";
   save("profile",d);
   var t=today(), off=(d.shopDay-t.getDay()+7)%7; save("start2", fmtISO(addDays(t,off)));
   location.hash="heute"; location.reload();
 }
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-ob]"); if(b) obStart(PROF); });
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bud]"); if(!b||!PROF||PROF.mode!=="custom") return; PROF.budgetEur=+b.dataset.bud; PROF.budget=bLevel(PROF); save("profile",PROF); location.reload(); });
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-vegan]"); if(!b) return;
   if(!PROF||PROF.mode!=="custom"){ obStart(null); OB.d.diet="vegan"; obRender(); return; }
   if(PROF.diet==="vegan") PROF.diet=PROF.prevDiet&&PROF.prevDiet!=="vegan"?PROF.prevDiet:"veggie"; else { PROF.prevDiet=PROF.diet||"all"; PROF.diet="vegan"; }

@@ -1,0 +1,97 @@
+/* === Handy-Feinschliff (12/2026) === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:150px}
+.nav .ns{display:none}
+.nw{white-space:nowrap}
+.pa-days{margin:0 0 12px;font-weight:700;color:#fff}
+.hours tr.pa td{color:#fff}
+.hours tr.pa td:first-child{font-weight:700}
+.price .pts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.price .pts li{position:relative;padding-left:26px;line-height:1.5}
+.price .pts li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.price .prices-h{margin-top:6px}
+.prices li span{text-wrap:pretty}
+.card .more{align-self:flex-start;width:max-content;display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:700;color:var(--plum);border-bottom:1.5px solid currentColor;padding:6px 0 2px;min-height:32px}
+.next-link{display:block;margin-top:18px;text-align:center}
+.next-link a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--plum);text-decoration:underline;text-underline-offset:4px}
+.mobile-cta .mcall span{font-weight:600}
+.cta .t.mail{overflow-wrap:anywhere;hyphens:none;-webkit-hyphens:none}
+summary{text-wrap:pretty}
+dialog.pw{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+
+@media (max-width:1000px){
+  /* Menü: alle 6 Reiter sichtbar, 3 + 3 */
+  .top .bar{row-gap:4px}
+  .nav{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0 4px!important;overflow:visible!important;padding:2px 0 0!important;white-space:normal!important}
+  .nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px!important;text-align:center;font-size:1rem!important;line-height:1.15}
+  .nav a::before{inset:0!important}
+  header.top .nav a[href="#start"]{display:flex!important}
+  .js-tabs .tab-panel:not(.hero){padding-top:200px}
+  .hero{padding-top:196px!important}
+}
+@media (max-width:1000px) and (min-width:560px){.nav{grid-template-columns:repeat(6,auto);justify-content:space-between}}
+@media (max-width:420px){.nav .nl{display:none}.nav .ns{display:inline}}
+
+@media (max-width:800px){
+  /* Kopfleiste oben bündig und deckend, klappt beim Runterscrollen ein */
+  .top{top:0;padding:0 0 0;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:rgba(250,246,240,.97);box-shadow:0 8px 24px -18px rgba(28,46,74,.45);transition:transform .28s ease}
+  .top .bar{border:0;border-radius:0;box-shadow:none;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 16px 4px!important}
+  html.hdr-up .top{transform:translateY(calc(-100% + 0px))}
+  html.hdr-up .top.keep{transform:none}
+  /* Sprachumschalter: große Tippflächen */
+  .lang{gap:4px;padding:2px}
+  .lang a{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;padding:0 6px}
+  /* Startfoto: Bild füllt den Rahmen */
+  .portrait.m-only .frame{height:min(46svh,380px)!important;max-height:none!important;min-height:280px!important;aspect-ratio:auto!important}
+  .portrait.m-only .frame img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:50% 20%}
+  /* Siegel neben der Überschrift ausblenden */
+  .gg .ring{display:none!important}
+  /* Textlinks und Fußzeile: Tippflächen */
+  .hero-cta .tlink{gap:.3em;display:inline-flex;align-items:center;min-height:44px}
+  .foot a:not(.logo),.cta .addr a.t{display:inline-flex;align-items:center;min-height:44px}
+  .foot{grid-template-columns:1fr!important;gap:22px!important}
+  .foot p{margin-top:4px}
+  footer{padding-bottom:24px!important}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  .js-tabs .tab-panel:not(.hero),.js-tabs #termin.tab-panel{padding-bottom:40px!important}
+  .sx{padding-bottom:40px!important}
+  /* Buchungsleiste */
+  .mobile-cta{grid-template-columns:1fr 1.5fr!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+  .mobile-cta .mcall{width:auto!important;padding:0 14px!important;gap:8px;display:inline-flex;align-items:center;justify-content:center}
+  /* FAQ: ganze Karte antippbar */
+  details{padding:0!important}
+  details>summary{padding:18px 20px;min-height:60px;font-size:1.08rem}
+  details>summary::before{inset:0!important}
+  details>p{padding:0 20px 18px;margin-top:0!important}
+  .price{padding:24px 20px!important}
+  /* Lesbarkeit für 45+ */
+  .sx-app li,.sx-app p{font-size:1rem}
+  .sa-hint{font-size:.95rem!important}
+  .sa-k,.temple.slim .roof,.temple.slim.wide .roof{text-transform:none!important;letter-spacing:.01em!important;font-size:.98rem!important;font-weight:700}
+  .chip{font-size:.92rem!important}
+  .hours td small{font-size:.9rem}
+  .price .prices-n{font-size:.95rem}
+  .costline{font-size:1rem!important}
+  /* Säulen-Schlagwörter flacher, damit sie nicht wie Knöpfe wirken */
+  .card .tags li{background:transparent!important;border:0;padding:2px 0!important;font-weight:500}
+  .card .tags{gap:2px 14px}
+  .card .tags li::before{content:"· "}
+  /* Säulen-Fenster */
+  dialog.pw{max-height:92vh;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom)}
+  .dclose{width:44px!important;height:44px!important}
+  /* Einblend-Animationen auf dem Handy aus: Inhalt sofort lesbar */
+  html.anim .ax{opacity:1!important;animation:none!important;clip-path:none!important}
+  /* Kontakt */
+  .cta .t.mail{font-size:.98rem}
+}
+@media (max-width:800px) and (orientation:landscape){
+  .top .bar{padding:4px 16px 2px!important}
+  .nav a{min-height:38px}
+}
+picture{display:contents}
+.hours tr:not(.pa) td{opacity:.72}
+.foot .pa-f{display:block;margin-top:6px;font-weight:700;color:var(--plum)}
+@media (pointer:coarse){
+  .lang a{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .hero-cta .tlink,.cta a.t,.foot a:not(.logo){gap:.3em;display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:800px){.cta a.t{display:inline-flex;align-items:center;min-height:44px}}

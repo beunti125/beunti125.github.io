@@ -1,0 +1,31 @@
+# Wird in den Block proudaging.de importiert.
+handle /bearbeiten* {
+  reverse_proxy 127.0.0.1:8787
+}
+# Seiten mit geänderten Texten. Gibt es keine, liefert Caddy wie bisher den Git-Stand.
+@panel_start {
+  path / /vorschau/
+  file {
+    root /var/lib/proudaging-panel/live
+    try_files {path}index.html
+  }
+}
+handle @panel_start {
+  root * /var/lib/proudaging-panel/live
+  rewrite * {path}index.html
+  file_server
+}
+@panel_seite {
+  path *.html
+  file {
+    root /var/lib/proudaging-panel/live
+    try_files {path}
+  }
+}
+handle @panel_seite {
+  root * /var/lib/proudaging-panel/live
+  file_server
+}
+# Browser fragen bei jeder Seite kurz nach, sonst zeigen sie alte Texte aus dem Speicher.
+@panel_html path / /vorschau/ *.html
+header @panel_html Cache-Control "no-cache"

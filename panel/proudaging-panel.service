@@ -1,0 +1,26 @@
+[Unit]
+Description=Bearbeitungs-Panel proudaging.de
+After=network.target
+
+[Service]
+User=proudpanel
+Group=proudpanel
+UMask=0022
+ExecStart=/usr/bin/python3 /opt/proudaging-panel/server.py start
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/proudaging-panel
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

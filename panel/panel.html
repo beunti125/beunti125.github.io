@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Webseite bearbeiten</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="loginForm">
+    <h1>Webseite bearbeiten</h1>
+    <p id="loginHint">Melden Sie sich mit dem Panel-Passwort an.</p>
+    <label id="codeRow" hidden>Einmal-Code<input id="code" inputmode="numeric" autocomplete="one-time-code"></label>
+    <label>Passwort<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="main" id="loginGo">Anmelden</button>
+    <button type="button" class="quiet" id="toggleSetup">Neues Passwort mit Code festlegen</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <strong>Webseite bearbeiten</strong>
+    <div id="langs" role="group" aria-label="Sprache"></div>
+    <button class="quiet" id="logout">Abmelden</button>
+  </header>
+  <div id="cols">
+    <section id="edit" aria-label="Texte">
+      <div id="tools">
+        <input id="search" type="search" placeholder="Suchen" aria-label="Texte durchsuchen">
+        <select id="section" aria-label="Bereich"></select>
+      </div>
+      <p id="hint"></p>
+      <div id="lost" hidden></div>
+      <div id="list"></div>
+    </section>
+    <section id="view" aria-label="Vorschau">
+      <iframe id="frame" title="Vorschau der Webseite"></iframe>
+    </section>
+  </div>
+  <footer>
+    <p id="status" role="status"></p>
+    <button class="quiet" id="undo">Zurücknehmen</button>
+    <button class="quiet" id="toggleView">Vorschau</button>
+    <button class="main" id="save" disabled>Speichern</button>
+  </footer>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

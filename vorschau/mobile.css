@@ -316,7 +316,7 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 @media (max-width:900px){.pillars-wrap.temple.slim.wide{padding:0 2px 22px!important}.pillars-wrap.temple.slim.wide .themes{column-gap:17px!important}}
 
 /* --- Startseite: Boden mit Tiefe (perspektivische Steinfläche, läuft nach hinten und zu den Seiten weich aus) --- */
-.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;top:auto;bottom:-34px;height:580px;pointer-events:none;
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;top:auto;bottom:-34px;height:1100px;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
     linear-gradient(0deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
@@ -330,9 +330,35 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 @media (min-width:901px){.pillars-wrap.temple.slim.wide{padding-bottom:74px!important}}
 @media (max-width:900px){
   .pillars-wrap.temple.slim.wide{padding-bottom:36px!important}
-  .pillars-wrap.temple.slim.wide::after{height:360px;bottom:-22px;left:-4px;right:-4px;transform:perspective(600px) rotateX(68deg);
+  .pillars-wrap.temple.slim.wide::after{height:640px;bottom:-22px;left:-4px;right:-4px;transform:perspective(600px) rotateX(68deg);
     background-size:40px 40px,40px 40px,auto!important}
   .temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 6px 7px -4px rgba(28,46,74,.5),7px 10px 12px -6px rgba(28,46,74,.36)!important}
+}
+
+/* --- Startseite: Säulen stehen als runde Körper auf dem Boden ---
+   Blick leicht von oben (wie der Boden): Schaft und Fußscheibe enden unten als Ellipse,
+   die Fußscheibe zeigt Oberseite und Rand, der Schatten liegt als Ellipse auf dem Boden. */
+.pillars-wrap.temple .themes .col{--ss:20px;--sp:23px;--band:11px}
+.pillars-wrap.temple .themes .shaft{border-radius:var(--sr) var(--sr) 50% 50% / var(--sr) var(--sr) var(--ss) var(--ss)!important;padding-bottom:calc(22px + var(--ss))!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+/* Ring am Schaftfuß, folgt der Rundung */
+.pillars-wrap.temple .themes .shaft::after{left:-3px;right:-3px;bottom:-3px;height:calc(var(--ss) * 2 + 6px);border-radius:50%;
+  background:none!important;box-shadow:none!important;border:0 solid transparent;border-bottom:var(--ch) solid var(--c);border-bottom-color:color-mix(in srgb,var(--c) 86%,#1C2E4A);
+  filter:drop-shadow(0 2px 2px rgba(28,46,74,.25))}
+/* Fußscheibe: Ellipse oben (Oberseite), Rand, Ellipse unten; liegt hinter dem Schaft */
+.pillars-wrap.temple .themes .col::after{z-index:-1;
+  top:calc(100% - var(--ss) - var(--sp) + 4px)!important;bottom:auto!important;height:calc(var(--sp) * 2 + var(--band))!important;
+  border-radius:50% / calc(var(--sp) * 100% / (var(--sp) * 2 + var(--band)))!important;
+  background-color:var(--c)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.2) calc(var(--sp) * 2 - 4px),rgba(28,46,74,.10) calc(var(--sp) * 2 - 2px),rgba(28,46,74,.24) 100%),linear-gradient(90deg,rgba(28,46,74,.14),rgba(255,255,255,.2) 36%,rgba(28,46,74,.18))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 5px -1px rgba(28,46,74,.4),26px 10px 22px -8px rgba(28,46,74,.34),6px 4px 10px -2px rgba(28,46,74,.22)!important}
+.pillars-wrap.temple .themes .col{margin-bottom:calc(var(--sp) - var(--ss) + var(--band) + 6px)!important}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--ss:8px;--sp:10px;--band:6px}
+  .pillars-wrap.temple .themes .shaft{padding-bottom:calc(12px + var(--ss))!important}
+  .pillars-wrap.temple .themes .shaft::after{left:-2px;right:-2px;bottom:-2px;height:calc(var(--ss) * 2 + 4px)}
+  .pillars-wrap.temple .themes .col::after{top:calc(100% - var(--ss) - var(--sp) + 3px)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 4px -1px rgba(28,46,74,.4),11px 5px 10px -4px rgba(28,46,74,.34)!important}
 }
 
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */

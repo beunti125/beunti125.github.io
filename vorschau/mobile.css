@@ -361,6 +361,37 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
     box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 4px -1px rgba(28,46,74,.4),11px 5px 10px -4px rgba(28,46,74,.34)!important}
 }
 
+/* --- Startseite: Säulenkopf rund (passend zum Fuß) und ausgearbeitete Schatten --- */
+.pillars-wrap.temple .themes .col{--st:7px;--tb:9px}
+/* Deckscheibe: schmale Oberseite, Rand, unten gerundet; liegt vor dem Schaft */
+.pillars-wrap.temple .themes .col::before{z-index:2;
+  top:calc((var(--st) + var(--tb) + 2px) * -1)!important;height:calc(var(--st) * 2 + var(--tb))!important;
+  border-radius:50% / calc(var(--st) * 100% / (var(--st) * 2 + var(--tb)))!important;
+  background-color:var(--c)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.7) 0,rgba(255,255,255,.3) calc(var(--st) * 2 - 3px),rgba(28,46,74,.08) calc(var(--st) * 2 - 1px),rgba(28,46,74,.22) 100%),linear-gradient(90deg,rgba(28,46,74,.14),rgba(255,255,255,.25) 34%,rgba(28,46,74,.20))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 9px -3px rgba(28,46,74,.42),0 2px 2px rgba(28,46,74,.18)!important}
+/* kein eigener Ring oben: die Deckscheibe wirft ihren Schatten direkt auf den Schaft */
+.pillars-wrap.temple .themes .shaft::before{content:none!important}
+/* Schaft: Schatten der Deckscheibe oben, zum Boden hin leicht dunkler */
+.pillars-wrap.temple .themes .shaft{padding-top:calc(24px + var(--st))!important;
+  background-image:
+    linear-gradient(180deg,rgba(28,46,74,.30),rgba(28,46,74,.10) 16px,rgba(28,46,74,0) 44px,rgba(28,46,74,0) calc(100% - 60px),rgba(28,46,74,.13)),
+    linear-gradient(90deg,rgba(28,46,74,.20) 0,rgba(28,46,74,.05) 10%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.52) 33%,rgba(255,255,255,.10) 52%,rgba(28,46,74,.06) 76%,rgba(28,46,74,.26) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.08) 0,rgba(28,46,74,.02) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.32) 86%,rgba(255,255,255,.5) 95%,rgba(28,46,74,.05) 100%)!important}
+/* Schatten am Boden: dunkler Kontakt direkt unter dem Fuß, dazu ein langer weicher Schlagschatten nach rechts hinten (Licht von links vorn) */
+.pillars-wrap.temple .themes .col::after{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 2px rgba(28,46,74,.45),0 5px 7px -2px rgba(28,46,74,.38),
+    22px -2px 12px -7px rgba(28,46,74,.34),52px -9px 20px -11px rgba(28,46,74,.25),88px -18px 28px -15px rgba(28,46,74,.17),128px -28px 36px -19px rgba(28,46,74,.10)!important}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--st:3px;--tb:6px}
+  .pillars-wrap.temple .themes .shaft{padding-top:calc(13px + var(--st))!important}
+  .pillars-wrap.temple .themes .col::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 5px -2px rgba(28,46,74,.42)!important}
+  .pillars-wrap.temple .themes .col::after{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(28,46,74,.45),0 3px 4px -1px rgba(28,46,74,.38),
+      9px -1px 6px -4px rgba(28,46,74,.34),21px -4px 9px -5px rgba(28,46,74,.24),36px -8px 13px -7px rgba(28,46,74,.15)!important}
+}
+
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}
 .cards .col{--kh:16px;--o:9px;--g:3px;--sr:14px;--ch:11px;--fl:9;margin:calc(var(--kh) + var(--g)) 9px}

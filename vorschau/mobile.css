@@ -262,10 +262,10 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
   .pillars-wrap.temple.slim.wide{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
   .pillars-wrap.temple.slim.wide .themes{column-gap:66px!important}
   .temple .themes .col{--kh:22px;--o:12px;--tp:7px;--fl:9}
-  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:310px!important;padding:30px 10px 34px!important;gap:14px;justify-content:center}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:200px!important;padding:20px 10px 22px!important;gap:10px;justify-content:center}
   .pillars-wrap.temple.slim.wide .themes .ico{width:46px;height:46px}
   .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:1.32rem}
-  .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.86rem;margin-top:5px;min-height:2.6em}
+  .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.86rem;margin-top:3px;min-height:2.6em}
 }
 @media (max-width:900px){
   .pillars-wrap.temple.slim.wide{--pad:10px;padding:0 8px}
@@ -275,7 +275,7 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
   .pillars-wrap.temple.slim.wide .themes{column-gap:19px!important;padding-top:8px!important}
   .temple .themes .col{--kh:13px;--o:6px;--tp:3px;--fl:5}
   .temple .themes::after{height:12px;margin:0 calc(var(--pad) * -1 - 6px);clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 44%,100% 44%,100% 100%,0 100%,0 44%,6px 44%)}
-  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:172px!important;padding:16px 0 20px!important;gap:10px;justify-content:center}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:122px!important;padding:12px 0 14px!important;gap:7px;justify-content:center}
   .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.79rem;letter-spacing:-.025em}
 }
 

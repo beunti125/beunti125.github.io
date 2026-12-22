@@ -309,6 +309,12 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 .temple .themes .col:nth-child(2) .shaft,.temple .themes .col:nth-child(2)::before,.temple .themes .col:nth-child(2)::after,
 .temple .themes .col:nth-child(4) .shaft,.temple .themes .col:nth-child(4)::before,.temple .themes .col:nth-child(4)::after{filter:brightness(1.03) saturate(.92)}
 
+/* --- Startseite: ohne eigene Fläche, Säulen stehen direkt auf der Seite --- */
+.pillars-wrap.temple.slim.wide{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;border-radius:0!important}
+.pillars-wrap.temple.slim.wide::before,.pillars-wrap.temple.slim.wide::after{content:none!important}
+@media (min-width:901px){.pillars-wrap.temple.slim.wide{margin-top:clamp(20px,4vh,44px)!important;padding:0 clamp(20px,5vw,90px) 56px!important}.pillars-wrap.temple.slim.wide .roof{margin-bottom:50px!important}}
+@media (max-width:900px){.pillars-wrap.temple.slim.wide{padding:0 2px 22px!important}.pillars-wrap.temple.slim.wide .themes{column-gap:17px!important}}
+
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}
 .cards .col{--kh:16px;--o:9px;--g:3px;--sr:14px;--ch:11px;--fl:9;margin:calc(var(--kh) + var(--g)) 9px}

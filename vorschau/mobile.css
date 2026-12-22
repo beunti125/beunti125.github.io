@@ -195,20 +195,38 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
     linear-gradient(90deg,rgba(var(--nav),.085) 0,rgba(var(--nav),.02) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.34) 88%,rgba(255,255,255,.5) 96%,rgba(var(--nav),.05) 100%)!important;
   background-size:100% 100%,100% 100%,calc(100% / var(--fl,9)) 100%!important;
   background-repeat:no-repeat,no-repeat,repeat-x!important}
-/* Dunkel beim Überfahren: gleiche Form, Licht zurückgenommen */
-.temple .themes .col:hover .shaft,.cards .col:hover .shaft{
-  background-image:
-    linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 26px,rgba(0,0,0,0) calc(100% - 20px),rgba(0,0,0,.12)),
-    linear-gradient(90deg,rgba(0,0,0,.26) 0,rgba(0,0,0,0) 20%,rgba(255,255,255,.09) 34%,rgba(255,255,255,.02) 52%,rgba(0,0,0,.06) 76%,rgba(0,0,0,.28) 100%),
-    linear-gradient(90deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.02) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.04) 88%,rgba(255,255,255,.07) 96%,rgba(0,0,0,.06) 100%)!important}
-.temple .themes .col:hover::before,.cards .col:hover::before{background-image:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 40%,rgba(255,255,255,0) 62%,rgba(0,0,0,.24)),linear-gradient(180deg,rgba(255,255,255,.34) 0 1px,rgba(255,255,255,.12) 1px 36%,rgba(0,0,0,.4) 36% calc(36% + 1px),rgba(255,255,255,.08) calc(36% + 1px),rgba(255,255,255,.02) 84%,rgba(0,0,0,.3) 84% calc(84% + 1px),rgba(255,255,255,.02) calc(84% + 1px) 100%)}
-.temple .themes .col:hover::after,.cards .col:hover::after{background-image:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 40%,rgba(255,255,255,0) 62%,rgba(0,0,0,.24)),linear-gradient(180deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.08) 44%,rgba(0,0,0,.35) 44% calc(44% + 1px),rgba(255,255,255,.05) calc(44% + 1px) 56%,rgba(255,255,255,.3) 56% calc(56% + 1px),rgba(255,255,255,.12) calc(56% + 1px) 100%)}
+/* Überfahren mit der Maus: die Säule bleibt hell und tritt ins Licht, das Symbol wird dunkelblau,
+   unter dem Namen erscheint eine feine Linie. Keine Farbumkehr, kein Anheben vom Sockel. */
+.temple .themes .col:nth-child(1),.cards .col:nth-child(1){--c:#DDE7F1!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(2),.cards .col:nth-child(2){--c:#EFE6D6!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(3),.cards .col:nth-child(3){--c:#D7E4EC!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(4),.cards .col:nth-child(4){--c:#E8DECF!important;--t:#1C2E4A!important}
+.temple .themes .col,.cards .col{translate:none!important;transform:none!important}
+.temple .themes .col::before,.temple .themes .col::after,.temple .themes .shaft,.cards .col::before,.cards .col::after,.cards .col .shaft{transition:filter .14s ease}
+.temple .themes .col .ico,.cards .col .ico{transition:background-color .14s ease,color .14s ease,box-shadow .14s ease!important;translate:none!important}
+.temple .themes .plate strong,.cards .col h3{background:linear-gradient(#5B8DB8,#5B8DB8) no-repeat 50% 100%/0 1.5px;padding-bottom:5px;transition:background-size .14s ease}
+.cards .col h3{background-position:0 100%;display:inline-block}
+.cards .col .tags li{transition:background-color .14s ease}
+@media (hover:hover){
+  .temple .themes .col:hover::before,.temple .themes .col:hover::after,.temple .themes .col:hover .shaft,
+  .cards .col:hover::before,.cards .col:hover::after,.cards .col:hover .shaft{filter:brightness(1.055) saturate(1.12)}
+  .temple .themes .col:hover .ico,.cards .col:hover .ico{background:#1C2E4A!important;color:#F4EEE3!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 18px -10px rgba(28,46,74,.7)!important}
+  .temple .themes .col:hover .plate strong{background-size:34px 1.5px}
+  .cards .col:hover h3{background-size:44px 1.5px}
+  .cards .col:hover .tags li{background:rgba(255,255,255,.92);color:var(--plum)}
+  .cards .col:hover .more{color:var(--accent-d)!important}
+  .cards .col:hover .n,.cards .col:hover .no{color:inherit}
+}
+/* ohne Maus (Handy): Symbol und Text bleiben wie sie sind */
+.temple .themes .col:hover .ico,.cards .col:hover .ico{color:var(--plum)}
+.temple .themes .col:hover .more,.cards .col:hover .more{color:var(--plum)}
+.cards .col:hover .tags li{color:var(--plum)}
 /* Symbol: rundes Milchglas mit feinem Rand */
 .temple .themes .col .ico,.cards .col .ico{
   border-radius:50%!important;background:rgba(255,255,255,.58)!important;color:var(--plum);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -6px 10px -8px rgba(var(--nav),.18),0 1px 2px rgba(var(--nav),.10),0 8px 16px -10px rgba(var(--nav),.45);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.temple .themes .col:hover .ico,.cards .col:hover .ico{background:rgba(255,255,255,.12)!important;color:#EFE6D6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 
 /* --- Startseite: Tempelfront --- */
 .pillars-wrap.temple.slim.wide{--pad:30px;position:relative}

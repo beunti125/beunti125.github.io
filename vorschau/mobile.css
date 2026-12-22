@@ -315,6 +315,26 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 @media (min-width:901px){.pillars-wrap.temple.slim.wide{margin-top:clamp(20px,4vh,44px)!important;padding:0 clamp(20px,5vw,90px) 56px!important}.pillars-wrap.temple.slim.wide .roof{margin-bottom:50px!important}}
 @media (max-width:900px){.pillars-wrap.temple.slim.wide{padding:0 2px 22px!important}.pillars-wrap.temple.slim.wide .themes{column-gap:17px!important}}
 
+/* --- Startseite: Boden mit Tiefe (perspektivische Steinfläche, läuft nach hinten und zu den Seiten weich aus) --- */
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;top:auto;bottom:-34px;height:580px;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
+    linear-gradient(0deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
+    linear-gradient(0deg,#E3D9C8,#EDE6DA 60%,#F3EEE5)!important;
+  transform-origin:50% 100%;transform:perspective(900px) rotateX(68deg);
+  -webkit-mask-image:radial-gradient(ellipse 58% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%),linear-gradient(0deg,transparent 0,#000 13%);
+  mask-image:radial-gradient(ellipse 58% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%),linear-gradient(0deg,transparent 0,#000 13%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+/* Schlagschatten der Säulen auf dem Boden */
+.temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 10px 10px -6px rgba(28,46,74,.5),14px 18px 22px -8px rgba(28,46,74,.38)!important}
+@media (min-width:901px){.pillars-wrap.temple.slim.wide{padding-bottom:74px!important}}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{padding-bottom:36px!important}
+  .pillars-wrap.temple.slim.wide::after{height:360px;bottom:-22px;left:-4px;right:-4px;transform:perspective(600px) rotateX(68deg);
+    background-size:40px 40px,40px 40px,auto!important}
+  .temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 6px 7px -4px rgba(28,46,74,.5),7px 10px 12px -6px rgba(28,46,74,.36)!important}
+}
+
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}
 .cards .col{--kh:16px;--o:9px;--g:3px;--sr:14px;--ch:11px;--fl:9;margin:calc(var(--kh) + var(--g)) 9px}

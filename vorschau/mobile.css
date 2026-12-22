@@ -162,39 +162,29 @@ html dialog.mb-closing[open],html dialog.mb-closing[open]::backdrop{animation-du
 html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col::after,html.anim .temple.a-in .themes .shaft,html.anim .temple.a-in .themes .trow,html.anim .temple.a-in .themes .plate{animation-delay:calc(var(--ci,0) * 35ms)!important}
 
 /* === Säulen: ruhig und edel (12/2026) ===
-   Dorische Ordnung in Andeutung: Deckplatte, geschwungener Übergang, nach oben leicht verjüngter Schaft
-   mit weichem Seitenlicht und feinen Kanneluren, Fußplatte. Auf der Startseite tragen die vier Säulen
-   ein dunkles Gebälk mit der Inschrift und stehen auf einer gemeinsamen Stufe. */
+   In der Formensprache der Seite: weiche, runde Flächen wie Knöpfe und Karten. Jede Säule besteht aus
+   Deckplatte, Schaft mit feinen Rillen und Fußplatte. Auf der Startseite liegt darüber ein dunkelblauer
+   Balken mit dem Titel (wie der Buchen-Knopf), darunter eine helle Stufe. */
 .temple .themes .col,.cards .col{
-  --o:10px;--tp:4px;--kh:20px;--nav:28,46,74;
+  --o:8px;--kh:12px;--g:4px;--sr:10px;--nav:28,46,74;
   position:relative;overflow:visible;border:0!important;border-radius:0!important;
   background:transparent!important;box-shadow:none!important}
-/* Kapitell und Basis: je eine Fläche, per clip-path geformt */
+/* Deckplatte und Fußplatte */
 .temple .themes .col::before,.temple .themes .col::after,.cards .col::before,.cards .col::after{
   content:"";position:absolute;left:calc(var(--o) * -1)!important;right:calc(var(--o) * -1)!important;height:var(--kh)!important;
-  border-radius:0!important;filter:none!important;box-shadow:none!important;pointer-events:none;background-color:var(--c)}
-.temple .themes .col::before,.cards .col::before{
-  top:calc(var(--kh) * -1)!important;--n:calc(var(--o) + var(--tp));
-  clip-path:polygon(0 0,100% 0,100% 36%,calc(100% - 1px) 36%,calc(100% - var(--n) * .28) 52%,calc(100% - var(--n) * .62) 66%,calc(100% - var(--n) * .86) 76%,calc(100% - var(--n)) 84%,calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) 84%,calc(var(--n) * .86) 76%,calc(var(--n) * .62) 66%,calc(var(--n) * .28) 52%,1px 36%,0 36%);
-  background-image:
-    linear-gradient(90deg,rgba(var(--nav),.10),rgba(var(--nav),0) 22%,rgba(255,255,255,.30) 40%,rgba(255,255,255,0) 62%,rgba(var(--nav),.14)),
-    linear-gradient(180deg,rgba(255,255,255,.9) 0 1px,rgba(var(--nav),.13) 1px 36%,rgba(var(--nav),.34) 36% calc(36% + 1px),rgba(var(--nav),.16) calc(36% + 1px),rgba(var(--nav),.05) 84%,rgba(var(--nav),.22) 84% calc(84% + 1px),rgba(var(--nav),.03) calc(84% + 1px) 100%)}
-.temple .themes .col::after,.cards .col::after{
-  bottom:calc(var(--kh) * -1)!important;
-  clip-path:polygon(var(--o) 0,calc(100% - var(--o)) 0,calc(100% - var(--o) * .55) 14%,calc(100% - var(--o) * .34) 30%,calc(100% - var(--o) * .34) 44%,calc(100% - 1px) 56%,100% 56%,100% 100%,0 100%,0 56%,1px 56%,calc(var(--o) * .34) 44%,calc(var(--o) * .34) 30%,calc(var(--o) * .55) 14%);
-  background-image:
-    linear-gradient(90deg,rgba(var(--nav),.10),rgba(var(--nav),0) 22%,rgba(255,255,255,.30) 40%,rgba(255,255,255,0) 62%,rgba(var(--nav),.14)),
-    linear-gradient(180deg,rgba(var(--nav),.16) 0 1px,rgba(var(--nav),.04) 1px,rgba(var(--nav),.13) 44%,rgba(var(--nav),.26) 44% calc(44% + 1px),rgba(var(--nav),.08) calc(44% + 1px) 56%,rgba(255,255,255,.8) 56% calc(56% + 1px),rgba(var(--nav),.15) calc(56% + 1px) 100%)}
-/* Schaft: trägt die Farbe, verjüngt sich nach oben; Licht von links, feine Kanneluren */
+  border-radius:999px!important;filter:none;box-shadow:none!important;pointer-events:none;
+  background-color:var(--c);background-image:linear-gradient(rgba(var(--nav),.10),rgba(var(--nav),.10))}
+.temple .themes .col::before,.cards .col::before{top:calc((var(--kh) + var(--g)) * -1)!important}
+.temple .themes .col::after,.cards .col::after{bottom:calc((var(--kh) + var(--g)) * -1)!important}
+/* Schaft: trägt die Farbe, weiches Licht von links, feine Rillen */
 .temple .themes .shaft,.cards .col .shaft{
-  border-radius:0!important;background-color:var(--c);
-  clip-path:polygon(var(--tp) 0,calc(100% - var(--tp)) 0,100% 100%,0 100%);
+  border-radius:var(--sr)!important;background-color:var(--c);
   background-image:
-    linear-gradient(180deg,rgba(var(--nav),.13),rgba(var(--nav),0) 26px,rgba(var(--nav),0) calc(100% - 20px),rgba(var(--nav),.07)),
-    linear-gradient(90deg,rgba(var(--nav),.17) 0,rgba(var(--nav),.05) 9%,rgba(var(--nav),0) 20%,rgba(255,255,255,.46) 34%,rgba(255,255,255,.12) 52%,rgba(var(--nav),.04) 76%,rgba(var(--nav),.20) 100%),
-    linear-gradient(90deg,rgba(var(--nav),.085) 0,rgba(var(--nav),.02) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.34) 88%,rgba(255,255,255,.5) 96%,rgba(var(--nav),.05) 100%)!important;
-  background-size:100% 100%,100% 100%,calc(100% / var(--fl,9)) 100%!important;
-  background-repeat:no-repeat,no-repeat,repeat-x!important}
+    linear-gradient(90deg,rgba(var(--nav),.05) 0,rgba(255,255,255,.34) 30%,rgba(255,255,255,.06) 62%,rgba(var(--nav),.07) 100%),
+    linear-gradient(90deg,transparent calc(100% - 2.5px),rgba(var(--nav),.075) calc(100% - 2.5px) calc(100% - 1.5px),rgba(255,255,255,.5) calc(100% - 1.5px))!important;
+  background-size:100% 100%,calc((100% + 1.5px) / var(--fl,7)) calc(100% - var(--sr) * 2)!important;
+  background-position:0 0,0 50%!important;
+  background-repeat:no-repeat,repeat-x!important}
 /* Überfahren mit der Maus: die Säule bleibt hell und tritt ins Licht, das Symbol wird dunkelblau,
    unter dem Namen erscheint eine feine Linie. Keine Farbumkehr, kein Anheben vom Sockel. */
 .temple .themes .col:nth-child(1),.cards .col:nth-child(1){--c:#DDE7F1!important;--t:#1C2E4A!important}
@@ -222,73 +212,51 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 .temple .themes .col:hover .ico,.cards .col:hover .ico{color:var(--plum)}
 .temple .themes .col:hover .more,.cards .col:hover .more{color:var(--plum)}
 .cards .col:hover .tags li{color:var(--plum)}
-/* Symbol: rundes Milchglas mit feinem Rand */
+/* Symbol: Milchglas, rund wie die Knöpfe der Seite */
 .temple .themes .col .ico,.cards .col .ico{
-  border-radius:50%!important;background:rgba(255,255,255,.58)!important;color:var(--plum);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -6px 10px -8px rgba(var(--nav),.18),0 1px 2px rgba(var(--nav),.10),0 8px 16px -10px rgba(var(--nav),.45);
+  border-radius:50%!important;background:rgba(255,255,255,.62)!important;color:var(--plum);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 6px 14px -10px rgba(var(--nav),.4);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
-/* --- Startseite: Tempelfront --- */
-.pillars-wrap.temple.slim.wide{--pad:30px;position:relative}
-/* sanftes Licht hinter den Säulen */
-.pillars-wrap.temple.slim.wide::before{content:"";position:absolute;z-index:0;left:4%;right:4%;top:8%;bottom:6%;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.9),rgba(255,255,255,0) 68%)}
-/* Schatten auf dem Boden */
-.pillars-wrap.temple.slim.wide::after{content:"";position:absolute;z-index:0;left:6%;right:6%;bottom:-20px;height:26px;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0,rgba(28,46,74,.20),rgba(28,46,74,0) 70%)}
-.pillars-wrap.temple.slim.wide>*{position:relative;z-index:1}
-/* Gebälk: dunkles Band mit der Inschrift, Gesims darüber, heller Tragbalken darunter */
+/* --- Startseite --- */
+.pillars-wrap.temple.slim.wide{--pad:26px;position:relative}
+/* Balken mit dem Titel: dunkelblau und rund wie der Buchen-Knopf */
 .pillars-wrap.temple.slim.wide .roof{
-  display:flex!important;align-items:center;justify-content:center;margin:0 0 0!important;padding:0 14px!important;height:44px;border-radius:0!important;
-  background:linear-gradient(180deg,#24395A,#1C2E4A 55%,#18283F)!important;color:#F4EEE3!important;
-  font:600 .78rem/1 var(--sans)!important;letter-spacing:.24em!important;text-transform:uppercase!important;text-align:center!important;white-space:nowrap;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.3)}
-.pillars-wrap.temple.slim.wide .roof::before{content:"";position:absolute;left:-10px;right:-10px;top:-9px;height:9px;flex:none;
-  clip-path:polygon(0 0,100% 0,100% 55%,calc(100% - 4px) 55%,calc(100% - 10px) 100%,10px 100%,4px 55%,0 55%);
-  background:linear-gradient(180deg,#3B5073 0 1px,#2A4064 1px 55%,#132238 55% calc(55% + 1px),#223654 calc(55% + 1px))}
-.pillars-wrap.temple.slim.wide .roof::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;flex:none;transform:none;
-  background:#EDE6DA linear-gradient(180deg,rgba(28,46,74,.28) 0 1px,rgba(28,46,74,.05) 1px 4px,rgba(28,46,74,.16) 4px 5px,rgba(255,255,255,.5) 5px 6px,rgba(28,46,74,.07) 6px 100%)}
-.pillars-wrap.temple.slim.wide .themes{row-gap:0!important;padding:10px var(--pad) 0!important;align-items:stretch}
-.temple .themes .col{margin:var(--kh) 0!important}
-/* Stufe (zweistufig) */
+  display:flex!important;align-items:center;justify-content:center;margin:0 0 8px!important;padding:0 18px!important;height:46px;border-radius:999px!important;
+  background:#1C2E4A!important;color:#fff!important;
+  font:600 .8rem/1 var(--sans)!important;letter-spacing:.16em!important;text-transform:uppercase!important;text-align:center!important;white-space:nowrap}
+.pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{content:none}
+.pillars-wrap.temple.slim.wide .themes{row-gap:0!important;padding:0 var(--pad)!important;align-items:stretch}
+.temple .themes .col{margin:calc(var(--kh) + var(--g)) 0!important}
+/* Stufe */
 .temple .themes::before{content:none}
-.temple .themes::after{content:"";grid-column:1/-1;display:block;height:16px;margin:0 calc(var(--pad) * -1 - 12px);background-color:#EDE6DA;
-  clip-path:polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 44%,100% 44%,100% 100%,0 100%,0 44%,12px 44%);
-  background-image:linear-gradient(180deg,rgba(255,255,255,.95) 0 1px,rgba(28,46,74,.05) 1px,rgba(28,46,74,.11) 44%,rgba(255,255,255,.95) 44% calc(44% + 1px),rgba(28,46,74,.08) calc(44% + 1px),rgba(28,46,74,.17) 100%)}
+.temple .themes::after{content:"";grid-column:1/-1;display:block;height:12px;margin:8px calc(var(--pad) * -1) 0;border-radius:999px;background:#E9E1D3}
 .temple .themes .plate strong{letter-spacing:-.01em}
 .temple .themes .plate small{opacity:.85;white-space:normal!important;text-wrap:balance;line-height:1.3;display:block}
 @media (min-width:901px){
-  /* schlanke, hohe Säulen mit Abstand statt breiter Kacheln */
   .pillars-wrap.temple.slim.wide{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
-  .pillars-wrap.temple.slim.wide .themes{column-gap:66px!important}
-  .temple .themes .col{--kh:22px;--o:12px;--tp:7px;--fl:9}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:56px!important}
+  .temple .themes .col{--kh:14px;--o:10px;--g:5px;--sr:12px;--fl:7}
   .pillars-wrap.temple.slim.wide .themes .shaft{min-height:200px!important;padding:20px 10px 22px!important;gap:10px;justify-content:center}
   .pillars-wrap.temple.slim.wide .themes .ico{width:46px;height:46px}
   .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:1.32rem}
   .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.86rem;margin-top:3px;min-height:2.6em}
 }
 @media (max-width:900px){
-  .pillars-wrap.temple.slim.wide{--pad:10px;padding:0 8px}
-  .pillars-wrap.temple.slim.wide .roof{height:36px;font-size:.7rem!important;letter-spacing:.1em!important;padding:0 6px!important}
-  .pillars-wrap.temple.slim.wide .roof::before{left:-6px;right:-6px;top:-7px;height:7px}
-  .pillars-wrap.temple.slim.wide .roof::after{bottom:-8px;height:8px}
-  .pillars-wrap.temple.slim.wide .themes{column-gap:19px!important;padding-top:8px!important}
-  .temple .themes .col{--kh:13px;--o:6px;--tp:3px;--fl:5}
-  .temple .themes::after{height:12px;margin:0 calc(var(--pad) * -1 - 6px);clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 44%,100% 44%,100% 100%,0 100%,0 44%,6px 44%)}
+  .pillars-wrap.temple.slim.wide{--pad:8px;padding:0 4px}
+  .pillars-wrap.temple.slim.wide .roof{height:38px;font-size:.72rem!important;letter-spacing:.08em!important;padding:0 8px!important;margin-bottom:6px!important}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:18px!important}
+  .temple .themes .col{--kh:9px;--o:5px;--g:3px;--sr:8px;--fl:5}
+  .temple .themes::after{height:9px;margin-top:6px}
   .pillars-wrap.temple.slim.wide .themes .shaft{min-height:122px!important;padding:12px 0 14px!important;gap:7px;justify-content:center}
-  .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.79rem;letter-spacing:-.025em}
+  .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.8rem;letter-spacing:-.025em}
 }
 
-/* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren kaum sichtbar, damit der Text ruhig steht --- */
-.cards{row-gap:44px!important}
-.cards .col{--kh:24px;--o:12px;--tp:6px;--fl:11;margin:var(--kh) 12px}
+/* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Rillen kaum sichtbar, damit der Text ruhig steht --- */
+.cards{row-gap:40px!important}
+.cards .col{--kh:14px;--o:8px;--g:5px;--sr:18px;--fl:9;margin:calc(var(--kh) + var(--g)) 8px}
 .cards .col .shaft{
   background-image:
-    linear-gradient(180deg,rgba(var(--nav),.11),rgba(var(--nav),0) 30px,rgba(var(--nav),0) calc(100% - 22px),rgba(var(--nav),.06)),
-    linear-gradient(90deg,rgba(var(--nav),.15) 0,rgba(var(--nav),.04) 8%,rgba(var(--nav),0) 18%,rgba(255,255,255,.36) 34%,rgba(255,255,255,.10) 54%,rgba(var(--nav),.03) 78%,rgba(var(--nav),.17) 100%),
-    linear-gradient(90deg,rgba(var(--nav),.034) 0,rgba(var(--nav),.008) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.14) 88%,rgba(255,255,255,.2) 96%,rgba(var(--nav),.02) 100%)!important}
-.cards .col .shaft{padding-left:calc(var(--tp) + 20px);padding-right:calc(var(--tp) + 20px)}
-.cards .col::after{filter:drop-shadow(0 0 0 transparent)}
-.cards .col{background-image:radial-gradient(ellipse at 50% 100%,rgba(28,46,74,.22),rgba(28,46,74,0) 70%)!important;background-size:92% 22px!important;background-repeat:no-repeat!important;background-position:50% calc(100% + var(--kh) + 16px)!important}
-.cards .col .tags li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
-@media (max-width:800px){.cards .col{--kh:18px;--o:9px;--tp:4px;--fl:7;margin:var(--kh) 9px}.cards .col .shaft{padding-left:calc(var(--tp) + 22px);padding-right:calc(var(--tp) + 22px)}.cards .col .tags li{box-shadow:none}}
+    linear-gradient(90deg,rgba(var(--nav),.04) 0,rgba(255,255,255,.28) 30%,rgba(255,255,255,.05) 62%,rgba(var(--nav),.06) 100%),
+    linear-gradient(90deg,transparent calc(100% - 2.5px),rgba(var(--nav),.04) calc(100% - 2.5px) calc(100% - 1.5px),rgba(255,255,255,.3) calc(100% - 1.5px))!important}
+@media (max-width:800px){.cards .col{--kh:12px;--o:6px;--g:4px;--sr:16px;--fl:7;margin:calc(var(--kh) + var(--g)) 6px}}

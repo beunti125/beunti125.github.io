@@ -161,19 +161,95 @@ html dialog.mb-closing[open],html dialog.mb-closing[open]::backdrop{animation-du
 /* Säulen bauen sich weiter nacheinander auf, aber in Summe unter 0,3 s */
 html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col::after,html.anim .temple.a-in .themes .shaft,html.anim .temple.a-in .themes .trow,html.anim .temple.a-in .themes .plate{animation-delay:calc(var(--ci,0) * 35ms)!important}
 
-/* === Säulen: mehr wie echte Säulen === */
-/* Startseite: Kapitell und Sockel kräftiger, Schaft mit Kanneluren */
-.temple .themes .col{border-radius:3px!important;box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.7),inset -8px 0 12px -6px rgba(28,46,74,.14)}
-.temple .themes .col::before,.temple .themes .col::after{left:-9px!important;right:-9px!important;height:12px!important;border-radius:2px!important;filter:brightness(.88)!important;box-shadow:0 1px 0 rgba(28,46,74,.12)}
-.temple .themes .col::before{top:-12px!important}
-.temple .themes .col::after{bottom:-12px!important}
-.temple .themes .shaft{background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(28,46,74,.07) 9px 10px,rgba(255,255,255,.45) 10px 12px)!important}
-.temple.slim .themes .col{margin:12px 0!important}
-.temple .roof{position:relative}
-/* Reiter „Die 4 Säulen“: Karten als Säulen mit Kapitell und Sockel */
-.cards{row-gap:34px!important}
-.cards .col{position:relative;border-radius:4px!important;margin:12px 10px;overflow:visible;box-shadow:inset 8px 0 14px -8px rgba(255,255,255,.75),inset -10px 0 16px -8px rgba(28,46,74,.14)!important}
-.cards .col::before,.cards .col::after{content:"";position:absolute;left:-10px;right:-10px;height:14px;background:var(--c);filter:brightness(.88);border-radius:3px;box-shadow:0 1px 0 rgba(28,46,74,.12);pointer-events:none}
-.cards .col::before{top:-14px}
-.cards .col::after{bottom:-14px}
-.cards .col .shaft{background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(28,46,74,.04) 16px 17px,rgba(255,255,255,.26) 17px 20px);border-radius:inherit}
+/* === Säulen: ruhig und edel (12/2026) ===
+   Dorische Form in Andeutung: Deckplatte mit geschwungenem Übergang, Schaft mit weichem Seitenlicht
+   und zarten Kanneluren, Fußplatte. Gebälk und Stufe verbinden die vier Säulen der Startseite. */
+.temple .themes .col,.cards .col{
+  --o:10px;--kh:18px;--nav:28,46,74;
+  position:relative;overflow:visible;border:0!important;border-radius:1px!important;
+  background:var(--c);
+  box-shadow:0 calc(var(--kh) + 22px) 26px -24px rgba(var(--nav),.38)!important}
+/* Kapitell und Basis: eine Fläche, per clip-path zu Platte und Übergang geformt */
+.temple .themes .col::before,.temple .themes .col::after,.cards .col::before,.cards .col::after{
+  content:"";position:absolute;left:calc(var(--o) * -1)!important;right:calc(var(--o) * -1)!important;height:var(--kh)!important;
+  border-radius:0!important;filter:none!important;box-shadow:none!important;pointer-events:none;background-color:var(--c)}
+.temple .themes .col::before,.cards .col::before{
+  top:calc(var(--kh) * -1)!important;
+  clip-path:polygon(0 0,100% 0,100% 44%,calc(100% - 2px) 44%,calc(100% - var(--o) + 3px) 74%,calc(100% - var(--o)) 100%,var(--o) 100%,calc(var(--o) - 3px) 74%,2px 44%,0 44%);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.75) 0 1px,rgba(var(--nav),.17) 1px 44%,rgba(var(--nav),.30) 44% calc(44% + 1px),rgba(var(--nav),.11) calc(44% + 1px),rgba(var(--nav),.04) 100%)}
+.temple .themes .col::after,.cards .col::after{
+  bottom:calc(var(--kh) * -1)!important;
+  clip-path:polygon(var(--o) 0,calc(100% - var(--o)) 0,calc(100% - var(--o) + 3px) 26%,calc(100% - 2px) 56%,100% 56%,100% 100%,0 100%,0 56%,2px 56%,calc(var(--o) - 3px) 26%);
+  background-image:linear-gradient(180deg,rgba(var(--nav),.05) 0,rgba(var(--nav),.12) 56%,rgba(255,255,255,.6) 56% calc(56% + 1px),rgba(var(--nav),.17) calc(56% + 1px) 100%)}
+/* Schaft: Licht von links, zarte Kanneluren, feine Ringe unter dem Kapitell und über der Basis */
+.temple .themes .shaft,.cards .col .shaft{
+  border-radius:0!important;
+  background-image:
+    linear-gradient(180deg,rgba(var(--nav),.16) 0 1px,transparent 1px 5px,rgba(var(--nav),.10) 5px 6px,transparent 6px calc(100% - 6px),rgba(var(--nav),.10) calc(100% - 6px) calc(100% - 5px),transparent calc(100% - 5px) calc(100% - 1px),rgba(var(--nav),.14) calc(100% - 1px)),
+    linear-gradient(90deg,rgba(var(--nav),.13) 0,rgba(var(--nav),0) 20%,rgba(255,255,255,.5) 38%,rgba(255,255,255,0) 60%,rgba(var(--nav),.16) 100%),
+    linear-gradient(90deg,rgba(var(--nav),.06) 0,rgba(var(--nav),0) 34%,rgba(255,255,255,.34) 74%,rgba(255,255,255,0) 100%)!important;
+  background-size:100% 100%,100% 100%,calc(100% / var(--fl,7)) 100%!important;
+  background-repeat:no-repeat,no-repeat,repeat-x!important}
+/* Dunkel beim Überfahren: gleiche Form, Licht deutlich zurückgenommen */
+.temple .themes .col:hover .shaft,.cards .col:hover .shaft{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.14) 0 1px,transparent 1px 5px,rgba(255,255,255,.09) 5px 6px,transparent 6px calc(100% - 6px),rgba(255,255,255,.09) calc(100% - 6px) calc(100% - 5px),transparent calc(100% - 5px)),
+    linear-gradient(90deg,rgba(0,0,0,.20) 0,rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 38%,rgba(255,255,255,0) 60%,rgba(0,0,0,.24) 100%),
+    linear-gradient(90deg,rgba(0,0,0,.10) 0,rgba(0,0,0,0) 34%,rgba(255,255,255,.035) 74%,rgba(255,255,255,0) 100%)!important}
+.temple .themes .col:hover::before,.cards .col:hover::before{background-image:linear-gradient(180deg,rgba(255,255,255,.28) 0 1px,rgba(255,255,255,.10) 1px 44%,rgba(0,0,0,.35) 44% calc(44% + 1px),rgba(255,255,255,.06) calc(44% + 1px),rgba(255,255,255,.02) 100%)}
+.temple .themes .col:hover::after,.cards .col:hover::after{background-image:linear-gradient(180deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.06) 56%,rgba(255,255,255,.22) 56% calc(56% + 1px),rgba(255,255,255,.10) calc(56% + 1px) 100%)}
+.temple .themes .col:hover,.cards .col:hover{box-shadow:0 calc(var(--kh) + 26px) 30px -24px rgba(var(--nav),.55)!important}
+/* Symbol: rundes Milchglas mit feinem Rand */
+.temple .themes .col .ico,.cards .col .ico{
+  border-radius:50%!important;background:rgba(255,255,255,.62)!important;color:var(--plum);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(var(--nav),.10),0 6px 14px -8px rgba(var(--nav),.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.temple .themes .col:hover .ico,.cards .col:hover .ico{background:rgba(255,255,255,.12)!important;color:#EFE6D6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+
+/* Startseite: vier Säulen unter einem Gebälk, auf einer gemeinsamen Stufe */
+.pillars-wrap.temple.slim.wide .themes{row-gap:0!important;column-gap:34px!important;padding:0 18px!important;align-items:stretch}
+.temple .themes .col{--kh:15px;--o:9px;--fl:7;margin:var(--kh) 0!important}
+.temple .themes::before,.temple .themes::after{content:"";grid-column:1/-1;display:block;margin:0 -18px;background-color:#EAE3D6}
+.temple .themes::before{height:11px;margin-bottom:1px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.85) 0 1px,rgba(var(--nav,28,46,74),.05) 1px 6px,rgba(28,46,74,.20) 6px 7px,rgba(28,46,74,.09) 7px 100%)}
+.temple .themes::after{height:13px;margin-top:1px;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 46%,100% 46%,100% 100%,0 100%,0 46%,8px 46%);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.85) 0 1px,rgba(28,46,74,.07) 1px 46%,rgba(255,255,255,.8) 46% calc(46% + 1px),rgba(28,46,74,.12) calc(46% + 1px) 100%)}
+.pillars-wrap.temple.slim.wide .themes .shaft{gap:12px}
+.temple .themes .plate strong{letter-spacing:-.01em}
+.temple .themes .plate small{opacity:.82}
+/* Überschrift mit feinen Linien links und rechts */
+.temple .roof{position:relative;display:flex;align-items:center;justify-content:center;gap:16px}
+.temple .roof::before,.temple .roof::after{content:"";flex:0 1 72px;height:1px;background:linear-gradient(90deg,rgba(28,46,74,0),rgba(28,46,74,.32))}
+.temple .roof::after{transform:scaleX(-1)}
+@media (min-width:901px){
+  /* schlankere, höhere Säulen statt breiter Kacheln */
+  .pillars-wrap.temple.slim.wide{max-width:1000px!important;margin-left:auto!important;margin-right:auto!important}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:46px!important;padding:0 26px!important}
+  .temple .themes::before,.temple .themes::after{margin-left:-26px;margin-right:-26px}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:236px!important;padding:26px 14px!important}
+  .pillars-wrap.temple.slim.wide .themes .ico{width:46px;height:46px}
+  .pillars-wrap.temple.slim.wide .roof{margin-bottom:20px}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide .themes{column-gap:15px!important;padding:0 9px!important}
+  .temple .themes .col{--kh:10px;--o:5px;--fl:5}
+  .temple .themes::before,.temple .themes::after{margin-left:-9px;margin-right:-9px}
+  .temple .themes::before{height:8px;background-image:linear-gradient(180deg,rgba(255,255,255,.85) 0 1px,rgba(28,46,74,.05) 1px 4px,rgba(28,46,74,.20) 4px 5px,rgba(28,46,74,.09) 5px 100%)}
+  .temple .themes::after{height:10px;clip-path:polygon(5px 0,calc(100% - 5px) 0,calc(100% - 5px) 46%,100% 46%,100% 100%,0 100%,0 46%,5px 46%)}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:138px!important;padding:14px 0!important;gap:9px}
+  .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.86rem;letter-spacing:-.02em}
+  .temple .roof{gap:10px}
+  .temple .roof::before,.temple .roof::after{flex-basis:34px}
+}
+
+/* Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren hier kaum sichtbar, damit der Text ruhig steht */
+.cards{row-gap:40px!important}
+.cards .col{--kh:20px;--o:11px;--fl:9;margin:var(--kh) 11px}
+.cards .col .shaft{
+  background-image:
+    linear-gradient(180deg,rgba(var(--nav),.16) 0 1px,transparent 1px 6px,rgba(var(--nav),.09) 6px 7px,transparent 7px calc(100% - 7px),rgba(var(--nav),.09) calc(100% - 7px) calc(100% - 6px),transparent calc(100% - 6px) calc(100% - 1px),rgba(var(--nav),.14) calc(100% - 1px)),
+    linear-gradient(90deg,rgba(var(--nav),.11) 0,rgba(var(--nav),0) 16%,rgba(255,255,255,.42) 36%,rgba(255,255,255,0) 62%,rgba(var(--nav),.13) 100%),
+    linear-gradient(90deg,rgba(var(--nav),.028) 0,rgba(var(--nav),0) 34%,rgba(255,255,255,.16) 74%,rgba(255,255,255,0) 100%)!important}
+.cards .col .tags li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+@media (max-width:800px){.cards .col{--kh:16px;--o:9px;--fl:7;margin:var(--kh) 9px}.cards .col .tags li{box-shadow:none}}

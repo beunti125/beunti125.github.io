@@ -292,18 +292,18 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 @media (min-width:901px){
   .pillars-wrap.temple.slim.wide{padding-top:30px;padding-bottom:66px}
   .pillars-wrap.temple.slim.wide .roof{margin-bottom:54px!important;padding:0 30px!important}
-  .temple .themes .col:nth-child(1){translate:14px -18px!important;scale:.9!important;--z:2}
-  .temple .themes .col:nth-child(2){translate:-26px -30px!important;scale:.86!important;--z:1}
-  .temple .themes .col:nth-child(3){translate:-12px 34px!important;scale:1.12!important;--z:4}
-  .temple .themes .col:nth-child(4){translate:16px 22px!important;scale:1.05!important;--z:3}
+  .temple .themes .col:nth-child(3){translate:-18px 24px!important;scale:1.06!important;--z:3}
+  .temple .themes .col:nth-child(1){translate:-34px -24px!important;scale:.88!important;--z:1}
+  .temple .themes .col:nth-child(4){translate:22px 34px!important;scale:1.12!important;--z:4}
+  .temple .themes .col:nth-child(2){translate:6px -14px!important;scale:.9!important;--z:2}
 }
 @media (max-width:900px){
   .pillars-wrap.temple.slim.wide{padding-top:14px;padding-bottom:30px}
   .pillars-wrap.temple.slim.wide .roof{margin-bottom:22px!important;padding:0 14px!important}
-  .temple .themes .col:nth-child(1){translate:1px -5px!important;scale:.93!important;--z:2}
-  .temple .themes .col:nth-child(2){translate:-1px -10px!important;scale:.9!important;--z:1}
-  .temple .themes .col:nth-child(3){translate:-1px 13px!important;scale:1.03!important;--z:4}
-  .temple .themes .col:nth-child(4){translate:-1px 8px!important;scale:1!important;--z:3}
+  .temple .themes .col:nth-child(3){translate:0 9px!important;scale:1!important;--z:3}
+  .temple .themes .col:nth-child(1){translate:-2px -9px!important;scale:.9!important;--z:1}
+  .temple .themes .col:nth-child(4){translate:1px 13px!important;scale:1.03!important;--z:4}
+  .temple .themes .col:nth-child(2){translate:0 -4px!important;scale:.93!important;--z:2}
 }
 /* hintere Säulen etwas heller (Luft dazwischen) */
 .temple .themes .col:nth-child(1) .shaft,.temple .themes .col:nth-child(1)::before,.temple .themes .col:nth-child(1)::after,
@@ -403,6 +403,13 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
     radial-gradient(ellipse 50% var(--st) at 50% var(--st),rgba(255,255,255,.75) 0,rgba(255,255,255,.45) 84%,rgba(255,255,255,.85) 95%,rgba(255,255,255,0) 100%),
     radial-gradient(ellipse 50% var(--st) at 50% calc(100% - var(--st)),rgba(28,46,74,.08) 55%,rgba(28,46,74,.26) 100%),
     linear-gradient(90deg,rgba(28,46,74,.20),rgba(28,46,74,.05) 30%,rgba(28,46,74,.09) 60%,rgba(28,46,74,.28))!important}
+
+/* --- Startseite: Reihenfolge und Farben nach Jürgens Vorgabe ---
+   vorn und blau: Gewicht, Haut; hinten und sandfarben: Hormone, Schlaf. Von links: Gewicht, Hormone, Haut, Schlaf. */
+.pillars-wrap.temple .themes .col:nth-child(3){order:1;--c:#DDE7F1!important}
+.pillars-wrap.temple .themes .col:nth-child(1){order:2;--c:#EFE6D6!important}
+.pillars-wrap.temple .themes .col:nth-child(4){order:3;--c:#D7E4EC!important}
+.pillars-wrap.temple .themes .col:nth-child(2){order:4;--c:#E8DECF!important}
 
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}

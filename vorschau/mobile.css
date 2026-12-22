@@ -392,6 +392,18 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
       9px -1px 6px -4px rgba(28,46,74,.34),21px -4px 9px -5px rgba(28,46,74,.24),36px -8px 13px -7px rgba(28,46,74,.15)!important}
 }
 
+/* --- Startseite: Rand von Fuß- und Deckscheibe rund schattiert (Oberseite als Ellipse, Rand als gebogenes Band) --- */
+.pillars-wrap.temple .themes .col::after{
+  background-image:
+    radial-gradient(ellipse 50% var(--sp) at 50% var(--sp),rgba(255,255,255,.62) 0,rgba(255,255,255,.34) 86%,rgba(255,255,255,.75) 96%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 50% var(--sp) at 50% calc(100% - var(--sp)),rgba(28,46,74,.10) 55%,rgba(28,46,74,.30) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.22),rgba(28,46,74,.06) 30%,rgba(28,46,74,.10) 60%,rgba(28,46,74,.30))!important}
+.pillars-wrap.temple .themes .col::before{
+  background-image:
+    radial-gradient(ellipse 50% var(--st) at 50% var(--st),rgba(255,255,255,.75) 0,rgba(255,255,255,.45) 84%,rgba(255,255,255,.85) 95%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 50% var(--st) at 50% calc(100% - var(--st)),rgba(28,46,74,.08) 55%,rgba(28,46,74,.26) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.20),rgba(28,46,74,.05) 30%,rgba(28,46,74,.09) 60%,rgba(28,46,74,.28))!important}
+
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}
 .cards .col{--kh:16px;--o:9px;--g:3px;--sr:14px;--ch:11px;--fl:9;margin:calc(var(--kh) + var(--g)) 9px}

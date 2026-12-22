@@ -110,20 +110,20 @@ picture{display:contents}
   /* Fest stehende Leisten auf eigener Ebene, damit beim Scrollen nichts neu gezeichnet wird */
   .top,.mobile-cta{transform:translateZ(0)}
   /* Start-Einblendung: kurz statt bis zu 2 s */
-  .hero h1,.hero h1 .gg em,.hero .tagline,.hero .hero-cta,.hero .costline,.hero .grid .chip,.hero .portrait .frame,.hero .portrait .frame img,.hero .portrait .float,.hero .portrait::after,.top .bar{animation-duration:.32s!important;animation-delay:0s!important}
-  html.anim .ax,html.anim .ax *{animation-duration:.25s!important;animation-delay:0s!important}
+  .hero h1,.hero h1 .gg em,.hero .tagline,.hero .hero-cta,.hero .costline,.hero .grid .chip,.hero .portrait .frame,.hero .portrait .frame img,.hero .portrait .float,.hero .portrait::after,.top .bar{animation-duration:.18s!important;animation-delay:0s!important}
+  html.anim .ax,html.anim .ax *{animation-duration:.18s!important;animation-delay:0s!important}
   /* Reiterwechsel sofort */
   .js-tabs .tab-panel:not([hidden]){animation:none!important}
   /* Tipp-Rückmeldung und Übergänge schnell */
   .btn,.col,.card.col,.lang a,.dclose,.dtab,.tlink,.nav a,.nav a::after,summary::after,.btn .arr,.tlink .arr,.ico,.float.a,details{transition-duration:.12s!important}
   .btn:not([disabled]):active,.btn.mb-press,.col:active,.col.mb-press,.lang a:active,.lang a.mb-press{transition-duration:.06s!important}
-  .mb-ind.mb-ready{transition-duration:.18s!important}
+  .mb-ind.mb-ready{transition-duration:.15s!important}
   details[open]>:not(summary){animation-duration:.16s!important}
   details.mb-acc-out>:not(summary){animation-duration:.1s!important}
-  html dialog.pw[open],html dialog.bk[open],html dialog[open]::backdrop{animation-duration:.2s!important}
+  html dialog.pw[open],html dialog.bk[open],html dialog[open]::backdrop{animation-duration:.16s!important}
   html dialog.mb-closing[open],html dialog.mb-closing[open]::backdrop{animation-duration:.12s!important}
-  .mobile-cta{transition-duration:.18s!important}
-  .top{transition-duration:.18s!important}
+  .mobile-cta{transition-duration:.15s!important}
+  .top{transition-duration:.15s!important}
   /* Schatten beim Scrollen günstiger */
   .portrait .frame{box-shadow:0 16px 30px -20px rgba(42,38,32,.4)!important}
   .sa-phone{box-shadow:none!important}
@@ -136,15 +136,44 @@ picture{display:contents}
   .float{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
   .ring{filter:none!important;box-shadow:0 10px 20px rgba(42,38,32,.22);border-radius:50%}
   /* Start-Einblendung zügig, gleiche Bewegung */
-  .hero h1,.hero h1 .gg em,.hero .tagline,.hero .hero-cta,.hero .costline,.hero .grid .chip,.hero .portrait .frame,.hero .portrait .frame img,.hero .portrait .float,.hero .portrait::after,.hero .gg .ring,.top .bar{animation-duration:.55s!important}
-  .hero h1 .gg em,.hero .tagline{animation-delay:.08s!important}
-  .hero .hero-cta,.hero .costline,.hero .portrait .float,.hero .gg .ring,.hero .portrait::after{animation-delay:.16s!important}
-  html.anim .ax,html.anim .ax *{animation-duration:.5s!important}
+  .hero h1,.hero h1 .gg em,.hero .tagline,.hero .hero-cta,.hero .costline,.hero .grid .chip,.hero .portrait .frame,.hero .portrait .frame img,.hero .portrait .float,.hero .portrait::after,.hero .gg .ring,.top .bar{animation-duration:.18s!important}
+  .hero h1 .gg em,.hero .tagline{animation-delay:.03s!important}
+  .hero .hero-cta,.hero .costline,.hero .portrait .float,.hero .gg .ring,.hero .portrait::after{animation-delay:.06s!important}
+  html.anim .ax,html.anim .ax *{animation-duration:.18s!important}
   html.anim .ax{--ad:0ms!important}
-  .js-tabs .tab-panel:not([hidden]){animation-duration:.2s!important}
+  .js-tabs .tab-panel:not([hidden]){animation-duration:.14s!important}
   /* Hover und Klick schneller */
-  .btn,.col,.card.col,.lang a,.dclose,.dtab,.tlink,.nav a,.nav a::after,summary::after,.btn .arr,.tlink .arr,.ico,.float.a,details{transition-duration:.16s!important}
-  .mb-ind.mb-ready{transition-duration:.22s!important}
+  .btn,.col,.card.col,.lang a,.dclose,.dtab,.tlink,.nav a,.nav a::after,summary::after,.btn .arr,.tlink .arr,.ico,.float.a,details{transition-duration:.14s!important}
+  .mb-ind.mb-ready{transition-duration:.16s!important}
   details[open]>:not(summary){animation-duration:.18s!important}
-  html dialog.pw[open],html dialog.bk[open],html dialog[open]::backdrop{animation-duration:.22s!important}
+  html dialog.pw[open],html dialog.bk[open],html dialog[open]::backdrop{animation-duration:.16s!important}
 }
+
+/* === Alle Mikrointeraktionen unter 0,2 s (12/2026) === */
+*,*::before,*::after{transition-duration:.14s!important}
+html.anim .ax,html.anim .ax *,html.anim .ax *::before,html.anim .ax *::after,.hero *,.top .bar{animation-duration:.18s!important;animation-delay:0s!important}
+.ring text{animation-duration:40s!important}
+@media (max-width:700px){.ring text{animation:none!important}}
+details[open]>:not(summary){animation-duration:.14s!important}
+details.mb-acc-out>:not(summary){animation-duration:.1s!important}
+html dialog.pw[open],html dialog.bk[open],html dialog[open]::backdrop{animation-duration:.16s!important}
+html dialog.mb-closing[open],html dialog.mb-closing[open]::backdrop{animation-duration:.11s!important}
+/* Säulen bauen sich weiter nacheinander auf, aber in Summe unter 0,3 s */
+html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col::after,html.anim .temple.a-in .themes .shaft,html.anim .temple.a-in .themes .trow,html.anim .temple.a-in .themes .plate{animation-delay:calc(var(--ci,0) * 35ms)!important}
+
+/* === Säulen: mehr wie echte Säulen === */
+/* Startseite: Kapitell und Sockel kräftiger, Schaft mit Kanneluren */
+.temple .themes .col{border-radius:3px!important;box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.7),inset -8px 0 12px -6px rgba(28,46,74,.14)}
+.temple .themes .col::before,.temple .themes .col::after{left:-9px!important;right:-9px!important;height:12px!important;border-radius:2px!important;filter:brightness(.88)!important;box-shadow:0 1px 0 rgba(28,46,74,.12)}
+.temple .themes .col::before{top:-12px!important}
+.temple .themes .col::after{bottom:-12px!important}
+.temple .themes .shaft{background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(28,46,74,.07) 9px 10px,rgba(255,255,255,.45) 10px 12px)!important}
+.temple.slim .themes .col{margin:12px 0!important}
+.temple .roof{position:relative}
+/* Reiter „Die 4 Säulen“: Karten als Säulen mit Kapitell und Sockel */
+.cards{row-gap:34px!important}
+.cards .col{position:relative;border-radius:4px!important;margin:12px 10px;overflow:visible;box-shadow:inset 8px 0 14px -8px rgba(255,255,255,.75),inset -10px 0 16px -8px rgba(28,46,74,.14)!important}
+.cards .col::before,.cards .col::after{content:"";position:absolute;left:-10px;right:-10px;height:14px;background:var(--c);filter:brightness(.88);border-radius:3px;box-shadow:0 1px 0 rgba(28,46,74,.12);pointer-events:none}
+.cards .col::before{top:-14px}
+.cards .col::after{bottom:-14px}
+.cards .col .shaft{background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(28,46,74,.04) 16px 17px,rgba(255,255,255,.26) 17px 20px);border-radius:inherit}

@@ -98,16 +98,16 @@ picture{display:contents}
 
 /* === Flüssig auf dem Handy (60 fps) === */
 @media (max-width:800px),(pointer:coarse){
-  /* Teure Effekte weg: Rausch-Overlay über der ganzen Seite, Weichzeichner, große Unschärfe-Flecken */
-  body::before{display:none!important;content:none!important}
-  .hero::before,.hero::after{display:none!important}
-  .top .bar,.float,.mobile-cta,dialog.pw::backdrop,dialog.bk::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .float{background:#FFFBF5!important}
-  .mobile-cta{background:#F5ECE0!important}
-  dialog.pw::backdrop{background:rgba(28,30,36,.6)!important}
-  .ring{filter:none!important}
+  /* Rausch-Overlay bleibt, aber als fertiges Bild statt live berechnetem SVG-Filter, auf eigener GPU-Ebene */
+  body::before{background-image:url("noise.webp")!important;background-size:160px 160px;transform:translateZ(0);contain:strict}
+  /* Milchglas bleibt, mit kleinerem Radius und ohne Sättigungsfilter (deutlich günstiger zu berechnen) */
+  .top .bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .top{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(250,246,240,.78)!important}
+  .mobile-cta{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+  .float{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+  dialog.pw::backdrop{-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
   .track{animation:none!important}
-  /* Eigene Ebene nur für fest stehende Leisten */
+  /* Fest stehende Leisten auf eigener Ebene, damit beim Scrollen nichts neu gezeichnet wird */
   .top,.mobile-cta{transform:translateZ(0)}
   /* Start-Einblendung: kurz statt bis zu 2 s */
   .hero h1,.hero h1 .gg em,.hero .tagline,.hero .hero-cta,.hero .costline,.hero .grid .chip,.hero .portrait .frame,.hero .portrait .frame img,.hero .portrait .float,.hero .portrait::after,.top .bar{animation-duration:.32s!important;animation-delay:0s!important}

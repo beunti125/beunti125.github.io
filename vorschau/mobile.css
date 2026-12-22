@@ -201,7 +201,8 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 .temple .themes .col:nth-child(2),.cards .col:nth-child(2){--c:#EFE6D6!important;--t:#1C2E4A!important}
 .temple .themes .col:nth-child(3),.cards .col:nth-child(3){--c:#D7E4EC!important;--t:#1C2E4A!important}
 .temple .themes .col:nth-child(4),.cards .col:nth-child(4){--c:#E8DECF!important;--t:#1C2E4A!important}
-.temple .themes .col,.cards .col{translate:none!important;transform:none!important}
+.temple .themes .col,.cards .col{transform:none!important}
+.cards .col{translate:none!important}
 .temple .themes .col::before,.temple .themes .col::after,.temple .themes .shaft,.cards .col::before,.cards .col::after,.cards .col .shaft{transition:filter .14s ease,box-shadow .14s ease}
 .temple .themes .col .ico,.cards .col .ico{transition:background-color .14s ease,color .14s ease,box-shadow .14s ease!important;translate:none!important}
 .temple .themes .plate strong,.cards .col h3{background:linear-gradient(#5B8DB8,#5B8DB8) no-repeat 50% 100%/0 1.5px;padding-bottom:5px;transition:background-size .14s ease}
@@ -277,6 +278,36 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
   .pillars-wrap.temple.slim.wide .themes .shaft{min-height:130px!important;padding:16px 0 16px!important;gap:7px;justify-content:center}
   .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.8rem;letter-spacing:-.025em}
 }
+
+/* --- Startseite: Säulen im Raum verteilt (vorn größer und tiefer, hinten kleiner und höher) --- */
+.pillars-wrap.temple.slim.wide{overflow:hidden}
+/* Boden mit weichem Horizont */
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;bottom:0;top:auto;height:46%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(215,228,236,0),rgba(215,228,236,.34) 45%,rgba(232,222,207,.5))!important}
+/* Titel als eigenes Schild statt als Balken auf den Säulen */
+.pillars-wrap.temple.slim.wide .roof{width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+.temple .themes::after{content:none!important}
+.temple .themes .col{transform-origin:50% 100%;z-index:var(--z,1)}
+.temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 16px 16px -8px rgba(28,46,74,.5)!important}
+@media (min-width:901px){
+  .pillars-wrap.temple.slim.wide{padding-top:30px;padding-bottom:66px}
+  .pillars-wrap.temple.slim.wide .roof{margin-bottom:54px!important;padding:0 30px!important}
+  .temple .themes .col:nth-child(1){translate:-18px 24px!important;scale:1.06!important;--z:3}
+  .temple .themes .col:nth-child(2){translate:-34px -24px!important;scale:.88!important;--z:1}
+  .temple .themes .col:nth-child(3){translate:22px 34px!important;scale:1.12!important;--z:4}
+  .temple .themes .col:nth-child(4){translate:6px -14px!important;scale:.9!important;--z:2}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{padding-top:14px;padding-bottom:30px}
+  .pillars-wrap.temple.slim.wide .roof{margin-bottom:22px!important;padding:0 14px!important}
+  .temple .themes .col:nth-child(1){translate:0 9px!important;scale:1!important;--z:3}
+  .temple .themes .col:nth-child(2){translate:-2px -9px!important;scale:.9!important;--z:1}
+  .temple .themes .col:nth-child(3){translate:1px 13px!important;scale:1.03!important;--z:4}
+  .temple .themes .col:nth-child(4){translate:0 -4px!important;scale:.93!important;--z:2}
+}
+/* hintere Säulen etwas heller (Luft dazwischen) */
+.temple .themes .col:nth-child(2) .shaft,.temple .themes .col:nth-child(2)::before,.temple .themes .col:nth-child(2)::after,
+.temple .themes .col:nth-child(4) .shaft,.temple .themes .col:nth-child(4)::before,.temple .themes .col:nth-child(4)::after{filter:brightness(1.03) saturate(.92)}
 
 /* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
 .cards{row-gap:44px!important}

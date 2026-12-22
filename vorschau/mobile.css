@@ -229,12 +229,14 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
 /* --- Startseite --- */
-.pillars-wrap.temple.slim.wide{--pad:26px;position:relative}
+.pillars-wrap.temple.slim.wide{--pad:26px;position:relative;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.9);border-radius:26px;
+  box-shadow:0 0 0 1px rgba(20,35,60,.06),0 24px 50px -30px rgba(28,46,74,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* sanftes Licht hinter den Säulen, Schatten auf dem Boden */
-.pillars-wrap.temple.slim.wide::before{content:"";position:absolute;z-index:0;left:3%;right:3%;top:12%;bottom:4%;pointer-events:none;
+.pillars-wrap.temple.slim.wide::before{content:"";position:absolute;z-index:0;left:8%;right:8%;top:22%;bottom:8%;pointer-events:none;
   background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
-.pillars-wrap.temple.slim.wide::after{content:"";position:absolute;z-index:0;left:5%;right:5%;bottom:-22px;height:26px;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0,rgba(28,46,74,.22),rgba(28,46,74,0) 70%)}
+.pillars-wrap.temple.slim.wide::after{content:none}
 .pillars-wrap.temple.slim.wide>*{position:relative;z-index:1}
 /* Titelbalken: dunkelblau und rund wie der Buchen-Knopf, mit feiner Zierlinie und Sternen wie im Logo */
 .pillars-wrap.temple.slim.wide .roof{
@@ -254,8 +256,9 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 .temple .themes .plate strong{letter-spacing:-.01em}
 .temple .themes .plate small{opacity:.85;white-space:normal!important;text-wrap:balance;line-height:1.3;display:block}
 @media (min-width:901px){
-  .pillars-wrap.temple.slim.wide{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
-  .pillars-wrap.temple.slim.wide .themes{column-gap:56px!important}
+  /* Fläche so breit wie die App-Kachel darunter, Säulen gleichmäßig verteilt */
+  .pillars-wrap.temple.slim.wide{max-width:none!important;margin-top:clamp(36px,6vh,64px)!important;padding:34px clamp(36px,7vw,120px) 26px}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:clamp(48px,6.5vw,104px)!important}
   .temple .themes .col{--kh:15px;--o:11px;--g:3px;--sr:10px;--ch:10px;--fl:7}
   .pillars-wrap.temple.slim.wide .themes .shaft{min-height:214px!important;padding:26px 10px 26px!important;gap:10px;justify-content:center}
   .pillars-wrap.temple.slim.wide .themes .ico{width:46px;height:46px}
@@ -263,11 +266,11 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
   .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.86rem;margin-top:3px;min-height:2.6em}
 }
 @media (max-width:900px){
-  .pillars-wrap.temple.slim.wide{--pad:8px;padding:0 4px}
+  .pillars-wrap.temple.slim.wide{--pad:6px;padding:14px 12px 8px;border-radius:22px}
   .pillars-wrap.temple.slim.wide .roof{height:42px;gap:8px;font-size:.7rem!important;letter-spacing:.07em!important;padding:0 10px!important;margin-bottom:7px!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 4px #1C2E4A,inset 0 0 0 5px rgba(143,180,214,.42),0 12px 18px -12px rgba(28,46,74,.6)}
   .pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{font-size:.62rem}
-  .pillars-wrap.temple.slim.wide .themes{column-gap:18px!important}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:15px!important}
   .temple .themes .col{--kh:10px;--o:5px;--g:2px;--sr:7px;--ch:7px;--fl:5}
   .temple .themes::after{height:7px;margin:5px calc(var(--pad) * -1 + 6px) 10px;
     box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(28,46,74,.10),-6px 9px 0 -1px #E8E0D2,6px 9px 0 -1px #E8E0D2,0 9px 0 -1px #E8E0D2,0 16px 12px -10px rgba(28,46,74,.28)}

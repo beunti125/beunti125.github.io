@@ -292,22 +292,22 @@ html.anim .temple.a-in .themes .col::before,html.anim .temple.a-in .themes .col:
 @media (min-width:901px){
   .pillars-wrap.temple.slim.wide{padding-top:30px;padding-bottom:66px}
   .pillars-wrap.temple.slim.wide .roof{margin-bottom:54px!important;padding:0 30px!important}
-  .temple .themes .col:nth-child(1){translate:-18px 24px!important;scale:1.06!important;--z:3}
-  .temple .themes .col:nth-child(2){translate:-34px -24px!important;scale:.88!important;--z:1}
-  .temple .themes .col:nth-child(3){translate:22px 34px!important;scale:1.12!important;--z:4}
-  .temple .themes .col:nth-child(4){translate:6px -14px!important;scale:.9!important;--z:2}
+  .temple .themes .col:nth-child(1){translate:14px -18px!important;scale:.9!important;--z:2}
+  .temple .themes .col:nth-child(2){translate:-26px -30px!important;scale:.86!important;--z:1}
+  .temple .themes .col:nth-child(3){translate:-12px 34px!important;scale:1.12!important;--z:4}
+  .temple .themes .col:nth-child(4){translate:16px 22px!important;scale:1.05!important;--z:3}
 }
 @media (max-width:900px){
   .pillars-wrap.temple.slim.wide{padding-top:14px;padding-bottom:30px}
   .pillars-wrap.temple.slim.wide .roof{margin-bottom:22px!important;padding:0 14px!important}
-  .temple .themes .col:nth-child(1){translate:0 9px!important;scale:1!important;--z:3}
-  .temple .themes .col:nth-child(2){translate:-2px -9px!important;scale:.9!important;--z:1}
-  .temple .themes .col:nth-child(3){translate:1px 13px!important;scale:1.03!important;--z:4}
-  .temple .themes .col:nth-child(4){translate:0 -4px!important;scale:.93!important;--z:2}
+  .temple .themes .col:nth-child(1){translate:1px -5px!important;scale:.93!important;--z:2}
+  .temple .themes .col:nth-child(2){translate:-1px -10px!important;scale:.9!important;--z:1}
+  .temple .themes .col:nth-child(3){translate:-1px 13px!important;scale:1.03!important;--z:4}
+  .temple .themes .col:nth-child(4){translate:-1px 8px!important;scale:1!important;--z:3}
 }
 /* hintere Säulen etwas heller (Luft dazwischen) */
-.temple .themes .col:nth-child(2) .shaft,.temple .themes .col:nth-child(2)::before,.temple .themes .col:nth-child(2)::after,
-.temple .themes .col:nth-child(4) .shaft,.temple .themes .col:nth-child(4)::before,.temple .themes .col:nth-child(4)::after{filter:brightness(1.03) saturate(.92)}
+.temple .themes .col:nth-child(1) .shaft,.temple .themes .col:nth-child(1)::before,.temple .themes .col:nth-child(1)::after,
+.temple .themes .col:nth-child(2) .shaft,.temple .themes .col:nth-child(2)::before,.temple .themes .col:nth-child(2)::after{filter:brightness(1.03) saturate(.92)}
 
 /* --- Startseite: ohne eigene Fläche, Säulen stehen direkt auf der Seite --- */
 .pillars-wrap.temple.slim.wide{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;border-radius:0!important}

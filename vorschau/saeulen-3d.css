@@ -561,3 +561,17 @@
     linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 37%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.28) 56%,rgba(255,255,255,0) 61%),
     linear-gradient(90deg,rgba(120,134,158,.30),rgba(120,134,158,0) 30%,rgba(120,134,158,0) 70%,rgba(120,134,158,.30)),
     linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.26))!important}
+
+/* --- Proportionen am PC (12/2026): Säulen schlanker (etwa 2:3 statt fast quadratisch), Gruppe enger um den Stern,
+   Platte entsprechend schmaler --- */
+@media (min-width:901px){
+  .pillars-wrap.temple.slim.wide .themes .col{width:100%;max-width:168px;justify-self:center;--fl:6}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:232px!important;padding-left:6px!important;padding-right:6px!important}
+  .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.72rem;line-height:1.25}
+  .temple .themes .col:nth-child(3){translate:78px 28px!important}
+  .temple .themes .col:nth-child(4){translate:-78px 28px!important}
+  .temple .themes .col:nth-child(1){translate:-12px -34px!important}
+  .temple .themes .col:nth-child(2){translate:12px -34px!important}
+  .pillars-wrap.temple.slim.wide::before,.pillars-wrap.temple.slim.wide::after{left:9%;right:9%}
+  .temple.slim.wide .themes::before{width:380px!important}
+}

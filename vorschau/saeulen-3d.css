@@ -539,3 +539,14 @@
   .pillars-wrap.temple .themes .shaft::before{top:calc(var(--st) + 4px);height:calc(var(--rc) * 2 + var(--rt))}
   .temple.slim.wide .themes::before{width:226px!important}
 }
+
+/* --- Hintere Säulen weiter nach außen und hinten: der Stern liegt ganz frei, die Säulen stehen spiegelgleich an seinen oberen Bögen --- */
+@media (min-width:901px){
+  .temple .themes .col:nth-child(1){translate:-36px -36px!important}
+  .temple .themes .col:nth-child(2){translate:36px -36px!important}
+}
+@media (max-width:900px){
+  .temple .themes .col:nth-child(1){translate:-4px -12px!important}
+  .temple .themes .col:nth-child(2){translate:4px -12px!important}
+  .temple.slim.wide .themes::before{bottom:-12px}
+}

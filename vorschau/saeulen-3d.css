@@ -550,3 +550,14 @@
   .temple .themes .col:nth-child(2){translate:4px -12px!important}
   .temple.slim.wide .themes::before{bottom:-12px}
 }
+
+/* --- Weiches, warmes Licht auf der Tischplatte (12/2026): heller warmer Lichtkreis in der Mitte der Platte,
+   die Ränder der Platte treten leicht zurück, dahinter ein zarter Lichtschein von oben --- */
+.pillars-wrap.temple.slim.wide::before{
+  background:radial-gradient(ellipse 38% 62% at 50% 46%,rgba(255,238,200,.75),rgba(255,238,200,.28) 45%,rgba(255,238,200,0) 72%)!important}
+.pillars-wrap.temple.slim.wide::after{
+  background:
+    radial-gradient(ellipse 44% 78% at 50% 52%,rgba(255,248,226,.95),rgba(255,244,214,.55) 38%,rgba(255,244,214,0) 72%),
+    linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 37%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.28) 56%,rgba(255,255,255,0) 61%),
+    linear-gradient(90deg,rgba(120,134,158,.30),rgba(120,134,158,0) 30%,rgba(120,134,158,0) 70%,rgba(120,134,158,.30)),
+    linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.26))!important}

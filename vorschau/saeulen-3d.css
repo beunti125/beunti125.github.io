@@ -514,3 +514,28 @@
   .temple .themes .col:nth-child(1){translate:-4px -8px!important;scale:.9!important;--z:1}
   .temple .themes .col:nth-child(2){translate:4px -8px!important;scale:.9!important;--z:2}
 }
+
+/* --- Farbringe rund um die Säule gelegt (12/2026): als Bogen, der der Rundung des Schafts folgt (vorn tiefer, zu den Seiten ansteigend),
+   mit denselben Kanneluren wie der Schaft, damit er in jeder Rille mitgeht --- */
+.pillars-wrap.temple .themes .col{--rc:calc(var(--st) + 5px);--rt:5px}
+.pillars-wrap.temple .themes .shaft::before{
+  top:calc(var(--st) + 6px);height:calc(var(--rc) * 2 + var(--rt));left:0;right:0;border-radius:0;box-shadow:none!important;
+  background-image:
+    linear-gradient(90deg,rgba(28,46,74,.34),rgba(28,46,74,.06) 12%,rgba(255,255,255,.42) 33%,rgba(255,255,255,.04) 54%,rgba(28,46,74,.32)),
+    linear-gradient(90deg,rgba(28,46,74,.16) 0,rgba(28,46,74,.03) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.30) 86%,rgba(255,255,255,.48) 95%,rgba(28,46,74,.10) 100%)!important;
+  background-size:100% 100%,calc(100% / var(--fl,7)) 100%!important;background-repeat:no-repeat,repeat-x!important;
+  -webkit-mask:radial-gradient(closest-side,#000 97%,transparent 100%) bottom/100% calc(100% - var(--rt)) no-repeat,radial-gradient(closest-side,#000 97%,transparent 100%) top/100% calc(100% - var(--rt)) no-repeat;
+  mask:radial-gradient(closest-side,#000 97%,transparent 100%) bottom/100% calc(100% - var(--rt)) no-repeat,radial-gradient(closest-side,#000 97%,transparent 100%) top/100% calc(100% - var(--rt)) no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  clip-path:inset(50% 0 0 0);filter:drop-shadow(0 1.5px 1px rgba(28,46,74,.28))}
+/* Stern etwas breiter; die hinteren Säulen rücken an seine oberen Bögen, sodass er genau zwischen ihnen sitzt */
+.temple.slim.wide .themes::before{width:420px!important}
+@media (min-width:901px){
+  .temple .themes .col:nth-child(1){translate:-6px -22px!important}
+  .temple .themes .col:nth-child(2){translate:6px -22px!important}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--rt:3.5px}
+  .pillars-wrap.temple .themes .shaft::before{top:calc(var(--st) + 4px);height:calc(var(--rc) * 2 + var(--rt))}
+  .temple.slim.wide .themes::before{width:226px!important}
+}

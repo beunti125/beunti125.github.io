@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://proudaging.de/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://proudaging.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://proudaging.de/en.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://proudaging.de/tr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proudaging.de/"/>
+  </url>
+  <url>
+    <loc>https://proudaging.de/en.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://proudaging.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://proudaging.de/en.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://proudaging.de/tr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proudaging.de/"/>
+  </url>
+  <url>
+    <loc>https://proudaging.de/tr.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://proudaging.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://proudaging.de/en.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://proudaging.de/tr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://proudaging.de/"/>
+  </url>
+  <url>
+    <loc>https://proudaging.de/pro-aging.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+</urlset>

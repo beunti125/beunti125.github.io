@@ -1,0 +1,29 @@
+/* Flüssig (12/2026): gleiche Optik, weniger Rechenarbeit je Bild. Wird nach saeulen-3d.css geladen. */
+
+/* Milchglas nur dort, wo dahinter wirklich etwas liegt (Kopfleiste, Kärtchen auf dem Foto, Buchungsleiste, Fenster).
+   Hinter Säulen-Symbolen und Glasplatte liegt nur eine glatte Fläche: der Weichzeichner war unsichtbar,
+   wurde aber beim Scrollen in jedem Bild neu berechnet. */
+.temple .themes .col .ico,.cards .col .ico,.pillars-wrap.temple.slim.wide::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Drehender Kreis: fluessig.js legt die Schrift auf eine eigene Ebene (.ring-dreh), die die Grafikkarte dreht.
+   Vorher wurde der Kreis 60-mal pro Sekunde neu gesetzt und gezeichnet, auch ohne Scrollen. */
+span.ring{display:block}
+span.ring>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+span.ring .ring-dreh{animation:spin 40s linear infinite!important;will-change:transform}
+span.ring .ring-dreh text{animation:none!important}
+@media (max-width:700px),(prefers-reduced-motion:reduce){span.ring .ring-dreh{animation:none!important;will-change:auto}}
+
+/* Solange ein Fenster offen ist, steht der Kreis dahinter still: sonst müsste das Milchglas dahinter ständig neu berechnet werden */
+html:has(dialog[open]) span.ring .ring-dreh{animation-play-state:paused!important}
+
+/* Übergänge nur an Elementen, die einen eigenen haben. Vorher bekam durch „*{transition-duration}“ jedes Element
+   der Seite bei jeder Änderung einen Übergang (auch Größe und Position). */
+*{transition-property:none}
+
+/* Fenster öffnen und schließen: Abdunklung blendet ein, das Milchglas kommt dazu, sobald das Fenster steht.
+   Vorher wurde der ganze Bildschirm in jedem Bild der Bewegung neu weichgezeichnet. */
+@keyframes fl-hinter-auf{from{opacity:0;-webkit-backdrop-filter:none;backdrop-filter:none}99%{opacity:1;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:no-preference){
+html dialog.pw[open]:not(.mb-closing)::backdrop{animation-name:fl-hinter-auf!important}
+html dialog.pw.mb-closing[open]::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

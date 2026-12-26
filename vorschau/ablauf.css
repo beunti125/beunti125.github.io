@@ -1,0 +1,50 @@
+/* Reiter „Ablauf & Kosten“: kleineres Bild, kürzere Seite (12/2026). Nur Aussehen, keine Texte. */
+#ablauf .ab-split{grid-template-columns:1fr minmax(0,420px);gap:40px;margin-bottom:24px}
+#ablauf .ab-photo{aspect-ratio:3/2}
+#ablauf .ab-photo img{object-position:50% 30%}
+.js-tabs #ablauf.tab-panel{padding-bottom:48px!important;min-height:0}
+
+/* Schritte: Nummer neben dem Text statt darüber */
+#ablauf ol.steps{gap:16px}
+#ablauf ol.steps li{padding:22px 22px 22px 76px}
+#ablauf ol.steps li::before{position:absolute;left:22px;top:20px;width:38px;height:38px;margin:0}
+#ablauf ol.steps strong{font-size:1.25rem;margin-bottom:6px}
+
+#ablauf .price{margin-top:16px}
+#ablauf .next{margin-top:24px}
+#ablauf .next-link{margin:16px 0 0}
+
+/* PC: Preise links, Hinweise rechts */
+@media (min-width:1000px){
+  #ablauf .price{grid-template-columns:1fr;gap:10px}
+  #ablauf .price-txt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:48px}
+  #ablauf .prices-h,#ablauf .prices,#ablauf .prices-n{grid-column:1}
+  #ablauf .price .pts{grid-column:2;grid-row:1/4;margin-top:0;align-content:start}
+  /* Hauptseite: dort steht statt der Liste ein Absatz */
+  #ablauf .price-txt>p:not(.prices-h):not(.prices-n){grid-column:2;grid-row:1/4}
+}
+
+/* Tablet: Bild klein neben der Überschrift */
+@media (min-width:601px) and (max-width:860px){
+  #ablauf .ab-split{grid-template-columns:1fr 300px;gap:24px;margin-bottom:20px}
+}
+
+/* Handy */
+@media (max-width:600px){
+  .js-tabs #ablauf.tab-panel{padding-bottom:28px!important}
+  #ablauf .ab-split{grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+  #ablauf .ab-photo{aspect-ratio:auto;height:170px}
+  #ablauf ol.steps{gap:10px}
+  #ablauf ol.steps li{padding:16px 18px;line-height:1.5}
+  #ablauf ol.steps li::before{left:18px;top:16px;width:34px;height:34px}
+  #ablauf ol.steps strong{display:flex;align-items:center;min-height:34px;padding-left:46px;margin-bottom:8px}
+  #ablauf .price{padding:20px 18px!important}
+  #ablauf .prices{gap:0;margin-top:8px}
+  /* Preis steht rechts am Ende der letzten Zeile, wenn dort Platz ist */
+  #ablauf .prices li{display:block;padding:9px 0;line-height:1.5}
+  #ablauf .prices li::after{content:"";display:block;clear:both}
+  #ablauf .prices li b{float:right;margin-left:12px}
+  #ablauf .price .pts{gap:7px;margin-top:12px}
+  #ablauf .price .pts li{line-height:1.42;padding-left:22px}
+  #ablauf .next{padding:18px;gap:14px;margin-top:16px;line-height:1.5}
+}

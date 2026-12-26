@@ -575,3 +575,9 @@
   .pillars-wrap.temple.slim.wide::before,.pillars-wrap.temple.slim.wide::after{left:9%;right:9%}
   .temple.slim.wide .themes::before{width:380px!important}
 }
+
+/* --- Einblenden: Die Seite macht den Schaft bis zum Ende der Einblend-Animation durchsichtig (alte Bauweise, Farbe lag auf .col).
+   Hier liegt die Farbe auf dem Schaft, also bleibt er auch währenddessen voll gezeichnet und blendet nur sanft ein. --- */
+html.anim .pillars-wrap.temple.a-in:not(.a-done) .themes .col .shaft{
+  background-color:var(--c)!important;background-image:linear-gradient(180deg,rgba(28,46,74,.30),rgba(28,46,74,.10) 16px,rgba(28,46,74,0) 44px,rgba(28,46,74,0) calc(100% - 60px),rgba(28,46,74,.13)),linear-gradient(90deg,rgba(28,46,74,.20) 0,rgba(28,46,74,.05) 10%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.52) 33%,rgba(255,255,255,.10) 52%,rgba(28,46,74,.06) 76%,rgba(28,46,74,.26) 100%),linear-gradient(90deg,rgba(28,46,74,.08) 0,rgba(28,46,74,.02) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.32) 86%,rgba(255,255,255,.5) 95%,rgba(28,46,74,.05) 100%)!important;
+  background-size:100% 100%,100% 100%,calc(100% / var(--fl,7)) 100%!important;background-position:0 0!important;background-repeat:no-repeat,no-repeat,repeat-x!important}

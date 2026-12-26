@@ -1,0 +1,583 @@
+/* Entwurf 3D (gesichert 22.12.2026): Säulen als runde Körper auf einer Steinplatte, Gewicht und Haut blau im Vordergrund. */
+/* === Säulen: ruhig und edel (12/2026) ===
+   Formensprache der Seite (weiche, runde Flächen), aber ausgearbeitet: Deckplatte, Wulst, kannelierter
+   Schaft mit Seitenlicht, Wulst, Fußplatte; alles mit feinen Lichtkanten und weichen Schatten.
+   Startseite: dunkelblauer Titelbalken mit Zierlinie und Sternen, zweistufiger Sockel, Licht dahinter. */
+.temple .themes .col,.cards .col{
+  --o:8px;--kh:12px;--g:3px;--sr:10px;--ch:9px;--nav:28,46,74;
+  position:relative;overflow:visible;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important}
+/* Deckplatte und Fußplatte */
+.temple .themes .col::before,.temple .themes .col::after,.cards .col::before,.cards .col::after{
+  content:"";position:absolute;left:calc(var(--o) * -1)!important;right:calc(var(--o) * -1)!important;height:var(--kh)!important;
+  border-radius:calc(var(--kh) * .42)!important;filter:none;pointer-events:none;background-color:var(--c);
+  background-image:linear-gradient(90deg,rgba(var(--nav),.16),rgba(var(--nav),.07) 22%,rgba(255,255,255,.22) 38%,rgba(var(--nav),.06) 62%,rgba(var(--nav),.20))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(var(--nav),.16),0 5px 9px -5px rgba(var(--nav),.35)!important}
+.temple .themes .col::before,.cards .col::before{top:calc((var(--kh) + var(--g)) * -1)!important}
+.temple .themes .col::after,.cards .col::after{bottom:calc((var(--kh) + var(--g)) * -1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(var(--nav),.16),0 8px 12px -6px rgba(var(--nav),.4)!important}
+/* Schaft: Seitenlicht und weich gerundete Kanneluren */
+.temple .themes .shaft,.cards .col .shaft{
+  position:relative;border-radius:var(--sr)!important;background-color:var(--c);
+  background-image:
+    linear-gradient(180deg,rgba(var(--nav),.12),rgba(var(--nav),0) 30px,rgba(var(--nav),0) calc(100% - 26px),rgba(var(--nav),.09)),
+    linear-gradient(90deg,rgba(var(--nav),.16) 0,rgba(var(--nav),.04) 10%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.48) 34%,rgba(255,255,255,.10) 54%,rgba(var(--nav),.04) 78%,rgba(var(--nav),.19) 100%),
+    linear-gradient(90deg,rgba(var(--nav),.08) 0,rgba(var(--nav),.02) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.32) 86%,rgba(255,255,255,.5) 95%,rgba(var(--nav),.05) 100%)!important;
+  background-size:100% 100%,100% 100%,calc(100% / var(--fl,7)) 100%!important;
+  background-position:0 0!important;background-repeat:no-repeat,no-repeat,repeat-x!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 22px -20px rgba(var(--nav),.5)}
+/* Wulst oben und unten am Schaft */
+.temple .themes .shaft::before,.temple .themes .shaft::after,.cards .col .shaft::before,.cards .col .shaft::after{
+  content:"";position:absolute;left:-3px;right:-3px;height:var(--ch);border-radius:calc(var(--ch) / 2);pointer-events:none;background-color:var(--c);
+  background-image:linear-gradient(90deg,rgba(var(--nav),.15),rgba(var(--nav),.05) 22%,rgba(255,255,255,.35) 38%,rgba(var(--nav),.04) 62%,rgba(var(--nav),.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--nav),.14),0 3px 5px -3px rgba(var(--nav),.35)}
+.temple .themes .shaft::before,.cards .col .shaft::before{top:0}
+.temple .themes .shaft::after,.cards .col .shaft::after{bottom:0}
+.temple .themes .shaft>*,.cards .col .shaft>*{position:relative}
+/* Überfahren mit der Maus: die Säule bleibt hell und tritt ins Licht, das Symbol wird dunkelblau,
+   unter dem Namen erscheint eine feine Linie. Keine Farbumkehr, kein Anheben vom Sockel. */
+.temple .themes .col:nth-child(1),.cards .col:nth-child(1){--c:#DDE7F1!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(2),.cards .col:nth-child(2){--c:#EFE6D6!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(3),.cards .col:nth-child(3){--c:#D7E4EC!important;--t:#1C2E4A!important}
+.temple .themes .col:nth-child(4),.cards .col:nth-child(4){--c:#E8DECF!important;--t:#1C2E4A!important}
+.temple .themes .col,.cards .col{transform:none!important}
+.cards .col{translate:none!important}
+.temple .themes .col::before,.temple .themes .col::after,.temple .themes .shaft,.cards .col::before,.cards .col::after,.cards .col .shaft{transition:filter .14s ease,box-shadow .14s ease}
+.temple .themes .col .ico,.cards .col .ico{transition:background-color .14s ease,color .14s ease,box-shadow .14s ease!important;translate:none!important}
+.temple .themes .plate strong,.cards .col h3{background:linear-gradient(#5B8DB8,#5B8DB8) no-repeat 50% 100%/0 1.5px;padding-bottom:5px;transition:background-size .14s ease}
+.cards .col h3{background-position:0 100%;display:inline-block}
+.cards .col .tags li{transition:background-color .14s ease}
+@media (hover:hover){
+  .temple .themes .col:hover::before,.temple .themes .col:hover::after,.temple .themes .col:hover .shaft,
+  .cards .col:hover::before,.cards .col:hover::after,.cards .col:hover .shaft{filter:brightness(1.055) saturate(1.12)}
+  .temple .themes .col:hover .ico,.cards .col:hover .ico{background:#1C2E4A!important;color:#F4EEE3!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 18px -10px rgba(28,46,74,.7)!important}
+  .temple .themes .col:hover .plate strong{background-size:34px 1.5px}
+  .cards .col:hover h3{background-size:44px 1.5px}
+  .cards .col:hover .tags li{background:rgba(255,255,255,.92);color:var(--plum)}
+  .cards .col:hover .more{color:var(--accent-d)!important}
+  .cards .col:hover .n,.cards .col:hover .no{color:inherit}
+}
+/* ohne Maus (Handy): Symbol und Text bleiben wie sie sind */
+.temple .themes .col:hover .ico,.cards .col:hover .ico{color:var(--plum)}
+.temple .themes .col:hover .more,.cards .col:hover .more{color:var(--plum)}
+.cards .col:hover .tags li{color:var(--plum)}
+/* Symbol: Milchglas mit Lichtkante */
+.temple .themes .col .ico,.cards .col .ico{
+  border-radius:50%!important;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.46))!important;color:var(--plum);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -5px 8px -6px rgba(var(--nav),.2),0 1px 2px rgba(var(--nav),.12),0 9px 16px -9px rgba(var(--nav),.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* --- Startseite --- */
+.pillars-wrap.temple.slim.wide{--pad:26px;position:relative;box-sizing:border-box;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.9);border-radius:26px;
+  box-shadow:0 0 0 1px rgba(20,35,60,.06),0 24px 50px -30px rgba(28,46,74,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* sanftes Licht hinter den Säulen, Schatten auf dem Boden */
+.pillars-wrap.temple.slim.wide::before{content:"";position:absolute;z-index:0;left:8%;right:8%;top:22%;bottom:8%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+.pillars-wrap.temple.slim.wide::after{content:none}
+.pillars-wrap.temple.slim.wide>*{position:relative;z-index:1}
+/* Titelbalken: dunkelblau und rund wie der Buchen-Knopf, mit feiner Zierlinie und Sternen wie im Logo */
+.pillars-wrap.temple.slim.wide .roof{
+  display:flex!important;align-items:center;justify-content:center;gap:14px;margin:0 0 9px!important;padding:0 22px!important;height:50px;border-radius:999px!important;
+  background:linear-gradient(180deg,#27406A,#1C2E4A 58%,#17273F)!important;color:#fff!important;
+  font:600 .8rem/1 var(--sans)!important;letter-spacing:.18em!important;text-transform:uppercase!important;text-align:center!important;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 5px #1C2E4A,inset 0 0 0 6px rgba(143,180,214,.42),0 14px 22px -14px rgba(28,46,74,.65)}
+.pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{content:"✦";position:static;flex:none;width:auto;height:auto;background:none;transform:none;clip-path:none;color:#8FB4D6;font-size:.8rem;letter-spacing:0;line-height:1}
+.pillars-wrap.temple.slim.wide .themes{row-gap:0!important;padding:0 var(--pad)!important;align-items:stretch}
+.temple .themes .col{margin:calc(var(--kh) + var(--g)) 0!important}
+/* Sockel: zwei Stufen */
+.temple .themes::before{content:none}
+.temple .themes::after{content:"";grid-column:1/-1;display:block;height:9px;margin:7px calc(var(--pad) * -1 + 10px) 12px;border-radius:5px;
+  background:#EFE8DC linear-gradient(90deg,rgba(28,46,74,.08),rgba(255,255,255,.35) 36%,rgba(28,46,74,.10));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(28,46,74,.10),
+    -10px 11px 0 -1px #E8E0D2,10px 11px 0 -1px #E8E0D2,0 11px 0 -1px #E8E0D2,0 20px 16px -12px rgba(28,46,74,.3)}
+.temple .themes .plate strong{letter-spacing:-.01em}
+.temple .themes .plate small{opacity:.85;white-space:normal!important;text-wrap:balance;line-height:1.3;display:block}
+@media (min-width:901px){
+  /* Fläche so breit wie die App-Kachel darunter, Säulen gleichmäßig verteilt */
+  .pillars-wrap.temple.slim.wide{max-width:none!important;margin-top:clamp(36px,6vh,64px)!important;padding:34px clamp(36px,7vw,120px) 26px}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:clamp(48px,6.5vw,104px)!important}
+  .temple .themes .col{--kh:15px;--o:11px;--g:3px;--sr:10px;--ch:10px;--fl:7}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:214px!important;padding:26px 10px 26px!important;gap:10px;justify-content:center}
+  .pillars-wrap.temple.slim.wide .themes .ico{width:46px;height:46px}
+  .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:1.32rem}
+  .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.86rem;margin-top:3px;min-height:2.6em}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{--pad:6px;padding:14px 12px 8px;border-radius:22px}
+  .pillars-wrap.temple.slim.wide .roof{height:42px;gap:8px;font-size:.7rem!important;letter-spacing:.07em!important;padding:0 10px!important;margin-bottom:7px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 4px #1C2E4A,inset 0 0 0 5px rgba(143,180,214,.42),0 12px 18px -12px rgba(28,46,74,.6)}
+  .pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{font-size:.62rem}
+  .pillars-wrap.temple.slim.wide .themes{column-gap:15px!important}
+  .temple .themes .col{--kh:10px;--o:5px;--g:2px;--sr:7px;--ch:7px;--fl:5}
+  .temple .themes::after{height:7px;margin:5px calc(var(--pad) * -1 + 6px) 10px;
+    box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(28,46,74,.10),-6px 9px 0 -1px #E8E0D2,6px 9px 0 -1px #E8E0D2,0 9px 0 -1px #E8E0D2,0 16px 12px -10px rgba(28,46,74,.28)}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:130px!important;padding:16px 0 16px!important;gap:7px;justify-content:center}
+  .pillars-wrap.temple.slim.wide .themes .plate strong{font-size:.8rem;letter-spacing:-.025em}
+}
+
+/* --- Startseite: Säulen im Raum verteilt (vorn größer und tiefer, hinten kleiner und höher) --- */
+.pillars-wrap.temple.slim.wide{overflow:hidden}
+/* Boden mit weichem Horizont */
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;bottom:0;top:auto;height:46%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(215,228,236,0),rgba(215,228,236,.34) 45%,rgba(232,222,207,.5))!important}
+/* Titel als eigenes Schild statt als Balken auf den Säulen */
+.pillars-wrap.temple.slim.wide .roof{width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+.temple .themes::after{content:none!important}
+.temple .themes .col{transform-origin:50% 100%;z-index:var(--z,1)}
+.temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 16px 16px -8px rgba(28,46,74,.5)!important}
+@media (min-width:901px){
+  .pillars-wrap.temple.slim.wide{padding-top:30px;padding-bottom:66px}
+  .pillars-wrap.temple.slim.wide .roof{margin-bottom:54px!important;padding:0 30px!important}
+  .temple .themes .col:nth-child(3){translate:-18px 24px!important;scale:1.06!important;--z:3}
+  .temple .themes .col:nth-child(1){translate:-34px -24px!important;scale:.88!important;--z:1}
+  .temple .themes .col:nth-child(4){translate:22px 34px!important;scale:1.12!important;--z:4}
+  .temple .themes .col:nth-child(2){translate:6px -14px!important;scale:.9!important;--z:2}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{padding-top:14px;padding-bottom:30px}
+  .pillars-wrap.temple.slim.wide .roof{margin-bottom:22px!important;padding:0 14px!important}
+  .temple .themes .col:nth-child(3){translate:0 9px!important;scale:1!important;--z:3}
+  .temple .themes .col:nth-child(1){translate:-2px -9px!important;scale:.9!important;--z:1}
+  .temple .themes .col:nth-child(4){translate:1px 13px!important;scale:1.03!important;--z:4}
+  .temple .themes .col:nth-child(2){translate:0 -4px!important;scale:.93!important;--z:2}
+}
+/* hintere Säulen etwas heller (Luft dazwischen) */
+.temple .themes .col:nth-child(1) .shaft,.temple .themes .col:nth-child(1)::before,.temple .themes .col:nth-child(1)::after,
+.temple .themes .col:nth-child(2) .shaft,.temple .themes .col:nth-child(2)::before,.temple .themes .col:nth-child(2)::after{filter:brightness(1.03) saturate(.92)}
+
+/* --- Startseite: ohne eigene Fläche, Säulen stehen direkt auf der Seite --- */
+.pillars-wrap.temple.slim.wide{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;border-radius:0!important}
+.pillars-wrap.temple.slim.wide::before,.pillars-wrap.temple.slim.wide::after{content:none!important}
+@media (min-width:901px){.pillars-wrap.temple.slim.wide{margin-top:clamp(20px,4vh,44px)!important;padding:0 clamp(20px,5vw,90px) 56px!important}.pillars-wrap.temple.slim.wide .roof{margin-bottom:50px!important}}
+@media (max-width:900px){.pillars-wrap.temple.slim.wide{padding:0 2px 22px!important}.pillars-wrap.temple.slim.wide .themes{column-gap:17px!important}}
+
+/* --- Startseite: Boden mit Tiefe (perspektivische Steinfläche, läuft nach hinten und zu den Seiten weich aus) --- */
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:0;right:0;top:auto;bottom:-34px;height:1100px;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
+    linear-gradient(0deg,rgba(28,46,74,.13) 1.5px,transparent 1.5px) 50% 100%/72px 72px,
+    linear-gradient(0deg,#E3D9C8,#EDE6DA 60%,#F3EEE5)!important;
+  transform-origin:50% 100%;transform:perspective(900px) rotateX(68deg);
+  -webkit-mask-image:radial-gradient(ellipse 58% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%),linear-gradient(0deg,transparent 0,#000 13%);
+  mask-image:radial-gradient(ellipse 58% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%),linear-gradient(0deg,transparent 0,#000 13%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+/* Schlagschatten der Säulen auf dem Boden */
+.temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 10px 10px -6px rgba(28,46,74,.5),14px 18px 22px -8px rgba(28,46,74,.38)!important}
+@media (min-width:901px){.pillars-wrap.temple.slim.wide{padding-bottom:74px!important}}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{padding-bottom:36px!important}
+  .pillars-wrap.temple.slim.wide::after{height:640px;bottom:-22px;left:-4px;right:-4px;transform:perspective(600px) rotateX(68deg);
+    background-size:40px 40px,40px 40px,auto!important}
+  .temple .themes .col::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(28,46,74,.16),0 6px 7px -4px rgba(28,46,74,.5),7px 10px 12px -6px rgba(28,46,74,.36)!important}
+}
+
+/* --- Startseite: Säulen stehen als runde Körper auf dem Boden ---
+   Blick leicht von oben (wie der Boden): Schaft und Fußscheibe enden unten als Ellipse,
+   die Fußscheibe zeigt Oberseite und Rand, der Schatten liegt als Ellipse auf dem Boden. */
+.pillars-wrap.temple .themes .col{--ss:20px;--sp:23px;--band:11px}
+.pillars-wrap.temple .themes .shaft{border-radius:var(--sr) var(--sr) 50% 50% / var(--sr) var(--sr) var(--ss) var(--ss)!important;padding-bottom:calc(22px + var(--ss))!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+/* Ring am Schaftfuß, folgt der Rundung */
+.pillars-wrap.temple .themes .shaft::after{left:-3px;right:-3px;bottom:-3px;height:calc(var(--ss) * 2 + 6px);border-radius:50%;
+  background:none!important;box-shadow:none!important;border:0 solid transparent;border-bottom:var(--ch) solid var(--c);border-bottom-color:color-mix(in srgb,var(--c) 86%,#1C2E4A);
+  filter:drop-shadow(0 2px 2px rgba(28,46,74,.25))}
+/* Fußscheibe: Ellipse oben (Oberseite), Rand, Ellipse unten; liegt hinter dem Schaft */
+.pillars-wrap.temple .themes .col::after{z-index:-1;
+  top:calc(100% - var(--ss) - var(--sp) + 4px)!important;bottom:auto!important;height:calc(var(--sp) * 2 + var(--band))!important;
+  border-radius:50% / calc(var(--sp) * 100% / (var(--sp) * 2 + var(--band)))!important;
+  background-color:var(--c)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.2) calc(var(--sp) * 2 - 4px),rgba(28,46,74,.10) calc(var(--sp) * 2 - 2px),rgba(28,46,74,.24) 100%),linear-gradient(90deg,rgba(28,46,74,.14),rgba(255,255,255,.2) 36%,rgba(28,46,74,.18))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 5px -1px rgba(28,46,74,.4),26px 10px 22px -8px rgba(28,46,74,.34),6px 4px 10px -2px rgba(28,46,74,.22)!important}
+.pillars-wrap.temple .themes .col{margin-bottom:calc(var(--sp) - var(--ss) + var(--band) + 6px)!important}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--ss:8px;--sp:10px;--band:6px}
+  .pillars-wrap.temple .themes .shaft{padding-bottom:calc(12px + var(--ss))!important}
+  .pillars-wrap.temple .themes .shaft::after{left:-2px;right:-2px;bottom:-2px;height:calc(var(--ss) * 2 + 4px)}
+  .pillars-wrap.temple .themes .col::after{top:calc(100% - var(--ss) - var(--sp) + 3px)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 4px -1px rgba(28,46,74,.4),11px 5px 10px -4px rgba(28,46,74,.34)!important}
+}
+
+/* --- Startseite: Säulenkopf rund (passend zum Fuß) und ausgearbeitete Schatten --- */
+.pillars-wrap.temple .themes .col{--st:7px;--tb:9px}
+/* Deckscheibe: schmale Oberseite, Rand, unten gerundet; liegt vor dem Schaft */
+.pillars-wrap.temple .themes .col::before{z-index:2;
+  top:calc((var(--st) + var(--tb) + 2px) * -1)!important;height:calc(var(--st) * 2 + var(--tb))!important;
+  border-radius:50% / calc(var(--st) * 100% / (var(--st) * 2 + var(--tb)))!important;
+  background-color:var(--c)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.7) 0,rgba(255,255,255,.3) calc(var(--st) * 2 - 3px),rgba(28,46,74,.08) calc(var(--st) * 2 - 1px),rgba(28,46,74,.22) 100%),linear-gradient(90deg,rgba(28,46,74,.14),rgba(255,255,255,.25) 34%,rgba(28,46,74,.20))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 9px -3px rgba(28,46,74,.42),0 2px 2px rgba(28,46,74,.18)!important}
+/* kein eigener Ring oben: die Deckscheibe wirft ihren Schatten direkt auf den Schaft */
+.pillars-wrap.temple .themes .shaft::before{content:none!important}
+/* Schaft: Schatten der Deckscheibe oben, zum Boden hin leicht dunkler */
+.pillars-wrap.temple .themes .shaft{padding-top:calc(24px + var(--st))!important;
+  background-image:
+    linear-gradient(180deg,rgba(28,46,74,.30),rgba(28,46,74,.10) 16px,rgba(28,46,74,0) 44px,rgba(28,46,74,0) calc(100% - 60px),rgba(28,46,74,.13)),
+    linear-gradient(90deg,rgba(28,46,74,.20) 0,rgba(28,46,74,.05) 10%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.52) 33%,rgba(255,255,255,.10) 52%,rgba(28,46,74,.06) 76%,rgba(28,46,74,.26) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.08) 0,rgba(28,46,74,.02) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.32) 86%,rgba(255,255,255,.5) 95%,rgba(28,46,74,.05) 100%)!important}
+/* Schatten am Boden: dunkler Kontakt direkt unter dem Fuß, dazu ein langer weicher Schlagschatten nach rechts hinten (Licht von links vorn) */
+.pillars-wrap.temple .themes .col::after{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 2px rgba(28,46,74,.45),0 5px 7px -2px rgba(28,46,74,.38),
+    22px -2px 12px -7px rgba(28,46,74,.34),52px -9px 20px -11px rgba(28,46,74,.25),88px -18px 28px -15px rgba(28,46,74,.17),128px -28px 36px -19px rgba(28,46,74,.10)!important}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--st:3px;--tb:6px}
+  .pillars-wrap.temple .themes .shaft{padding-top:calc(13px + var(--st))!important}
+  .pillars-wrap.temple .themes .col::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 5px -2px rgba(28,46,74,.42)!important}
+  .pillars-wrap.temple .themes .col::after{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(28,46,74,.45),0 3px 4px -1px rgba(28,46,74,.38),
+      9px -1px 6px -4px rgba(28,46,74,.34),21px -4px 9px -5px rgba(28,46,74,.24),36px -8px 13px -7px rgba(28,46,74,.15)!important}
+}
+
+/* --- Startseite: Rand von Fuß- und Deckscheibe rund schattiert (Oberseite als Ellipse, Rand als gebogenes Band) --- */
+.pillars-wrap.temple .themes .col::after{
+  background-image:
+    radial-gradient(ellipse 50% var(--sp) at 50% var(--sp),rgba(255,255,255,.62) 0,rgba(255,255,255,.34) 86%,rgba(255,255,255,.75) 96%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 50% var(--sp) at 50% calc(100% - var(--sp)),rgba(28,46,74,.10) 55%,rgba(28,46,74,.30) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.22),rgba(28,46,74,.06) 30%,rgba(28,46,74,.10) 60%,rgba(28,46,74,.30))!important}
+.pillars-wrap.temple .themes .col::before{
+  background-image:
+    radial-gradient(ellipse 50% var(--st) at 50% var(--st),rgba(255,255,255,.75) 0,rgba(255,255,255,.45) 84%,rgba(255,255,255,.85) 95%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 50% var(--st) at 50% calc(100% - var(--st)),rgba(28,46,74,.08) 55%,rgba(28,46,74,.26) 100%),
+    linear-gradient(90deg,rgba(28,46,74,.20),rgba(28,46,74,.05) 30%,rgba(28,46,74,.09) 60%,rgba(28,46,74,.28))!important}
+
+/* --- Startseite: Reihenfolge und Farben nach Jürgens Vorgabe ---
+   vorn und blau: Gewicht, Haut; hinten und sandfarben: Hormone, Schlaf. Von links: Gewicht, Hormone, Haut, Schlaf. */
+.pillars-wrap.temple .themes .col:nth-child(3){order:1;--c:#DDE7F1!important}
+.pillars-wrap.temple .themes .col:nth-child(1){order:2;--c:#EFE6D6!important}
+.pillars-wrap.temple .themes .col:nth-child(4){order:3;--c:#D7E4EC!important}
+.pillars-wrap.temple .themes .col:nth-child(2){order:4;--c:#E8DECF!important}
+
+/* --- Startseite: Boden als runde Steinplatte im Stil der Fußscheiben (kein Fugenmuster) ---
+   Eine große, flache Scheibe: helle polierte Oberseite mit feiner Zierlinie wie im Titelschild,
+   darunter der gerundete Rand und ein weicher Schatten. */
+.pillars-wrap.temple.slim.wide{--R:80px;--rim:18px}
+/* Körper der Platte: Rand und Schatten */
+.pillars-wrap.temple.slim.wide::before{content:""!important;position:absolute;z-index:0;left:-3%;right:-3%;top:auto;bottom:18px;height:calc(var(--R) * 2 + var(--rim));pointer-events:none;
+  border-radius:24% / calc(var(--R) * 100% / (var(--R) * 2 + var(--rim)));clip-path:none;
+  background:linear-gradient(90deg,rgba(28,46,74,.24),rgba(28,46,74,.06) 28%,rgba(28,46,74,.10) 62%,rgba(28,46,74,.30)),linear-gradient(180deg,#E2DACB,#D3C9B8)!important;
+  box-shadow:0 3px 4px rgba(28,46,74,.28),0 26px 34px -18px rgba(28,46,74,.5),0 60px 60px -40px rgba(28,46,74,.25)}
+/* Oberseite */
+.pillars-wrap.temple.slim.wide::after{content:""!important;position:absolute;z-index:0;left:-3%;right:-3%;top:auto;bottom:calc(18px + var(--rim));height:calc(var(--R) * 2);pointer-events:none;
+  transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;
+  border-radius:24% / 50%;
+  background:
+    radial-gradient(ellipse 40% 70% at 36% 40%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%),
+    linear-gradient(90deg,rgba(28,46,74,.07),rgba(28,46,74,0) 22%,rgba(28,46,74,0) 74%,rgba(28,46,74,.10)),
+    linear-gradient(180deg,#EFEAE0,#F1F1EE 45%,#E9E3D7)!important;
+  background-size:auto!important;background-position:0 0!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7);
+  outline:1.5px solid rgba(91,141,184,.38);outline-offset:-13px}
+@media (min-width:901px){.pillars-wrap.temple.slim.wide{padding-bottom:86px!important;margin-bottom:26px}}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{--R:38px;--rim:10px;padding-bottom:44px!important;margin-bottom:16px}
+  .pillars-wrap.temple.slim.wide::before{left:-6px;right:-6px;bottom:8px;border-radius:22% / calc(var(--R) * 100% / (var(--R) * 2 + var(--rim)));
+    box-shadow:0 2px 3px rgba(28,46,74,.28),0 16px 20px -12px rgba(28,46,74,.5)}
+  .pillars-wrap.temple.slim.wide::after{left:-6px;right:-6px;bottom:calc(8px + var(--rim));height:calc(var(--R) * 2);border-radius:22% / 50%;outline-width:1px;outline-offset:-7px}
+}
+
+/* --- Reiter „Die 4 Säulen“: Textkarten in derselben Form, Kanneluren zurückgenommen, damit der Text ruhig steht --- */
+.cards{row-gap:44px!important}
+.cards .col{--kh:16px;--o:9px;--g:3px;--sr:14px;--ch:11px;--fl:9;margin:calc(var(--kh) + var(--g)) 9px}
+.cards .col .shaft{padding-top:calc(30px + var(--ch));padding-bottom:calc(28px + var(--ch));
+  background-image:
+    linear-gradient(180deg,rgba(var(--nav),.10),rgba(var(--nav),0) 34px,rgba(var(--nav),0) calc(100% - 28px),rgba(var(--nav),.07)),
+    linear-gradient(90deg,rgba(var(--nav),.13) 0,rgba(var(--nav),.03) 9%,rgba(255,255,255,.08) 20%,rgba(255,255,255,.38) 34%,rgba(255,255,255,.08) 56%,rgba(var(--nav),.03) 80%,rgba(var(--nav),.15) 100%),
+    linear-gradient(90deg,rgba(var(--nav),.036) 0,rgba(var(--nav),.008) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.15) 86%,rgba(255,255,255,.22) 95%,rgba(var(--nav),.02) 100%)!important}
+.cards .col .tags li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+@media (max-width:800px){.cards .col{--kh:13px;--o:6px;--sr:12px;--ch:9px;--fl:7;margin:calc(var(--kh) + var(--g)) 6px}.cards .col .tags li{box-shadow:none}}
+
+/* --- Titel über den Säulen: ruhige Überschrift statt Plakette (12/2026) ---
+   Dunkelblaue Schrift in der Art der Seitenüberschriften, links und rechts eine feine auslaufende Linie. */
+.pillars-wrap.temple.slim.wide .roof{
+  width:auto!important;max-width:none!important;height:auto!important;padding:0!important;gap:22px!important;margin:0 auto 46px!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;color:#1C2E4A!important;
+  font:600 1.5rem/1.2 var(--sans)!important;letter-spacing:-.015em!important;text-transform:none!important;white-space:normal!important;text-wrap:balance}
+.pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{
+  content:""!important;flex:1 1 0!important;min-width:24px;max-width:220px;height:1.5px!important;border-radius:2px;font-size:0!important;
+  background:linear-gradient(90deg,rgba(91,141,184,0),rgba(91,141,184,.75))!important}
+.pillars-wrap.temple.slim.wide .roof::after{background:linear-gradient(90deg,rgba(91,141,184,.75),rgba(91,141,184,0))!important}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide .roof{font-size:1.12rem!important;letter-spacing:-.01em!important;gap:12px!important;margin-bottom:24px!important;height:auto!important}
+  .pillars-wrap.temple.slim.wide .roof::before,.pillars-wrap.temple.slim.wide .roof::after{min-width:14px}
+}
+
+/* --- Proud-Aging-Logo als Einlage in der Mitte der Steinplatte (12/2026) ---
+   Zwei Hälften, damit „Proud“ dunkelblau und „Aging“ blau bleibt wie im Logo der Seite; leicht flach gedrückt, damit es auf der Platte liegt. */
+.temple.slim.wide .themes::before,.temple.slim.wide .themes::after{
+  content:"✦  Proud"!important;display:block!important;position:absolute;z-index:1;pointer-events:none;white-space:pre;
+  width:auto!important;height:auto!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  bottom:calc(var(--rim) + var(--R) - 98px);right:calc(50% + 40px);left:auto;top:auto;
+  font:600 1.12rem/1 var(--serif);letter-spacing:-.01em;color:#1C2E4A;opacity:.8;
+  text-shadow:0 1px 0 rgba(255,255,255,.95);transform:translateY(50%) scaleY(.8);transform-origin:50% 50%}
+.temple.slim.wide .themes::after{content:"Aging"!important;right:auto;left:calc(50% - 35px);color:#5B8DB8}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide{--R:52px;padding-bottom:72px!important}
+  .temple.slim.wide .themes::before,.temple.slim.wide .themes::after{font-size:.8rem;bottom:-29px;right:calc(50% - 10px)}
+  .temple.slim.wide .themes::after{right:auto;left:calc(50% + 14px)}
+}
+
+/* --- Bodenplatte aus Milchglas (12/2026): durchscheinend, heller Lichtrand, kühle Glaskante statt Stein --- */
+.pillars-wrap.temple.slim.wide::before{
+  background:
+    linear-gradient(90deg,rgba(91,141,184,.30),rgba(255,255,255,.35) 22%,rgba(255,255,255,.55) 48%,rgba(91,141,184,.16) 74%,rgba(91,141,184,.38)),
+    linear-gradient(180deg,rgba(214,228,240,.75),rgba(190,209,226,.85))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.75),0 2px 3px rgba(28,46,74,.16),0 26px 34px -18px rgba(28,46,74,.34),0 60px 60px -40px rgba(91,141,184,.35)}
+.pillars-wrap.temple.slim.wide::after{
+  background:
+    radial-gradient(ellipse 34% 60% at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+    linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 54%),
+    linear-gradient(90deg,rgba(91,141,184,.14),rgba(255,255,255,0) 24%,rgba(255,255,255,0) 72%,rgba(91,141,184,.18)),
+    linear-gradient(180deg,rgba(236,243,249,.92),rgba(250,252,253,.86) 50%,rgba(226,236,245,.92))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 -10px 18px -8px rgba(91,141,184,.28),inset 0 12px 20px -10px rgba(255,255,255,.9);
+  outline-color:rgba(91,141,184,.3)}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide::before{box-shadow:inset 0 -1px 0 rgba(255,255,255,.75),0 2px 3px rgba(28,46,74,.16),0 16px 20px -12px rgba(28,46,74,.34)}
+}
+
+/* --- Bodenplatte: Rahmen aus gebürstetem Champagner-Metall, Fläche darin aus klarem, durchsichtigem Glas (12/2026) --- */
+.pillars-wrap.temple.slim.wide{--met:linear-gradient(90deg,#9F9175,#D9CDB2 9%,#F6EFDF 22%,#CBBE9F 36%,#EDE4CF 50%,#BFB192 66%,#F1E9D6 80%,#B5A788 92%,#9A8C70)}
+.pillars-wrap.temple.slim.wide::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%,rgba(60,48,24,.22)),var(--met)!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.55),0 2px 3px rgba(28,46,74,.22),0 26px 34px -18px rgba(28,46,74,.42),0 60px 60px -40px rgba(28,46,74,.22)}
+.pillars-wrap.temple.slim.wide::after{
+  border:7px solid transparent;box-sizing:border-box;outline:0;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 37%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.45) 56%,rgba(255,255,255,0) 61%) padding-box,
+    radial-gradient(ellipse 60% 90% at 50% 120%,rgba(91,141,184,.20),rgba(91,141,184,0) 70%) padding-box,
+    linear-gradient(180deg,rgba(214,230,243,.55),rgba(247,243,236,.90) 40%,rgba(247,243,236,.94) 70%,rgba(226,237,246,.75)) padding-box,
+    var(--met) border-box!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 2px 3px rgba(60,48,24,.28),inset 0 -1.5px 0 rgba(255,255,255,.9),inset 0 0 22px rgba(91,141,184,.16),0 -1px 0 rgba(255,255,255,.8)}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide::after{border-width:4px}
+  .pillars-wrap.temple.slim.wide::before{box-shadow:inset 0 -1px 0 rgba(255,255,255,.55),0 2px 3px rgba(28,46,74,.22),0 16px 20px -12px rgba(28,46,74,.42)}
+}
+
+/* --- Der Stern des Logos liegt groß und flach in der Glasplatte, wie ins Glas eingelassen (12/2026); die Schrift entfällt --- */
+.temple.slim.wide .themes::after{content:none!important}
+.temple.slim.wide .themes::before{
+  content:""!important;z-index:0;width:270px!important;height:100px!important;
+  right:50%;left:auto;bottom:calc(var(--rim) + var(--R) - 74px);
+  transform:translate(50%,50%);opacity:1;text-shadow:none;
+  clip-path:polygon(50% 0,57% 37%,100% 50%,57% 63%,50% 100%,43% 63%,0 50%,43% 37%);
+  background:
+    linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.7) 48%,rgba(255,255,255,0) 56%),
+    linear-gradient(180deg,rgba(91,141,184,.30),rgba(91,141,184,.62))!important;
+  filter:blur(.5px)}
+@media (max-width:900px){
+  .temple.slim.wide .themes::before{width:160px!important;height:52px!important;bottom:-8px}
+}
+
+/* --- Stern in der Glasplatte, zweite Fassung: exakt das Logo-Blau (#5B8DB8), geschwungene Form wie das ✦ im Logo,
+   als flache Einlage mit Materialstärke, weichem Schatten im Glas und feiner Lichtkante --- */
+.temple.slim.wide .themes::before{
+  clip-path:none;filter:none;width:330px!important;height:121px!important;
+  bottom:calc(var(--rim) + var(--R) - 78px);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 110'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cpath id='s' d='M150 8Q159 43 282 50Q159 57 150 92Q141 57 18 50Q141 43 150 8Z'/%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(5 9)' fill='%231C2E4A' opacity='.26' filter='url(%23b)'/%3E%3Cuse href='%23s' transform='translate(0 3)' fill='%233E6B93'/%3E%3Cuse href='%23s' fill='%235B8DB8'/%3E%3Cpath d='M150 8Q141 43 18 50' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
+@media (max-width:900px){
+  .temple.slim.wide .themes::before{width:190px!important;height:70px!important;bottom:-9px}
+}
+
+/* --- Stern leuchtet blau von unten durch das Glas (12/2026): weicher Lichtschein im Logo-Blau statt Schatten --- */
+.temple.slim.wide .themes::before{
+  width:418px!important;height:187px!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -30 380 170'%3E%3Cdefs%3E%3Cfilter id='g1' x='-40%25' y='-80%25' width='180%25' height='260%25'%3E%3CfeGaussianBlur stdDeviation='16 11'/%3E%3C/filter%3E%3Cfilter id='g2' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='7 5'/%3E%3C/filter%3E%3Cpath id='s' d='M150 8Q159 43 282 50Q159 57 150 92Q141 57 18 50Q141 43 150 8Z'/%3E%3C/defs%3E%3Cellipse cx='150' cy='54' rx='120' ry='34' fill='%2368A6E0' opacity='.85' filter='url(%23g1)'/%3E%3Cuse href='%23s' transform='translate(0 3)' fill='%237DBBF5' filter='url(%23g1)'/%3E%3Cuse href='%23s' transform='translate(0 3)' fill='%236FA8DC' opacity='.95' filter='url(%23g2)'/%3E%3Cuse href='%23s' transform='translate(0 3)' fill='%233E6B93'/%3E%3Cuse href='%23s' fill='%235B8DB8'/%3E%3Cpath d='M150 8Q141 43 18 50' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
+@media (max-width:900px){
+  .temple.slim.wide .themes::before{width:241px!important;height:108px!important}
+}
+
+/* --- Stern schlicht in die Platte graviert (12/2026): kein Leuchten, keine Stärke; nur Logo-Blau,
+   oben eine feine dunkle Innenkante, unten eine feine helle Kante, wie eine Vertiefung --- */
+.temple.slim.wide .themes::before{
+  width:330px!important;height:121px!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 110'%3E%3Cdefs%3E%3Cpath id='s' d='M150 8Q159 43 282 50Q159 57 150 92Q141 57 18 50Q141 43 150 8Z'/%3E%3CclipPath id='c'%3E%3Cuse href='%23s'/%3E%3C/clipPath%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(0 1.3)' fill='%23fff' opacity='.95'/%3E%3Cuse href='%23s' fill='%235B8DB8'/%3E%3Cuse href='%23s' transform='translate(0 1.6)' fill='none' stroke='%231C2E4A' stroke-opacity='.45' stroke-width='2.4' clip-path='url(%23c)'/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
+@media (max-width:900px){
+  .temple.slim.wide .themes::before{width:190px!important;height:70px!important}
+}
+
+/* --- Echtes Durchschauen (12/2026): hinter der Platte liegen farbige Scheiben (wrap::before); die Glasfläche (wrap::after)
+   ist wirklich durchscheinend und zeichnet sie weich. Rahmen und Rand der Platte kommen jetzt aus Schatten von ::after. --- */
+.pillars-wrap.temple.slim.wide::before{
+  left:-3%;right:-3%;bottom:0;height:calc(var(--R) * 2 + var(--rim) + 128px);border-radius:0;box-shadow:none;
+  background:
+    radial-gradient(circle closest-side,#5B8DB8 98.5%,rgba(91,141,184,0) 100%) 27% 6px/236px 236px no-repeat,
+    radial-gradient(circle closest-side,#D9BF8F 98.5%,rgba(217,191,143,0) 100%) 56% 46px/168px 168px no-repeat,
+    radial-gradient(circle closest-side,#1C2E4A 98.5%,rgba(28,46,74,0) 100%) 83% 60px/132px 132px no-repeat!important}
+.pillars-wrap.temple.slim.wide::after{
+  border:0;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.6) 37%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.35) 56%,rgba(255,255,255,0) 61%),
+    linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,.30))!important;
+  -webkit-backdrop-filter:blur(11px) saturate(1.25);backdrop-filter:blur(11px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px #F6EFDF,inset 0 0 0 6px #CFC2A3,inset 0 0 0 7px rgba(255,255,255,.85),inset 0 9px 6px -4px rgba(60,48,24,.22),
+    0 calc(var(--rim) / 3) 0 #EDE4CF,0 calc(var(--rim) * 2 / 3) 0 #CBBE9F,0 var(--rim) 0 #AFA180,
+    0 calc(var(--rim) + 3px) 4px rgba(28,46,74,.25),0 calc(var(--rim) + 26px) 34px -18px rgba(28,46,74,.42)}
+@media (max-width:900px){
+  .pillars-wrap.temple.slim.wide::before{left:-6px;right:-6px;bottom:0;height:calc(var(--R) * 2 + var(--rim) + 62px);border-radius:0;box-shadow:none;
+    background:
+      radial-gradient(circle closest-side,#5B8DB8 98%,rgba(91,141,184,0) 100%) 24% 4px/112px 112px no-repeat,
+      radial-gradient(circle closest-side,#D9BF8F 98%,rgba(217,191,143,0) 100%) 56% 26px/78px 78px no-repeat,
+      radial-gradient(circle closest-side,#1C2E4A 98%,rgba(28,46,74,0) 100%) 88% 30px/62px 62px no-repeat!important}
+  .pillars-wrap.temple.slim.wide::after{border:0;
+    box-shadow:inset 0 0 0 1px #F6EFDF,inset 0 0 0 4px #CFC2A3,inset 0 0 0 5px rgba(255,255,255,.85),
+      0 calc(var(--rim) / 3) 0 #EDE4CF,0 calc(var(--rim) * 2 / 3) 0 #CBBE9F,0 var(--rim) 0 #AFA180,0 calc(var(--rim) + 14px) 18px -10px rgba(28,46,74,.42)}
+}
+
+/* --- Sanftes, dauerhaftes Blinken nur hinter dem Glas (12/2026): weiche Lichtpunkte in drei Gruppen,
+   die versetzt heller und dunkler werden. Liegt als .themes::after genau über der Glasfläche und ist auf ihre Form beschnitten. --- */
+@property --g1{syntax:"<number>";inherits:false;initial-value:.15}
+@property --g2{syntax:"<number>";inherits:false;initial-value:.6}
+@property --g3{syntax:"<number>";inherits:false;initial-value:.3}
+@keyframes glasBlink{
+  0%{--g1:.1;--g2:.65;--g3:.3}
+  22%{--g1:.85;--g2:.2;--g3:.45}
+  45%{--g1:.3;--g2:.1;--g3:.9}
+  70%{--g1:.6;--g2:.8;--g3:.15}
+  100%{--g1:.1;--g2:.65;--g3:.3}}
+.temple.slim.wide .themes::after{
+  content:""!important;display:block!important;position:absolute;z-index:0;pointer-events:none;
+  left:calc(var(--pad,0px) * -1 + 8px);right:calc(var(--pad,0px) * -1 + 8px);top:auto;bottom:calc(var(--rim) - 62px);height:calc(var(--R) * 2 - 12px);width:auto!important;margin:0!important;
+  border-radius:24% / 50%;border:0!important;box-shadow:none!important;transform:none;opacity:1;
+  background:
+    radial-gradient(circle,rgba(255,255,255,var(--g1)) 0,rgba(150,196,236,calc(var(--g1) * .55)) 35%,rgba(150,196,236,0) 70%) 14% 62%/46px 30px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g2)) 0,rgba(150,196,236,calc(var(--g2) * .55)) 35%,rgba(150,196,236,0) 70%) 31% 24%/34px 22px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g3)) 0,rgba(240,214,160,calc(var(--g3) * .6)) 35%,rgba(240,214,160,0) 70%) 43% 78%/40px 26px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g1)) 0,rgba(240,214,160,calc(var(--g1) * .6)) 35%,rgba(240,214,160,0) 70%) 58% 20%/30px 20px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g2)) 0,rgba(150,196,236,calc(var(--g2) * .55)) 35%,rgba(150,196,236,0) 70%) 69% 84%/48px 30px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g3)) 0,rgba(150,196,236,calc(var(--g3) * .55)) 35%,rgba(150,196,236,0) 70%) 82% 40%/36px 24px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,var(--g1)) 0,rgba(150,196,236,calc(var(--g1) * .55)) 35%,rgba(150,196,236,0) 70%) 92% 70%/28px 18px no-repeat!important;
+  filter:blur(1.5px);animation:glasBlink 5.2s ease-in-out infinite}
+@media (max-width:900px){
+  .temple.slim.wide .themes::after{bottom:calc(var(--rim) - 60px);border-radius:22% / 50%;background-size:26px 17px,20px 13px,24px 15px,18px 12px,28px 18px,22px 14px,16px 10px!important}
+}
+@media (prefers-reduced-motion:reduce){.temple.slim.wide .themes::after{animation:none}}
+
+/* --- Scheiben hinter der Platte wieder entfernt; das Blinken hinter dem Glas ist blau (Logo-Blau, weich) --- */
+.pillars-wrap.temple.slim.wide::before{background:none!important}
+.temple.slim.wide .themes::after{
+  --b:91,141,184;--b2:120,176,228;
+  background:
+    radial-gradient(closest-side,rgba(var(--b2),var(--g1)) 0,rgba(var(--b),calc(var(--g1) * .6)) 40%,rgba(var(--b),0) 100%) 13% 62%/120px 44px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g2)) 0,rgba(var(--b),calc(var(--g2) * .6)) 40%,rgba(var(--b),0) 100%) 30% 22%/90px 32px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g3)) 0,rgba(var(--b),calc(var(--g3) * .6)) 40%,rgba(var(--b),0) 100%) 42% 82%/110px 38px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g1)) 0,rgba(var(--b),calc(var(--g1) * .6)) 40%,rgba(var(--b),0) 100%) 59% 18%/84px 30px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g2)) 0,rgba(var(--b),calc(var(--g2) * .6)) 40%,rgba(var(--b),0) 100%) 70% 86%/124px 42px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g3)) 0,rgba(var(--b),calc(var(--g3) * .6)) 40%,rgba(var(--b),0) 100%) 83% 40%/96px 34px no-repeat,
+    radial-gradient(closest-side,rgba(var(--b2),var(--g1)) 0,rgba(var(--b),calc(var(--g1) * .6)) 40%,rgba(var(--b),0) 100%) 93% 72%/76px 28px no-repeat!important;
+  filter:blur(3px)}
+@media (max-width:900px){
+  .temple.slim.wide .themes::after{background-size:62px 24px,48px 18px,58px 21px,44px 16px,64px 23px,50px 18px,40px 15px!important;filter:blur(2px)}
+}
+.temple.slim.wide .themes::after{height:calc(var(--R) * 2 - 12px)!important;left:-9%;right:-9%}
+@media (max-width:900px){.temple.slim.wide .themes::after{left:-10px;right:-10px}}
+
+/* --- Blinken hinter dem Glas wieder entfernt (12/2026) --- */
+.temple.slim.wide .themes::after{content:none!important;animation:none}
+
+/* --- Eigener kleiner Akzent je Säule (12/2026), Muster bleiben gleich: ein schmaler farbiger Ring unter der Deckscheibe
+   und derselbe Ton als feiner Ring um das Symbol. Hormone Gold, Schlaf Nachtblau, Gewicht Logo-Blau, Haut Rosé. --- */
+.pillars-wrap.temple .themes .col:nth-child(1){--acc:#C9AE78}
+.pillars-wrap.temple .themes .col:nth-child(2){--acc:#1C2E4A}
+.pillars-wrap.temple .themes .col:nth-child(3){--acc:#5B8DB8}
+.pillars-wrap.temple .themes .col:nth-child(4){--acc:#D9A79A}
+.pillars-wrap.temple .themes .shaft::before{
+  content:""!important;left:0;right:0;top:calc(var(--st) + 15px);height:5px;border-radius:0;background-color:var(--acc)!important;
+  background-image:linear-gradient(90deg,rgba(28,46,74,.30),rgba(28,46,74,.05) 14%,rgba(255,255,255,.45) 33%,rgba(255,255,255,.05) 55%,rgba(28,46,74,.28))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(28,46,74,.10),0 3px 4px -2px rgba(28,46,74,.3)!important;filter:none}
+.pillars-wrap.temple .themes .col .ico{box-shadow:0 0 0 2px var(--acc),0 4px 10px -4px rgba(28,46,74,.35)!important}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .shaft::before{top:calc(var(--st) + 9px);height:3.5px}
+  .pillars-wrap.temple .themes .col .ico{box-shadow:0 0 0 1.5px var(--acc),0 3px 7px -3px rgba(28,46,74,.35)!important}
+}
+
+/* --- Säulen spiegelgleich um den Stern (12/2026): vorn außen Gewicht (links) und Haut (rechts),
+   hinten innen Hormone (links) und Schlaf (rechts); der Stern liegt frei in der Mitte der Platte --- */
+.pillars-wrap.temple .themes .col:nth-child(3){order:1}
+.pillars-wrap.temple .themes .col:nth-child(1){order:2}
+.pillars-wrap.temple .themes .col:nth-child(2){order:3}
+.pillars-wrap.temple .themes .col:nth-child(4){order:4}
+@media (min-width:901px){
+  .temple .themes .col:nth-child(3){translate:6px 28px!important;scale:1.08!important;--z:3}
+  .temple .themes .col:nth-child(4){translate:-6px 28px!important;scale:1.08!important;--z:4}
+  .temple .themes .col:nth-child(1){translate:-46px -22px!important;scale:.88!important;--z:1}
+  .temple .themes .col:nth-child(2){translate:46px -22px!important;scale:.88!important;--z:2}
+}
+@media (max-width:900px){
+  .temple .themes .col:nth-child(3){translate:1px 10px!important;scale:1.02!important;--z:3}
+  .temple .themes .col:nth-child(4){translate:-1px 10px!important;scale:1.02!important;--z:4}
+  .temple .themes .col:nth-child(1){translate:-4px -8px!important;scale:.9!important;--z:1}
+  .temple .themes .col:nth-child(2){translate:4px -8px!important;scale:.9!important;--z:2}
+}
+
+/* --- Farbringe rund um die Säule gelegt (12/2026): als Bogen, der der Rundung des Schafts folgt (vorn tiefer, zu den Seiten ansteigend),
+   mit denselben Kanneluren wie der Schaft, damit er in jeder Rille mitgeht --- */
+.pillars-wrap.temple .themes .col{--rc:calc(var(--st) + 5px);--rt:5px}
+.pillars-wrap.temple .themes .shaft::before{
+  top:calc(var(--st) + 6px);height:calc(var(--rc) * 2 + var(--rt));left:0;right:0;border-radius:0;box-shadow:none!important;
+  background-image:
+    linear-gradient(90deg,rgba(28,46,74,.34),rgba(28,46,74,.06) 12%,rgba(255,255,255,.42) 33%,rgba(255,255,255,.04) 54%,rgba(28,46,74,.32)),
+    linear-gradient(90deg,rgba(28,46,74,.16) 0,rgba(28,46,74,.03) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.30) 86%,rgba(255,255,255,.48) 95%,rgba(28,46,74,.10) 100%)!important;
+  background-size:100% 100%,calc(100% / var(--fl,7)) 100%!important;background-repeat:no-repeat,repeat-x!important;
+  -webkit-mask:radial-gradient(closest-side,#000 97%,transparent 100%) bottom/100% calc(100% - var(--rt)) no-repeat,radial-gradient(closest-side,#000 97%,transparent 100%) top/100% calc(100% - var(--rt)) no-repeat;
+  mask:radial-gradient(closest-side,#000 97%,transparent 100%) bottom/100% calc(100% - var(--rt)) no-repeat,radial-gradient(closest-side,#000 97%,transparent 100%) top/100% calc(100% - var(--rt)) no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  clip-path:inset(50% 0 0 0);filter:drop-shadow(0 1.5px 1px rgba(28,46,74,.28))}
+/* Stern etwas breiter; die hinteren Säulen rücken an seine oberen Bögen, sodass er genau zwischen ihnen sitzt */
+.temple.slim.wide .themes::before{width:420px!important}
+@media (min-width:901px){
+  .temple .themes .col:nth-child(1){translate:-6px -22px!important}
+  .temple .themes .col:nth-child(2){translate:6px -22px!important}
+}
+@media (max-width:900px){
+  .pillars-wrap.temple .themes .col{--rt:3.5px}
+  .pillars-wrap.temple .themes .shaft::before{top:calc(var(--st) + 4px);height:calc(var(--rc) * 2 + var(--rt))}
+  .temple.slim.wide .themes::before{width:226px!important}
+}
+
+/* --- Hintere Säulen weiter nach außen und hinten: der Stern liegt ganz frei, die Säulen stehen spiegelgleich an seinen oberen Bögen --- */
+@media (min-width:901px){
+  .temple .themes .col:nth-child(1){translate:-36px -36px!important}
+  .temple .themes .col:nth-child(2){translate:36px -36px!important}
+}
+@media (max-width:900px){
+  .temple .themes .col:nth-child(1){translate:-4px -12px!important}
+  .temple .themes .col:nth-child(2){translate:4px -12px!important}
+  .temple.slim.wide .themes::before{bottom:-12px}
+}
+
+/* --- Weiches, warmes Licht auf der Tischplatte (12/2026): heller warmer Lichtkreis in der Mitte der Platte,
+   die Ränder der Platte treten leicht zurück, dahinter ein zarter Lichtschein von oben --- */
+.pillars-wrap.temple.slim.wide::before{
+  background:radial-gradient(ellipse 38% 62% at 50% 46%,rgba(255,238,200,.75),rgba(255,238,200,.28) 45%,rgba(255,238,200,0) 72%)!important}
+.pillars-wrap.temple.slim.wide::after{
+  background:
+    radial-gradient(ellipse 44% 78% at 50% 52%,rgba(255,248,226,.95),rgba(255,244,214,.55) 38%,rgba(255,244,214,0) 72%),
+    linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 37%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,.28) 56%,rgba(255,255,255,0) 61%),
+    linear-gradient(90deg,rgba(120,134,158,.30),rgba(120,134,158,0) 30%,rgba(120,134,158,0) 70%,rgba(120,134,158,.30)),
+    linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.26))!important}
+
+/* --- Proportionen am PC (12/2026): Säulen schlanker (etwa 2:3 statt fast quadratisch), Gruppe enger um den Stern,
+   Platte entsprechend schmaler --- */
+@media (min-width:901px){
+  .pillars-wrap.temple.slim.wide .themes .col{width:100%;max-width:168px;justify-self:center;--fl:6}
+  .pillars-wrap.temple.slim.wide .themes .shaft{min-height:232px!important;padding-left:6px!important;padding-right:6px!important}
+  .pillars-wrap.temple.slim.wide .themes .plate small{font-size:.72rem;line-height:1.25}
+  .temple .themes .col:nth-child(3){translate:78px 28px!important}
+  .temple .themes .col:nth-child(4){translate:-78px 28px!important}
+  .temple .themes .col:nth-child(1){translate:-12px -34px!important}
+  .temple .themes .col:nth-child(2){translate:12px -34px!important}
+  .pillars-wrap.temple.slim.wide::before,.pillars-wrap.temple.slim.wide::after{left:9%;right:9%}
+  .temple.slim.wide .themes::before{width:380px!important}
+}
+
+/* --- Einblenden: Die Seite macht den Schaft bis zum Ende der Einblend-Animation durchsichtig (alte Bauweise, Farbe lag auf .col).
+   Hier liegt die Farbe auf dem Schaft, also bleibt er auch währenddessen voll gezeichnet und blendet nur sanft ein. --- */
+html.anim .pillars-wrap.temple.a-in:not(.a-done) .themes .col .shaft{
+  background-color:var(--c)!important;background-image:linear-gradient(180deg,rgba(28,46,74,.30),rgba(28,46,74,.10) 16px,rgba(28,46,74,0) 44px,rgba(28,46,74,0) calc(100% - 60px),rgba(28,46,74,.13)),linear-gradient(90deg,rgba(28,46,74,.20) 0,rgba(28,46,74,.05) 10%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.52) 33%,rgba(255,255,255,.10) 52%,rgba(28,46,74,.06) 76%,rgba(28,46,74,.26) 100%),linear-gradient(90deg,rgba(28,46,74,.08) 0,rgba(28,46,74,.02) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,.32) 86%,rgba(255,255,255,.5) 95%,rgba(28,46,74,.05) 100%)!important;
+  background-size:100% 100%,100% 100%,calc(100% / var(--fl,7)) 100%!important;background-position:0 0!important;background-repeat:no-repeat,no-repeat,repeat-x!important}

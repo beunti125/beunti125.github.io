@@ -4,7 +4,7 @@ Stand 02.01.2027, abgeleitet von Repo-Commit `7be5a1f` (essensplan-v30). Liegt i
 
 ## Was anders ist als im Original
 - Speicher-Präfix `epv:` statt `ep:` – beide Apps teilen sich dieselbe Adresse, die Daten bleiben trotzdem getrennt.
-- Service-Worker-Cache `veganplan-v5`. Der Name darf **nicht** mit `essensplan-` anfangen, sonst löscht ihn die Haupt-App. Bei jeder Änderung hochzählen.
+- Service-Worker-Cache `veganplan-v6`. Der Name darf **nicht** mit `essensplan-` anfangen, sonst löscht ihn die Haupt-App. Bei jeder Änderung hochzählen.
 - Kein Modus „yunus“: jeder startet mit dem Fragebogen, der 6-Wochen-Plan wird immer erzeugt (`genPlan`).
 - `PROF.diet`: `vegan` · `flexi` (Plan vegan, Vegetarisches von Hand wählbar) · `veggie` (gemischt). Umschalten: `setDiet()`, erlaubt ist `recOk()`, eingeplant wird `planOk()`.
 - Alle Gerichte in `R`; Tag `vegan` oder `vegetarisch` in `REC_TAGS`; Slots in `SLOTS`.

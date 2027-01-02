@@ -1158,7 +1158,7 @@ function genPlan(P){
     w.sun=(P.dis||[]).indexOf("suess")<0?pick("sun",r2,used):null;
   }
   var bkOk=planOk("bratkartoffeln",P)&&recScore("bratkartoffeln",P)>-5;
-  for(var r4=1;r4<=NW;r4++){ var w4=Wn[r4]; if(!w4.mi) w4.sunDinner=(bkOk&&r4%2===1)?"bratkartoffeln":(SO_ALT.slice(r4/2-1).concat(SO_ALT).filter(function(x){ return planOk(x,P)&&recScore(x,P)>-5&&x!==w4.fake&&x!==(Wn[r4+1]||{}).fake&&x!==Wn[r4-1].fake&&!(r4>2&&Wn[r4-2].sunDinner===x); })[0]||pick("fake",r4,[w4.fake,w4.bowl,w4.wrap,w4.pasta])); }
+  for(var r4=1;r4<=NW;r4++){ var w4=Wn[r4]; if(!w4.mi) w4.sunDinner=(bkOk&&r4%2===1)?"bratkartoffeln":(SO_ALT.slice(r4/2-1).concat(SO_ALT).filter(function(x){ return planOk(x,P)&&recScore(x,P)>-5&&x!==w4.fake&&x!==(Wn[r4+1]||{}).fake&&x!==(Wn[r4-1]||{}).fake&&!(r4>2&&Wn[r4-2].sunDinner===x); })[0]||pick("fake",r4,[w4.fake,w4.bowl,w4.wrap,w4.pasta])); }
   return Wn;
 }
 function dish(id,slot){

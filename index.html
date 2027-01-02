@@ -86,8 +86,7 @@
    },
    "knowsLanguage": [
     "de",
-    "en",
-    "tr"
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -362,6 +361,7 @@ dialog.pw.dark .dclose{background:rgba(255,255,255,.16);color:#fff}
 .check li::before{content:"✓";position:absolute;left:0;top:4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage);color:var(--accent-d);font-size:.75rem;font-weight:700}
 .dbody details{margin-bottom:8px}
 .dcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dhint{margin:0;font-size:.98rem;opacity:.85}
 .dnote{margin:12px 0 0;font-size:.98rem;color:var(--muted)}
 @media (max-width:640px){
   dialog.pw{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:24px 24px 0 0}
@@ -1239,7 +1239,7 @@ dialog.bk .mb-pop{animation:none!important}
           <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
           <a class="tlink" href="#schwerpunkte">Die 4 Säulen <span class="arr">→</span></a>
         </div>
-        <p class="costline">Selbstzahlerleistung nach GOÄ · Preis vorab · kostenfrei absagen bis 24&#160;h · für gesetzlich &amp; privat Versicherte</p>
+        <p class="costline">Bei Doctolib bitte „Proud Aging“ wählen.<br>Erstgespräch: Frauen ab ca.&#160;120&#160;€, Männer ab ca.&#160;85&#160;€<br>Selbstzahlerleistung nach GOÄ · kostenfrei absagen bis 24&#160;h · für gesetzlich &amp; privat Versicherte</p>
     <div class="portrait m-only"><div class="frame"><img src="proud-aging-portrait-hero.jpg" alt="Frauenärztin Stefania Kilavuz" width="960" height="1200" loading="lazy"></div><div class="float a"><strong>25+ Jahre</strong>als Frauenärztin</div></div>
       </div>
       <div class="portrait d-only">
@@ -1313,7 +1313,7 @@ dialog.bk .mb-pop{animation:none!important}
     </div>
   </div>
   <div class="wrap"><div class="next">
-    <p><strong>Bereit für den ersten Schritt?</strong><br>Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p><strong>Bereit für den ersten Schritt?</strong><br>Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
     <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
   </div></div>
 </section>
@@ -1336,7 +1336,7 @@ dialog.bk .mb-pop{animation:none!important}
     </div>
   </div>
   <div class="wrap"><div class="next">
-    <p><strong>Bereit für den ersten Schritt?</strong><br>Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p><strong>Bereit für den ersten Schritt?</strong><br>Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
     <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
   </div></div>
 </section>
@@ -1379,7 +1379,7 @@ dialog.bk .mb-pop{animation:none!important}
     </div>
   </div>
   <div class="wrap"><div class="next">
-    <p><strong>Bereit für den ersten Schritt?</strong><br>Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p><strong>Bereit für den ersten Schritt?</strong><br>Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
     <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
   </div></div>
 </section>
@@ -1392,6 +1392,7 @@ dialog.bk .mb-pop{animation:none!important}
       <div class="cols">
         <div class="contact">
           <a class="btn blush" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch online buchen <span class="arr">→</span></a>
+          <p class="dhint">Bei Doctolib bitte „Proud Aging“ wählen.</p>
           <a class="t" href="tel:+49304145353">030 414 53 53</a>
           <a class="t" href="mailto:kontakt@frauenarzt-berlin-charlottenburg.de">kontakt@frauenarzt-berlin-charlottenburg.de</a>
           <p class="addr">Reichsstraße 1, 14052 Berlin-Westend<br>nahe Theodor-Heuss-Platz, gut erreichbar mit U-Bahn und Bus<br><a class="t" href="https://www.google.com/maps/search/?api=1&amp;query=Reichsstra%C3%9Fe+1+14052+Berlin" target="_blank" rel="noopener">Route planen</a></p>
@@ -1413,28 +1414,6 @@ dialog.bk .mb-pop{animation:none!important}
 </main>
 
 <!-- Fenster für die vier Säulen -->
-<dialog class="pw pdlg" id="w-patient" aria-label="Patientenlogin"><div class="pin" data-nosnippet><button type="button" class="dclose" aria-label="Fenster schließen">✕</button>
-    <p class="pdemo" role="note">Vorschau mit Beispieldaten. Kein echter Login, es werden keine Daten gespeichert oder übertragen.</p>
-    <div class="plogin" id="plogin">
-      <h2>Ihr persönlicher Bereich</h2><p>Melden Sie sich an, um Ihren Plan, Ihre Werte und Termine zu sehen.</p>
-      <label>E-Mail<input type="email" disabled placeholder="name@beispiel.de"></label>
-      <label>Passwort<input type="password" disabled placeholder="••••••••"></label>
-      <button type="button" class="btn" disabled>Anmelden</button>
-      <button type="button" class="btn light" id="pdemo-btn">Demo ansehen <span class="arr">→</span></button>
-    </div>
-    <div class="ptoast" id="ptoast" role="status" aria-live="polite" data-g1="Ihre Angaben wurden gespeichert." data-g2="Nächste Abfrage: {b}" data-n1="Die Nacht wurde eingetragen." data-n2="Sie finden sie in der Liste „Alle Einträge“."><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong></strong><small></small></span></div><div class="pdash" id="pdash" hidden>
-      <div class="pd-head"><div><h2>Willkommen, Anna M.</h2><p>Beispielpatientin · Proud-Aging-Programm seit 7. Mai 2026</p></div><button type="button" class="btn sm light" id="plogout">Abmelden</button></div>
-      <div class="phub"><p class="phub-t">Was möchten Sie ansehen?</p><div class="pdue" id="pdue"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><strong>Fällig: Allgemeine Angaben zu Ihrem Schlaf</strong><small>Wir fragen alle 3 Monate nach, wie Sie schlafen. Zuletzt beantwortet am 25. Juli 2026.</small></div><button type="button" class="btn sm" id="pdue-go">Jetzt beantworten</button></div><div class="pvideo"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><div><small>Nächste Videosprechstunde</small><strong>Donnerstag, 26. November 2026, 18:00 Uhr</strong><span class="vs">Besprechung Schlaftagebuch · ca. 20 Minuten</span></div><div class="vb"><button type="button" class="btn sm" disabled>Beitreten</button><button type="button" class="btn sm light" disabled>Technik testen</button></div><p class="vn">Der Raum öffnet 10 Minuten vor Termin.</p></div><div class="ptiles"><button type="button" class="ptile" data-view="weight"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0z"/></svg></span><strong>Gewicht & Verlauf</strong><small>71,4 kg · −4,8 kg</small></button><button type="button" class="ptile" data-view="hormone"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M7 12h10"/></svg></span><strong>Hormone & Medikation</strong><small>3 Präparate</small></button><button type="button" class="ptile" data-view="sleep"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><strong>Schlaftagebuch</strong><small>Ø 6,5 h Schlaf</small></button><button type="button" class="ptile" data-view="plan"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></span><strong>Mein Plan</strong><small>Woche 25 von 36</small></button><button type="button" class="ptile" data-view="appts"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><strong>Termine</strong><small>Nächster: 12. Nov</small></button><button type="button" class="ptile" data-view="docs"><span class="pti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><strong>Dokumente & Nachrichten</strong><small>3 Dokumente</small></button></div></div>
-      <div class="pview" data-v="weight" hidden><button type="button" class="pback">← Übersicht</button><div class="pkpi"><div><span>Aktuelles Gewicht</span><strong>71,4 kg</strong></div><div><span>Seit Programmstart</span><strong>−4,8 kg</strong></div><div><span>Nächster Termin</span><strong class="sm">12. November 2026, 9:30 Uhr</strong></div><div><span>Programmwoche</span><strong>25 von 36</strong></div></div><div class="pcard"><h3>Gewichtsverlauf</h3><p class="psub">Gemessen bei jedem Termin in der Praxis</p><div class="pchart"><svg viewBox="0 0 760 300" role="img" aria-label="Gewichtsverlauf"><line x1="48" x2="736" y1="260.0" y2="260.0" class="pg"/><text x="40" y="264.0" class="pt" text-anchor="end">68</text><line x1="48" x2="736" y1="206.7" y2="206.7" class="pg"/><text x="40" y="210.7" class="pt" text-anchor="end">70</text><line x1="48" x2="736" y1="153.3" y2="153.3" class="pg"/><text x="40" y="157.3" class="pt" text-anchor="end">72</text><line x1="48" x2="736" y1="100.0" y2="100.0" class="pg"/><text x="40" y="104.0" class="pt" text-anchor="end">74</text><line x1="48" x2="736" y1="46.7" y2="46.7" class="pg"/><text x="40" y="50.7" class="pt" text-anchor="end">76</text><text x="139.0" y="286" class="pt" text-anchor="middle">Jun</text><text x="248.2" y="286" class="pt" text-anchor="middle">Jul</text><text x="361.1" y="286" class="pt" text-anchor="middle">Aug</text><text x="473.9" y="286" class="pt" text-anchor="middle">Sep</text><text x="583.1" y="286" class="pt" text-anchor="middle">Okt</text><text x="696.0" y="286" class="pt" text-anchor="middle">Nov</text><line x1="48" x2="736" y1="233.3" y2="233.3" class="pgoal"/><text x="736" y="226.3" class="pt pgl" text-anchor="end">Ziel 69,0 kg</text><polyline points="48.0,41.3 124.4,57.3 200.9,76.0 277.3,97.3 353.8,110.7 430.2,126.7 506.7,140.0 583.1,153.3 659.6,169.3" class="pline"/><circle cx="48.0" cy="41.3" r="4.5" class="pdot" data-l="7. Mai 2026" data-v="76,2 kg"/><circle cx="124.4" cy="57.3" r="4.5" class="pdot" data-l="28. Mai 2026" data-v="75,6 kg"/><circle cx="200.9" cy="76.0" r="4.5" class="pdot" data-l="18. Jun 2026" data-v="74,9 kg"/><circle cx="277.3" cy="97.3" r="4.5" class="pdot" data-l="9. Jul 2026" data-v="74,1 kg"/><circle cx="353.8" cy="110.7" r="4.5" class="pdot" data-l="30. Jul 2026" data-v="73,6 kg"/><circle cx="430.2" cy="126.7" r="4.5" class="pdot" data-l="20. Aug 2026" data-v="73,0 kg"/><circle cx="506.7" cy="140.0" r="4.5" class="pdot" data-l="10. Sep 2026" data-v="72,5 kg"/><circle cx="583.1" cy="153.3" r="4.5" class="pdot" data-l="1. Okt 2026" data-v="72,0 kg"/><circle cx="659.6" cy="169.3" r="4.5" class="pdot" data-l="22. Okt 2026" data-v="71,4 kg"/><text x="669.6" y="173.3" class="pt plast">71,4 kg</text><line class="pcross" x1="0" x2="0" y1="20" y2="260" style="display:none"/></svg><div class="ptip" hidden></div></div><details class="ptable"><summary>Als Tabelle anzeigen</summary><table><thead><tr><th>Datum</th><th>Gewicht</th></tr></thead><tbody><tr><td>22. Okt 2026</td><td>71,4 kg</td></tr><tr><td>1. Okt 2026</td><td>72,0 kg</td></tr><tr><td>10. Sep 2026</td><td>72,5 kg</td></tr><tr><td>20. Aug 2026</td><td>73,0 kg</td></tr><tr><td>30. Jul 2026</td><td>73,6 kg</td></tr><tr><td>9. Jul 2026</td><td>74,1 kg</td></tr><tr><td>18. Jun 2026</td><td>74,9 kg</td></tr><tr><td>28. Mai 2026</td><td>75,6 kg</td></tr><tr><td>7. Mai 2026</td><td>76,2 kg</td></tr></tbody></table></details></div></div>
-      <div class="pview" data-v="hormone" hidden><button type="button" class="pback">← Übersicht</button><div class="pcard"><h3>Hormone & Medikation</h3><p class="psub">Ihre aktuelle Verordnung. Ändern Sie die Einnahme nur nach Rücksprache mit der Praxis.</p><div class="pmedw"><table class="pmed"><thead><tr><th>Präparat</th><th>Dosierung</th><th>Anwendung</th><th>seit</th></tr></thead><tbody><tr><td><strong>Estradiol-Gel</strong></td><td class="dose">1,5 mg (2 Hübe)</td><td>täglich abends auf Oberarm oder Oberschenkel</td><td>21. Mai 2026</td></tr><tr><td><strong>Progesteron, mikronisiert (Kapsel)</strong></td><td class="dose">100 mg</td><td>täglich zur Nacht</td><td>21. Mai 2026</td></tr><tr><td><strong>Vitamin D3</strong></td><td class="dose">1.000 I.E.</td><td>täglich morgens</td><td>14. Mai 2026</td></tr></tbody></table></div><p class="plab">Letzte Hormonwerte: 14. Mai 2026 · Nächste Kontrolle: 12. November 2026</p><p class="pnote">Beispieldaten zur Ansicht – kein Therapievorschlag.</p></div></div>
-      <div class="pview" data-v="sleep" hidden><button type="button" class="pback">← Übersicht</button><form class="pcard sgen"><h3>Allgemeine Angaben zu Ihrem Schlaf</h3><p class="psub">Gilt unabhängig von einzelnen Nächten. Bitte aktualisieren Sie die Angaben, wenn sich etwas ändert.</p><p class="sdue" data-loc="de-DE" data-upd="Abfrage alle 3 Monate · Zuletzt aktualisiert: {a} · Nächste Abfrage: {b}">Abfrage alle 3 Monate · Zuletzt aktualisiert: 25. Juli 2026 · <b>Fällig seit 25. Oktober 2026</b></p><div class="sq"><div><strong>Haben Sie Einschlafstörungen?</strong><small>Sie brauchen meist länger als 30 Minuten zum Einschlafen.</small></div><div class="seg" role="radiogroup" aria-label="Haben Sie Einschlafstörungen?"><label><input type="radio" name="gein" value="yes"><span>ja</span></label><label><input type="radio" name="gein" value="no" checked><span>nein</span></label></div></div><div class="sq"><div><strong>Haben Sie Durchschlafstörungen?</strong><small>Sie wachen nachts auf und schlafen schwer wieder ein.</small></div><div class="seg" role="radiogroup" aria-label="Haben Sie Durchschlafstörungen?"><label><input type="radio" name="gdurch" value="yes" checked><span>ja</span></label><label><input type="radio" name="gdurch" value="no"><span>nein</span></label></div></div><button type="submit" class="btn sm">Angaben speichern</button><p class="gok" hidden>Gespeichert. In der Demo wird nichts übertragen.</p></form><div class="pkpi three"><div><span>Ø Schlafdauer</span><strong>6,5 h</strong></div><div><span>Durchgeschlafen</span><strong>6 / 14</strong></div><div><span>Nächte mit Hitzewallungen</span><strong>6 / 14</strong></div></div><div class="pcard"><h3>Schlaftagebuch</h3><p class="psub">Die letzten 14 Nächte. Wir besprechen das Tagebuch beim nächsten Termin.</p><div class="schart"><svg viewBox="0 0 760 260" role="img" aria-label="Schlaftagebuch"><line x1="40" x2="740" y1="220.0" y2="220.0" class="pg"/><text x="32" y="224.0" class="pt" text-anchor="end">0</text><line x1="40" x2="740" y1="152.0" y2="152.0" class="pg"/><text x="32" y="156.0" class="pt" text-anchor="end">3</text><line x1="40" x2="740" y1="84.0" y2="84.0" class="pg"/><text x="32" y="88.0" class="pt" text-anchor="end">6</text><line x1="40" x2="740" y1="16.0" y2="16.0" class="pg"/><text x="32" y="20.0" class="pt" text-anchor="end">9</text><rect x="44.0" y="88.5" width="42.0" height="131.5" rx="4" class="sbar" data-l="18. Okt 2026" data-v="5,8 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><text x="65.0" y="244" class="pt" text-anchor="middle">18.10.</text><rect x="94.0" y="79.5" width="42.0" height="140.5" rx="4" class="sbar" data-l="19. Okt 2026" data-v="6,2 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><rect x="144.0" y="95.3" width="42.0" height="124.7" rx="4" class="sbar" data-l="20. Okt 2026" data-v="5,5 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><text x="165.0" y="244" class="pt" text-anchor="middle">20.10.</text><rect x="194.0" y="65.9" width="42.0" height="154.1" rx="4" class="sbar ok" data-l="21. Okt 2026" data-v="6,8 h" data-x="Durchgeschlafen: ja"/><rect x="244.0" y="61.3" width="42.0" height="158.7" rx="4" class="sbar ok" data-l="22. Okt 2026" data-v="7,0 h" data-x="Durchgeschlafen: ja"/><text x="265.0" y="244" class="pt" text-anchor="middle">22.10.</text><rect x="294.0" y="81.7" width="42.0" height="138.3" rx="4" class="sbar" data-l="23. Okt 2026" data-v="6,1 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><rect x="344.0" y="86.3" width="42.0" height="133.7" rx="4" class="sbar" data-l="24. Okt 2026" data-v="5,9 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><text x="365.0" y="244" class="pt" text-anchor="middle">24.10.</text><rect x="394.0" y="72.7" width="42.0" height="147.3" rx="4" class="sbar" data-l="25. Okt 2026" data-v="6,5 h" data-x="Durchgeschlafen: nein"/><rect x="444.0" y="56.8" width="42.0" height="163.2" rx="4" class="sbar ok" data-l="26. Okt 2026" data-v="7,2 h" data-x="Durchgeschlafen: ja"/><text x="465.0" y="244" class="pt" text-anchor="middle">26.10.</text><rect x="494.0" y="70.4" width="42.0" height="149.6" rx="4" class="sbar" data-l="27. Okt 2026" data-v="6,6 h" data-x="Durchgeschlafen: nein"/><rect x="544.0" y="84.0" width="42.0" height="136.0" rx="4" class="sbar" data-l="28. Okt 2026" data-v="6,0 h" data-x="Durchgeschlafen: nein · Hitzewallungen"/><text x="565.0" y="244" class="pt" text-anchor="middle">28.10.</text><rect x="594.0" y="63.6" width="42.0" height="156.4" rx="4" class="sbar ok" data-l="29. Okt 2026" data-v="6,9 h" data-x="Durchgeschlafen: ja"/><rect x="644.0" y="59.1" width="42.0" height="160.9" rx="4" class="sbar ok" data-l="30. Okt 2026" data-v="7,1 h" data-x="Durchgeschlafen: ja"/><text x="665.0" y="244" class="pt" text-anchor="middle">30.10.</text><rect x="694.0" y="68.1" width="42.0" height="151.9" rx="4" class="sbar ok" data-l="31. Okt 2026" data-v="6,7 h" data-x="Durchgeschlafen: ja"/><line x1="40" x2="740" y1="61.3" y2="61.3" class="pgoal"/><text x="740" y="54.3" class="pt pgl" text-anchor="end">Ziel 7 h</text></svg><div class="ptip" hidden></div><p class="sleg"><span><i class="ok"></i>durchgeschlafen</span><span><i></i>nicht durchgeschlafen</span></p></div><details class="ptable"><summary>Alle Einträge anzeigen</summary><table class="stab"><thead><tr><th>Nacht</th><th>Schlaf</th><th>Durchgeschlafen</th><th>Hitzewallungen</th></tr></thead><tbody><tr><td>31. Okt 2026</td><td>6,7 h</td><td>ja</td><td>nein</td></tr><tr><td>30. Okt 2026</td><td>7,1 h</td><td>ja</td><td>nein</td></tr><tr><td>29. Okt 2026</td><td>6,9 h</td><td>ja</td><td>nein</td></tr><tr><td>28. Okt 2026</td><td>6,0 h</td><td>nein</td><td>ja</td></tr><tr><td>27. Okt 2026</td><td>6,6 h</td><td>nein</td><td>nein</td></tr><tr><td>26. Okt 2026</td><td>7,2 h</td><td>ja</td><td>nein</td></tr><tr><td>25. Okt 2026</td><td>6,5 h</td><td>nein</td><td>nein</td></tr><tr><td>24. Okt 2026</td><td>5,9 h</td><td>nein</td><td>ja</td></tr><tr><td>23. Okt 2026</td><td>6,1 h</td><td>nein</td><td>ja</td></tr><tr><td>22. Okt 2026</td><td>7,0 h</td><td>ja</td><td>nein</td></tr><tr><td>21. Okt 2026</td><td>6,8 h</td><td>ja</td><td>nein</td></tr><tr><td>20. Okt 2026</td><td>5,5 h</td><td>nein</td><td>ja</td></tr><tr><td>19. Okt 2026</td><td>6,2 h</td><td>nein</td><td>ja</td></tr><tr><td>18. Okt 2026</td><td>5,8 h</td><td>nein</td><td>ja</td></tr></tbody></table></details></div><form class="pcard sform"><h3>Neue Nacht eintragen</h3><div class="sf"><label>Datum<input type="date" name="d" value="2026-11-01" required></label><label>Schlafdauer (Stunden)<input type="number" name="h" min="0" max="14" step="0.5" value="7" required></label><fieldset class="yn"><legend>Durchgeschlafen?</legend><label><input type="radio" name="w" value="yes" checked> ja</label><label><input type="radio" name="w" value="no"> nein</label></fieldset><label class="chk"><input type="checkbox" name="x"> Hitzewallungen in der Nacht</label><label class="full">Notiz (optional)<input type="text" name="n" maxlength="120"></label></div><button type="submit" class="btn">Eintragen</button><p class="sok" hidden data-yes="ja" data-no="nein" data-h="h">Eingetragen. In der Demo wird nichts gespeichert.</p></form></div>
-      <div class="pview" data-v="plan" hidden><button type="button" class="pback">← Übersicht</button><div class="pcard"><h3>Mein Plan</h3><div class="ppl"><div class="pp"><div class="pp-h"><strong>Hormone</strong><span>2/3</span></div><div class="pbar"><i style="width:67%"></i></div><p>Hormonstatus erhoben, Beratung erfolgt</p><p class="pnext">→ Kontrolle der Werte am 12.11.</p></div><div class="pp"><div class="pp-h"><strong>Schlaf</strong><span>2/3</span></div><div class="pbar"><i style="width:67%"></i></div><p>Schlaftagebuch seit Juli</p><p class="pnext">→ Auswertung beim nächsten Termin</p></div><div class="pp"><div class="pp-h"><strong>Gewicht</strong><span>3/4</span></div><div class="pbar"><i style="width:75%"></i></div><p>−4,8 kg seit Mai</p><p class="pnext">→ Ziel: 69 kg bis Februar 2027</p></div><div class="pp"><div class="pp-h"><strong>Haut</strong><span>1/3</span></div><div class="pbar"><i style="width:33%"></i></div><p>Erstberatung erfolgt</p><p class="pnext">→ Behandlung nach Absprache</p></div></div></div></div>
-      <div class="pview" data-v="appts" hidden><button type="button" class="pback">← Übersicht</button><div class="pcard"><h3>Termine</h3><ul class="pappt"><li class="up"><span class="pdate">26. Nov 2026<small>18:00</small></span><span><i class="vtag">Video</i>Videosprechstunde: Besprechung Schlaftagebuch</span><em>Geplant</em></li><li class="up"><span class="pdate">12. Nov 2026<small>9:30</small></span><span>Kontrolltermin: Hormone und Gewicht</span><em>Geplant</em></li><li class=""><span class="pdate">22. Okt 2026<small>10:00</small></span><span>Kontrolltermin</span><em>Vergangen</em></li><li class=""><span class="pdate">1. Okt 2026<small>9:00</small></span><span>Kontrolltermin</span><em>Vergangen</em></li><li class=""><span class="pdate">10. Sep 2026<small>9:30</small></span><span>Kontrolltermin mit Schlafauswertung</span><em>Vergangen</em></li><li class=""><span class="pdate">7. Mai 2026<small>9:00</small></span><span>Erstgespräch</span><em>Vergangen</em></li></ul></div></div>
-      <div class="pview" data-v="docs" hidden><button type="button" class="pback">← Übersicht</button><div class="pgrid"><div class="pcard"><h3>Dokumente</h3><ul class="pdocs"><li><span class="pdoc-i">PDF</span><span><strong>Befundbericht Hormonstatus</strong><small>14. Mai 2026</small></span><button type="button" class="btn sm light" disabled>Öffnen</button></li><li><span class="pdoc-i">PDF</span><span><strong>Persönlicher Ernährungsplan</strong><small>28. Mai 2026</small></span><button type="button" class="btn sm light" disabled>Öffnen</button></li><li><span class="pdoc-i">PDF</span><span><strong>Ihr Proud-Aging-Plan</strong><small>7. Mai 2026</small></span><button type="button" class="btn sm light" disabled>Öffnen</button></li></ul></div><div class="pcard"><h3>Nachricht an die Praxis</h3><p>Fragen zu Ihrem Plan? Schreiben Sie uns, wir antworten innerhalb von zwei Werktagen.</p><button type="button" class="btn light" disabled>Nachricht schreiben</button></div></div></div>
-    </div>
-  </div></dialog>
-
-
 <dialog class="pw" id="w-hormone" aria-labelledby="t-hormone" style="--pc:var(--lilac)">
   <div class="dhead">
     <div class="dtabs"><button type="button" class="dtab on" data-open="hormone" aria-current="true">01 Hormone</button><button type="button" class="dtab" data-open="schlaf">02 Schlaf</button><button type="button" class="dtab" data-open="gewicht">03 Gewicht</button><button type="button" class="dtab" data-open="haut">04 Haut</button></div>
@@ -1454,7 +1433,7 @@ dialog.bk .mb-pop{animation:none!important}
       <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
       <a class="btn light" href="tel:+49304145353">030 414 53 53</a>
     </div>
-    <p class="dnote">Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p class="dnote">Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
   </div>
 </dialog>
 <dialog class="pw" id="w-schlaf" aria-labelledby="t-schlaf" style="--pc:var(--lilac)">
@@ -1476,7 +1455,7 @@ dialog.bk .mb-pop{animation:none!important}
       <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
       <a class="btn light" href="tel:+49304145353">030 414 53 53</a>
     </div>
-    <p class="dnote">Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p class="dnote">Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
   </div>
 </dialog>
 <dialog class="pw" id="w-gewicht" aria-labelledby="t-gewicht" style="--pc:var(--lilac)">
@@ -1498,7 +1477,7 @@ dialog.bk .mb-pop{animation:none!important}
       <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
       <a class="btn light" href="tel:+49304145353">030 414 53 53</a>
     </div>
-    <p class="dnote">Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p class="dnote">Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
   </div>
 </dialog>
 <dialog class="pw" id="w-haut" aria-labelledby="t-haut" style="--pc:var(--lilac)">
@@ -1515,12 +1494,12 @@ dialog.bk .mb-pop{animation:none!important}
       <div><h3>Was wir für Sie tun</h3><ul class="tags"><li>Faltenbehandlung</li><li>Polynukleotide</li><li>Volumenaufbau mit Hyaluronsäure</li><li>Ausführliche Beratung</li></ul></div>
     </div>
     <h3>Kurz gefragt</h3>
-    <details><summary>Wie lange dauert eine Behandlung?</summary><p>Meist nur wenige Minuten bis eine halbe Stunde.</p></details><details><summary>Wie lange hält das Ergebnis?</summary><p>Meist einige Monate. Danach kann man die Behandlung wiederholen. Mit der Zeit hält sie oft länger.</p></details>
+    <details><summary>Wie lange dauert eine Behandlung?</summary><p>Meist nur wenige Minuten bis eine halbe Stunde.</p></details><details><summary>Wie lange hält das Ergebnis?</summary><p>Meist einige Monate. Danach kann man die Behandlung wiederholen.</p></details>
     <div class="dcta">
       <a class="btn" href="https://www.doctolib.de/frauenarzt/berlin/stefania-kilavuz" target="_blank" rel="noopener" data-doctolib>Erstgespräch buchen <span class="arr">→</span></a>
       <a class="btn light" href="tel:+49304145353">030 414 53 53</a>
     </div>
-    <p class="dnote">Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
+    <p class="dnote">Bei Doctolib bitte „Proud Aging“ wählen. Alle Kosten erfahren Sie vor der Behandlung. Abgerechnet wird nach GOÄ. Kostenfrei absagen bis 24 Stunden vorher.</p>
   </div>
 </dialog>
 
@@ -1589,59 +1568,9 @@ addEventListener('scroll',u,{passive:true});addEventListener('hashchange',functi
 document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('article[data-open]')){e.preventDefault();t.click();}});
 
 (function(){
-  var lg=document.getElementById('plogin'),db=document.getElementById('pdash');
-  if(!lg) return;
-  document.getElementById('pdemo-btn').addEventListener('click',function(){lg.hidden=true;db.hidden=false;});
-  document.getElementById('plogout').addEventListener('click',function(){db.hidden=true;lg.hidden=false;});
-  var box=db.querySelector('.pchart'),svg=box.querySelector('svg'),tip=box.querySelector('.ptip'),cr=svg.querySelector('.pcross'),dots=[].slice.call(svg.querySelectorAll('.pdot'));
-  function at(ev){var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,x=(ev.clientX-r.left)/r.width*vb.width,best=null,bd=1e9;
-    dots.forEach(function(d){var dx=Math.abs(+d.getAttribute('cx')-x);if(dx<bd){bd=dx;best=d;}});
-    dots.forEach(function(d){d.classList.toggle('on',d===best);});
-    var cx=+best.getAttribute('cx'),cy=+best.getAttribute('cy');cr.setAttribute('x1',cx);cr.setAttribute('x2',cx);cr.style.display='';
-    tip.innerHTML='<strong>'+best.getAttribute('data-v')+'</strong>'+best.getAttribute('data-l');tip.hidden=false;
-    tip.style.left=(cx/vb.width*r.width)+'px';tip.style.top=(cy/vb.height*r.height)+'px';}
-  function off(){tip.hidden=true;cr.style.display='none';dots.forEach(function(d){d.classList.remove('on');});}
-  svg.addEventListener('pointermove',at);svg.addEventListener('pointerdown',at);svg.addEventListener('pointerleave',off);
-})();
-
-(function(){
-  var db=document.getElementById('pdash');if(!db)return;
-  var hub=db.querySelector('.phub'),views=[].slice.call(db.querySelectorAll('.pview'));
-  function go(k){hub.hidden=!!k;views.forEach(function(v){v.hidden=(v.getAttribute('data-v')!==k);});var d=db.closest('dialog');if(d)d.scrollTop=0;}
-  db.addEventListener('click',function(e){var t=e.target.closest('.ptile');if(t){go(t.getAttribute('data-view'));return;}if(e.target.closest('.pback'))go(null);});
-  var demo=document.getElementById('pdemo-btn');if(demo)demo.addEventListener('click',function(){go(null);});
-  var sc=db.querySelector('.schart');
-  function bind(){var svg=sc.querySelector('svg'),tip=sc.querySelector('.ptip');
-    svg.addEventListener('pointermove',function(e){var b=e.target.closest('.sbar');[].forEach.call(svg.querySelectorAll('.sbar'),function(x){x.classList.toggle('on',x===b);});
-      if(!b){tip.hidden=true;return;}var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
-      tip.innerHTML='<strong>'+b.getAttribute('data-v')+'</strong>'+b.getAttribute('data-l')+'<br>'+b.getAttribute('data-x');tip.hidden=false;
-      tip.style.left=((+b.getAttribute('x')+(+b.getAttribute('width'))/2)/vb.width*r.width)+'px';tip.style.top=(+b.getAttribute('y')/vb.height*r.height)+'px';});
-    svg.addEventListener('pointerleave',function(){tip.hidden=true;[].forEach.call(svg.querySelectorAll('.sbar'),function(x){x.classList.remove('on');});});}
-  if(sc)bind();
-  var f=db.querySelector('.sform');
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();var ok=f.querySelector('.sok'),fd=new FormData(f),d=fd.get('d'),h=parseFloat(fd.get('h')),w=fd.get('w'),x=!!fd.get('x');
-    var dec=document.documentElement.lang==='en'?'.':',',hs=h.toFixed(1).replace('.',dec),p=d.split('-'),lab=(+p[2])+'.'+(+p[1])+'.'+p[0];
-    var tb=db.querySelector('.stab tbody'),tr=document.createElement('tr');
-    [lab,hs+' '+ok.getAttribute('data-h'),w==='yes'?ok.getAttribute('data-yes'):ok.getAttribute('data-no'),x?ok.getAttribute('data-yes'):ok.getAttribute('data-no')].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
-    tb.insertBefore(tr,tb.firstChild);var det=db.querySelector('.stab').closest('details');if(det)det.open=true;ok.hidden=false;});
-})();
-
-document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('sgen'))return;e.preventDefault();var o=f.querySelector('.gok');if(o)o.hidden=false;});
-
-(function(){var go=document.getElementById('pdue-go');if(!go)return;
-  go.addEventListener('click',function(){var t=document.querySelector('.ptile[data-view="sleep"]');if(t)t.click();var g=document.querySelector('.sgen');if(g)setTimeout(function(){g.scrollIntoView({block:'start'});},30);});
-  document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('sgen'))return;
-    var m=f.querySelector('.sdue'),loc=m.getAttribute('data-loc'),now=new Date(),nx=new Date(now);nx.setMonth(nx.getMonth()+3);
-    var fmt=function(d){return d.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});};
-    m.textContent=m.getAttribute('data-upd').replace('{a}',fmt(now)).replace('{b}',fmt(nx));
-    var b=document.getElementById('pdue');if(b)b.hidden=true;f.hidden=true;});
-})();
-
-(function(){var t=document.getElementById('ptoast');if(!t)return;var h;
-  function show(a,b){t.querySelector('strong').textContent=a;t.querySelector('small').textContent=b;t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show');},4000);}
-  document.addEventListener('submit',function(e){var f=e.target;if(!f.classList)return;
-    if(f.classList.contains('sgen')){setTimeout(function(){var m=f.querySelector('.sdue').textContent,b=m.split(': ').pop();show(t.getAttribute('data-g1'),t.getAttribute('data-g2').replace('{b}',b));},0);}
-    else if(f.classList.contains('sform')){show(t.getAttribute('data-n1'),t.getAttribute('data-n2'));}});
+  var s=document.querySelector('a.skip');
+  if(s)s.addEventListener('click',function(e){e.preventDefault();var p=document.querySelector('.tab-panel:not([hidden])');if(!p)return;p.setAttribute('tabindex','-1');p.style.outline='none';p.focus({preventScroll:true});p.scrollIntoView();});
+  document.querySelectorAll('nav.lang a').forEach(function(a){a.addEventListener('click',function(){a.hash=location.hash;});});
 })();
 </script>
 

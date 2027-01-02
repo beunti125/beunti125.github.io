@@ -4,7 +4,7 @@ Stand 02.01.2027, abgeleitet von Repo-Commit `7be5a1f` (essensplan-v30). Liegt i
 
 ## Was anders ist als im Original
 - Speicher-Präfix `epv:` statt `ep:` – beide Apps teilen sich dieselbe Adresse, die Daten bleiben trotzdem getrennt.
-- Service-Worker-Cache `veganplan-v4`. Der Name darf **nicht** mit `essensplan-` anfangen, sonst löscht ihn die Haupt-App. Bei jeder Änderung hochzählen.
+- Service-Worker-Cache `veganplan-v5`. Der Name darf **nicht** mit `essensplan-` anfangen, sonst löscht ihn die Haupt-App. Bei jeder Änderung hochzählen.
 - Kein Modus „yunus“: jeder startet mit dem Fragebogen, der 6-Wochen-Plan wird immer erzeugt (`genPlan`).
 - `PROF.diet`: `vegan` · `flexi` (Plan vegan, Vegetarisches von Hand wählbar) · `veggie` (gemischt). Umschalten: `setDiet()`, erlaubt ist `recOk()`, eingeplant wird `planOk()`.
 - Alle Gerichte in `R`; Tag `vegan` oder `vegetarisch` in `REC_TAGS`; Slots in `SLOTS`.
@@ -14,7 +14,8 @@ Stand 02.01.2027, abgeleitet von Repo-Commit `7be5a1f` (essensplan-v30). Liegt i
 
 - Portionen: `portF()` passt die Mengen an das Kalorienziel an (`DAY_BASE` = Mahlzeiten ohne Snack bei Faktor 1). Ab ca. 2850 kcal kommt ein großer Snack dazu (`bigSnack`). Dosen und Stückzahlen werden nie skaliert.
 - Installationsseite `instShow()`: erscheint beim ersten Öffnen im Browser, je nach Gerät mit passender Anleitung.
-- Erster Besuch = Weihnachtsgeschenk zum Auspacken (`GIFT`, CSS ab `#inst.xmas`). Standard-Empfängerin ist „Mutti“ (`GIFT_TO`), anderer Name im Link: `/vegan/#fuer-Name`. Link-Vorschau im Chat: `geschenk.png` + og-Tags im Kopf.
+- Erster Besuch = Weihnachtsgeschenk zum Auspacken: `giftScene()` (Canvas, eigene 3D-Kiste, Ton per WebAudio). Stufen: Schleife → Papier aufreißen → goldene Kiste → Finale. Standard-Empfängerin „Mutti“ (`GIFT_TO`), anderer Name im Link: `/vegan/#fuer-Name`. Link-Vorschau: `geschenk.png` + og-Tags. Bei „weniger Bewegung“ nur ein Knopf.
+- Rezept-Scanner: `openScan()`. Texterkennung Tesseract.js 7 (Apache-2.0) liegt in `ocr/` und läuft nur auf dem Gerät; eigener Cache `veganplan-ocr-1`. `ocrLines()` erkennt Spalten, `scParse()` zerlegt den Text, `scCalc()` rechnet Nährwerte und Preis über die Tabelle `FOOD`, `scVegan()` tauscht tierische Zutaten. Eigene Rezepte: Speicher `epv:own`, Seitenfotos in IndexedDB `veganplan`.
 - `SO_ALT`: Abwechslung zu den Bratkartoffeln am Sonntagabend.
 
 ## Neues Gericht einbauen

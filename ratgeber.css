@@ -47,3 +47,6 @@ main li::marker{color:var(--accent)}
 .more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;font-size:1rem}
 .more a:hover{border-color:var(--accent)}
 .src{font-size:.95rem;color:var(--muted)}
+.book{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 8px}
+.book p{margin:0;font-size:1rem;line-height:1.5;color:var(--muted)}
+.cta .hint{margin:12px 0 0;font-size:1rem}

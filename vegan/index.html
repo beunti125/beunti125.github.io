@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Veganplan">
 <meta name="theme-color" content="#07090D">
 <title>Mein Veganplan</title>
+<meta property="og:title" content="Ein Geschenk für dich"><meta property="og:description" content="Frohe Weihnachten! Tipp drauf zum Auspacken."><meta property="og:type" content="website"><meta property="og:url" content="https://beunti125.github.io/vegan/"><meta property="og:image" content="https://beunti125.github.io/vegan/geschenk.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -659,6 +660,21 @@ body.ob-open{overflow:hidden}
 .team{display:block;margin-top:12px}.team summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.team summary::-webkit-details-marker{display:none}
 .team summary .label::after{content:" ›";color:var(--hi)}.team[open] summary .label::after{content:" ⌄"}
 .tk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:14px}.tk ul{margin:6px 0;padding-left:18px;color:var(--ink)}.tk li{margin:4px 0}.tk a{color:var(--hi)}
+#inst.xmas{background:radial-gradient(90% 55% at 50% 42%,#1d6b41 0%,#0d3a23 48%,#06170e 100%);overflow-x:hidden}
+.instin{position:relative;z-index:1}.instlead{margin:0;font-size:17px;line-height:1.45;color:#e8f3ec}.xmas .note{color:#bcd3c5}.xmas .instin h1{font-size:34px;outline:none}
+.xmas .instin li{background:rgba(4,20,12,.62);border-color:rgba(255,216,119,.22)}.xmas .instin li::before{background:#cf333b}.xmas .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}.xmas #instgo{background:#b3262e}
+.giftb{position:relative;width:min(270px,70vw);aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.giftb:focus-visible{outline:3px solid #ffd877;outline-offset:6px;border-radius:20px}
+.gift{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:gwob 3.2s ease-in-out infinite;transform-origin:50% 92%}.glid{transform-origin:20% 45%}
+.gicon{position:absolute;left:50%;top:50%;width:38%;transform:translate(-50%,10%) scale(.6);opacity:0}.gicon .logo{width:100%;height:auto;display:block}
+.opening .gift{animation:none}.opening .glid{animation:glid .9s cubic-bezier(.3,.7,.3,1) forwards}.opening .gbox{animation:gfade .5s .75s ease-in forwards}.opening .gicon{animation:gpop 1.1s .25s cubic-bezier(.2,1.2,.4,1) forwards;z-index:2}.opening h1,.opening .instlead{opacity:0;transition:opacity .3s}
+.unwr{animation:gin .5s ease-out}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.55;animation:snow var(--d) linear var(--w) infinite}
+@keyframes snow{to{transform:translate(var(--x),105vh)}}
+@keyframes gwob{0%,62%,100%{transform:none}68%{transform:rotate(-4deg)}74%{transform:rotate(4deg)}80%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}}
+@keyframes glid{to{transform:translate(70px,-150px) rotate(38deg);opacity:0}}
+@keyframes gpop{0%{opacity:0;transform:translate(-50%,10%) scale(.6)}30%{opacity:1}100%{opacity:1;transform:translate(-50%,-95%) scale(1.1)}}
+@keyframes gfade{to{opacity:0}}@keyframes gin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.gift,.snow i,.unwr,.opening *{animation:none!important}.snow i{display:none}}
 </style>
 </head>
 <body>
@@ -2451,12 +2467,23 @@ var INST_STEPS={
   android:["Tippe oben rechts auf die drei Punkte (⋮).","Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.","Bestätigen – fertig. Öffne die App dann über das neue Symbol."],
   andweb:["Du bist gerade im Browser einer anderen App, da geht es nicht.","Tippe auf die drei Punkte und wähle „In Chrome öffnen“ oder „Im Browser öffnen“.","Dort erscheint diese Seite wieder mit den nächsten Schritten."],
   pc:["Die App ist fürs Handy gemacht.","Öffne diesen Link auf deinem Handy: beunti125.github.io/vegan","Dort zeige ich dir, wie sie auf den Startbildschirm kommt."]};
+var GIFT='<svg viewBox="0 0 240 240" class="gift" aria-hidden="true"><ellipse cx="120" cy="222" rx="86" ry="9" fill="#000" opacity=".35"/><g class="gbox"><rect x="42" y="112" width="156" height="106" rx="8" fill="#b3262e"/><rect x="42" y="112" width="156" height="16" fill="#000" opacity=".16"/><rect x="106" y="112" width="28" height="106" fill="#f2c55c"/><g fill="#fff" opacity=".22"><circle cx="66" cy="148" r="4"/><circle cx="86" cy="186" r="4"/><circle cx="60" cy="200" r="3"/><circle cx="158" cy="152" r="4"/><circle cx="180" cy="180" r="4"/><circle cx="154" cy="202" r="3"/></g></g><g class="glid"><rect x="32" y="84" width="176" height="34" rx="8" fill="#cf333b"/><rect x="106" y="84" width="28" height="34" fill="#ffd877"/><path d="M118 84C92 84 66 70 72 52s38-6 48 30z" fill="#f2c55c"/><path d="M122 84c26 0 52-14 46-32s-38-6-48 30z" fill="#ffd877"/><path d="M116 82C98 80 82 70 86 60s22 2 30 22zM124 82c18-2 34-12 30-22s-22 2-30 22z" fill="#a87a1e" opacity=".55"/><rect x="109" y="72" width="22" height="18" rx="7" fill="#ffe3a0"/></g></svg>';
+function giftName(){ var m=/^#fuer-(.{1,24})$/i.exec(location.hash||""); if(!m) return ""; try{ return decodeURIComponent(m[1]).replace(/[^A-Za-zÀ-ž '\-]/g,"").trim(); }catch(e){ return ""; } }
+var GIFT_TO=giftName();
+function snowHTML(){ var o=""; for(var i=0;i<26;i++) o+='<i style="left:'+((i*37)%100)+'%;--s:'+(3+i%4)+'px;--d:'+(9+(i*5)%9)+'s;--w:-'+((i*13)%17)+'s;--x:'+((i%2?1:-1)*(10+(i*7)%30))+'px"></i>'; return '<div class="snow" aria-hidden="true">'+o+'</div>'; }
 function instShow(first){
   var os=instOS(), el=document.getElementById("inst"); if(!el){ el=document.createElement("div"); el.id="inst"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","insth"); document.body.appendChild(el); }
-  el.innerHTML='<div class="instin">'+LOGO.replace(/lg(bg|glow|bowl|food)/g,"in$1")+'<h1 id="insth">Hol dir den Veganplan aufs Handy</h1><p class="note" id="insttx">Kostenlos, ohne App Store und ohne Anmeldung. Danach läuft er wie eine normale App, auch offline.</p>'+
-    '<button class="btn" id="instgo" data-instgo="1"'+(INST?'':' hidden')+'>Jetzt installieren</button><ol id="instman"'+(INST?' hidden':'')+'>'+INST_STEPS[os].map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ol>'+
-    '<button class="btn ghost" data-instno="'+(first?1:0)+'">'+(first?'Erst im Browser ausprobieren':'Zurück')+'</button>'+(first&&os==="ios"?'<p class="note">Am besten erst hinzufügen, dann den Fragebogen ausfüllen: Das iPhone speichert Browser und App getrennt.</p>':'')+'</div>';
-  el.classList.add("open"); document.body.classList.add("ob-open");
+  var logo=LOGO.replace(/lg(bg|glow|bowl|food)/g,"in$1"), to=GIFT_TO?esc(GIFT_TO):"";
+  var body=function(){ return (first?'<h1 id="insth" tabindex="-1">Frohe Weihnachten'+(to?", "+to:"")+'!</h1><p class="instlead">Das ist dein Veganplan: sechs Wochen Essensplan, Einkaufsliste und Rezepte, passend zu dem, was du magst.</p>':'<h1 id="insth">Hol dir den Veganplan aufs Handy</h1>')+
+    '<p class="note" id="insttx">'+(first?'So kommt er auf dein Handy, ohne App Store und ohne Anmeldung:':'Danach läuft er wie eine normale App, auch offline.')+'</p>'+
+    '<button class="btn" id="instgo" data-instgo="1"'+(INST?'':' hidden')+'>Jetzt installieren</button><ol id="instman"'+(INST?' hidden':'')+'>'+INST_STEPS[os].map(function(x){ return '<li><span>'+x+'</span></li>'; }).join("")+'</ol>'+
+    '<button class="btn ghost" data-instno="'+(first?1:0)+'">'+(first?'Erst im Browser ausprobieren':'Zurück')+'</button>'+(first&&os==="ios"?'<p class="note">Am besten erst hinzufügen, dann den Fragebogen ausfüllen: Das iPhone speichert Browser und App getrennt.</p>':''); };
+  el.className=first?"xmas open":"open"; document.body.classList.add("ob-open");
+  if(!first){ el.innerHTML='<div class="instin">'+logo+body()+'</div>'; return; }
+  el.innerHTML=snowHTML()+'<div class="instin wrapd"><h1 id="insth">'+(to?to+", hier ist":"Hier ist")+' ein Geschenk für dich</h1><button class="giftb" id="giftb" aria-label="Geschenk auspacken"><span class="gicon">'+logo+'</span>'+GIFT+'</button><p class="instlead">Tipp drauf zum Auspacken</p></div>';
+  document.getElementById("giftb").addEventListener("click",function(){ var w=el.querySelector(".instin"); if(w.classList.contains("opening")) return; w.classList.add("opening");
+    var calm=false; try{ calm=matchMedia("(prefers-reduced-motion:reduce)").matches; }catch(e){}
+    setTimeout(function(){ w.className="instin unwr"; w.innerHTML=logo+body(); el.scrollTop=0; var h=document.getElementById("insth"); if(h) h.focus({preventScroll:true}); },calm?0:1250); });
 }
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-instgo],[data-instno],[data-instopen]"); if(!b) return;
   if(b.dataset.instopen){ instShow(false); return; }
@@ -2466,7 +2493,7 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
 var OB=null;
 var OB_DAYS=[1,2,3,4,5,6,0];
 function obStart(pre){
-  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:"",diet:"vegan",alg:[],likes:[],dis:[],bf:["muesli"],sex:"m",age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",order:100};
+  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:GIFT_TO,diet:"vegan",alg:[],likes:[],dis:[],bf:["muesli"],sex:"m",age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",order:100};
   if(!d.alg) d.alg=[];
   OB={step:0,d:d,again:!!pre};
   var el=document.getElementById("ob"); if(!el){ el=document.createElement("div"); el.id="ob"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","obq"); document.body.appendChild(el);

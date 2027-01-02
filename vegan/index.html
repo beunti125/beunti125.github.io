@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Veganplan">
 <meta name="theme-color" content="#07090D">
 <title>Mein Veganplan</title>
-<meta property="og:title" content="Ein Geschenk für dich"><meta property="og:description" content="Frohe Weihnachten! Tipp drauf zum Auspacken."><meta property="og:type" content="website"><meta property="og:url" content="https://beunti125.github.io/vegan/"><meta property="og:image" content="https://beunti125.github.io/vegan/geschenk.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Mutti, ein Geschenk für dich"><meta property="og:description" content="Frohe Weihnachten! Tipp drauf zum Auspacken."><meta property="og:type" content="website"><meta property="og:url" content="https://beunti125.github.io/vegan/"><meta property="og:image" content="https://beunti125.github.io/vegan/geschenk.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -2469,7 +2469,7 @@ var INST_STEPS={
   pc:["Die App ist fürs Handy gemacht.","Öffne diesen Link auf deinem Handy: beunti125.github.io/vegan","Dort zeige ich dir, wie sie auf den Startbildschirm kommt."]};
 var GIFT='<svg viewBox="0 0 240 240" class="gift" aria-hidden="true"><ellipse cx="120" cy="222" rx="86" ry="9" fill="#000" opacity=".35"/><g class="gbox"><rect x="42" y="112" width="156" height="106" rx="8" fill="#b3262e"/><rect x="42" y="112" width="156" height="16" fill="#000" opacity=".16"/><rect x="106" y="112" width="28" height="106" fill="#f2c55c"/><g fill="#fff" opacity=".22"><circle cx="66" cy="148" r="4"/><circle cx="86" cy="186" r="4"/><circle cx="60" cy="200" r="3"/><circle cx="158" cy="152" r="4"/><circle cx="180" cy="180" r="4"/><circle cx="154" cy="202" r="3"/></g></g><g class="glid"><rect x="32" y="84" width="176" height="34" rx="8" fill="#cf333b"/><rect x="106" y="84" width="28" height="34" fill="#ffd877"/><path d="M118 84C92 84 66 70 72 52s38-6 48 30z" fill="#f2c55c"/><path d="M122 84c26 0 52-14 46-32s-38-6-48 30z" fill="#ffd877"/><path d="M116 82C98 80 82 70 86 60s22 2 30 22zM124 82c18-2 34-12 30-22s-22 2-30 22z" fill="#a87a1e" opacity=".55"/><rect x="109" y="72" width="22" height="18" rx="7" fill="#ffe3a0"/></g></svg>';
 function giftName(){ var m=/^#fuer-(.{1,24})$/i.exec(location.hash||""); if(!m) return ""; try{ return decodeURIComponent(m[1]).replace(/[^A-Za-zÀ-ž '\-]/g,"").trim(); }catch(e){ return ""; } }
-var GIFT_TO=giftName();
+var GIFT_TO=giftName()||"Mutti"; // Empfängerin des Geschenks; anderer Name per Link: #fuer-Name
 function snowHTML(){ var o=""; for(var i=0;i<26;i++) o+='<i style="left:'+((i*37)%100)+'%;--s:'+(3+i%4)+'px;--d:'+(9+(i*5)%9)+'s;--w:-'+((i*13)%17)+'s;--x:'+((i%2?1:-1)*(10+(i*7)%30))+'px"></i>'; return '<div class="snow" aria-hidden="true">'+o+'</div>'; }
 function instShow(first){
   var os=instOS(), el=document.getElementById("inst"); if(!el){ el=document.createElement("div"); el.id="inst"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","insth"); document.body.appendChild(el); }
@@ -2493,7 +2493,7 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
 var OB=null;
 var OB_DAYS=[1,2,3,4,5,6,0];
 function obStart(pre){
-  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:GIFT_TO,diet:"vegan",alg:[],likes:[],dis:[],bf:["muesli"],sex:"m",age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",order:100};
+  var d=pre&&pre.mode==="custom"?JSON.parse(JSON.stringify(pre)):{name:GIFT_TO,sex:GIFT_TO==="Mutti"?"w":"m",diet:"vegan",alg:[],likes:[],dis:[],bf:["muesli"],age:"",height:"",weight:"",goal:"halten",shopDay:1,car:false,box:[],budget:"mid",order:100};
   if(!d.alg) d.alg=[];
   OB={step:0,d:d,again:!!pre};
   var el=document.getElementById("ob"); if(!el){ el=document.createElement("div"); el.id="ob"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","obq"); document.body.appendChild(el);
